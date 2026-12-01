@@ -1,3 +1,4 @@
+{% import '_macros/pagestudio' as ps %}
 {% import '_macros/images' as images %}
 {# Case study card: 4:3 image, industry eyebrow, serif title, summary, skill pills.
    variant: 'card' (grid/masonry/slider) or 'row' (list view: image beside the text). #}
@@ -7,7 +8,7 @@
 
 {# Rows and masonry items size to their content; grid and slider cards fill the row height #}
 <article class="masonry-grid-item {{ itemClass ?? '' }} {{ variant == 'row' or (masonry ?? false) ? '' : 'h-full' }}">
-	<div class="work-card work-card--{{ variant }} group relative">
+	<div class="work-card work-card--{{ variant }} group relative"{{ ps.entry(casestudy) }}>
 		{% if casestudy.image|length %}
 			<a href="{{ casestudy.url }}" class="work-card-media" tabindex="-1" aria-hidden="true">
 				{{ images.singleImg(casestudy.image.0, variant == 'row' ? 560 : 640, {'ratio': variant == 'row' ? 1.6 : 1.333}, 'w-full h-full object-cover', { alt: casestudy.title }) }}

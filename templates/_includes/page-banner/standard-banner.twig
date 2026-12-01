@@ -23,11 +23,13 @@
    Several slides still run as a fade slider.
    Wrap the include in <div class="header-banner"> so the header can sit over it. #}
 {% import "_macros/images" as images %}
+{% import '_macros/pagestudio' as ps %}
 
-{# Normalise Matrix slides and the fallback to one shape #}
+{# Normalise Matrix slides and the fallback to one shape. "entry" keeps the slide itself (Page Studio). #}
 {% set slides = [] %}
 {% for slide in standardBannerSliders ?? [] %}
 	{% set slides = slides|merge([{
+		entry: slide,
 		heading: slide.plainText ?: ((bannerFallback.heading ?? null) ?: (entry.title ?? '')),
 		description: slide.shortDescription,
 		media: slide.imageVideo.one(),
@@ -40,7 +42,7 @@
 {% endfor %}
 {% set fallback = bannerFallback ?? null %}
 {% if slides is empty and fallback and fallback.heading is defined %}
-	{% set slides = [{ media: null, mediaMob: null, bgColor: null, align: 'start', headingLevel: '2', buttons: [] }|merge(fallback)] %}
+	{% set slides = [{ entry: null, media: null, mediaMob: null, bgColor: null, align: 'start', headingLevel: '2', buttons: [] }|merge(fallback)] %}
 {% endif %}
 
 {% if slides|length > 0 %}
@@ -48,7 +50,7 @@
 	{% set bannerLayout = (entry.bannerLayout.value ?? null) ?: (fallback.layout ?? null) %}
 	{% set bannerLayout = bannerLayout in ['sliderLayout2', 'sliderLayout3'] ? bannerLayout : 'sliderLayout1' %}
 	{% set pageLead = entry.shortDescription ?? null %}
-	<section class="page-hero page-hero--{{ bannerLayout }} relative w-full" data-theme="light">
+	<section class="page-hero page-hero--{{ bannerLayout }} relative w-full" data-theme="light"{{ ps.area('banner') }}>
 		<div class="{{ multi ? 'swiper' : 'page-hero-static' }}" {% if multi %}data-swiper-options='{"effect": "fade","fadeEffect": {"crossFade": true},"speed": 800,"autoHeight": true,"autoplay": {"delay": 7000,"disableOnInteraction": false},"pagination": {"el": ".swiper-pagination","clickable": true}}'{% endif %}>
 			<div class="{{ multi ? 'swiper-wrapper' : '' }}">
 				{% for slide in slides %}
@@ -61,12 +63,17 @@
 					{% set isWide = bannerLayout == 'sliderLayout2' and media %}
 					{% set isSplit = bannerLayout == 'sliderLayout1' and media %}
 					{% set centered = isWide or (slide.align == 'center' and not isSplit) %}
+					{# Page Studio: which field each part comes from (the slide's own, or the page's when the slide has none) #}
+					{% set slideEntry = slide.entry ?? null %}
+					{% set headingMark = slideEntry ? (slideEntry.plainText ? ps.field(slideEntry, 'plainText') : ps.field(entry, 'title')) : '' %}
+					{% set leadMark = slideEntry ? (slide.description ? ps.field(slideEntry, 'shortDescription') : (loop.first ? ps.field(entry, 'shortDescription') : '')) : '' %}
+					{% set mediaMark = slideEntry ? ps.field(slideEntry, 'imageVideo') : '' %}
 
 					{# Image or video, shared by the three arrangements #}
 					{% set mediaHtml %}
 						{% if media %}
 							{% if media.kind == 'video' %}
-								<video class="w-full h-full object-cover" autoplay loop muted playsinline>
+								<video class="w-full h-full object-cover" autoplay loop muted playsinline{{ mediaMark }}>
 									<source src="{{ media.url }}" type="{{ media.mimeType }}">
 								</video>
 							{% else %}
@@ -74,13 +81,13 @@
 									{% if mediaMob and mediaMob.kind == 'image' %}
 										<source media="(max-width: 767.98px)" srcset="{{ images.bgImageUrl(mediaMob, 768)|trim }}">
 									{% endif %}
-									<img src="{{ images.bgImageUrl(media, isSplit ? 1200 : 1920)|trim }}" alt="{{ isCover ? '' : (media.alt ?? heading) }}" class="w-full h-full object-cover" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+									<img src="{{ images.bgImageUrl(media, isSplit ? 1200 : 1920)|trim }}" alt="{{ isCover ? '' : (media.alt ?? heading) }}" class="w-full h-full object-cover" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}{{ mediaMark }}>
 								</picture>
 							{% endif %}
 						{% endif %}
 					{% endset %}
 
-					<div class="{{ multi ? 'swiper-slide' : '' }} page-hero-slide {{ isCover ? 'is-cover' : '' }}" {% if isCover %}data-theme="dark"{% endif %} {% if slide.bgColor and not isCover %}style="background-color: {{ slide.bgColor }};"{% endif %}>
+					<div class="{{ multi ? 'swiper-slide' : '' }} page-hero-slide {{ isCover ? 'is-cover' : '' }}"{{ ps.block(slideEntry, 'Banner') }} {% if isCover %}data-theme="dark"{% endif %} {% if slide.bgColor and not isCover %}style="background-color: {{ slide.bgColor }};"{% endif %}>
 						{% if isCover %}
 							<div class="page-hero-cover-media" aria-hidden="true">{{ mediaHtml }}</div>
 							<div class="page-hero-cover-overlay" aria-hidden="true"></div>
@@ -92,9 +99,9 @@
 										{% include "_components/breadcrumbs" with ({ inline: true }|merge(fallback.crumbs ?? {})) %}
 									{% endif %}
 									{% if slide.eyebrow ?? false %}{{ slide.eyebrow|raw }}{% endif %}
-									<{{ headingTag }} class="page-hero-title">{{ heading }}</{{ headingTag }}>
+									<{{ headingTag }} class="page-hero-title"{{ headingMark }}>{{ heading }}</{{ headingTag }}>
 									{% if description|length %}
-										<p class="page-hero-lead">{{ description|striptags }}</p>
+										<p class="page-hero-lead"{{ leadMark }}>{{ description|striptags }}</p>
 									{% endif %}
 									{% if slide.extra ?? false %}{{ slide.extra|raw }}{% endif %}
 									{% if slide.buttons|length %}

@@ -22,10 +22,11 @@
 			{% import "_macros/layout" as layout %}
 			{% set titleAlign = entry.titleAlign.value ?? 'start' %}
 			{% set pageLead = entry.shortDescription ?? null %}
-			<div class="page-title {{ layout.titleContainerClass(entry.titleContainerWidth.value ?? null) }} py-10 md:py-12 lg:py-16 text-{{ titleAlign }}">
-				<h1 class="block-heading-title mb-0">{{ pageH1 }}</h1>
+			{% import '_macros/pagestudio' as ps %}
+			<div class="page-title {{ layout.titleContainerClass(entry.titleContainerWidth.value ?? null) }} py-10 md:py-12 lg:py-16 text-{{ titleAlign }}"{{ ps.area('page-title') }}>
+				<h1 class="block-heading-title mb-0"{{ ps.field(entry, (entry.h1Title ?? '')|length ? 'h1Title' : 'title') }}>{{ pageH1 }}</h1>
 				{% if pageLead|length %}
-					<p class="page-title-lead">{{ pageLead }}</p>
+					<p class="page-title-lead"{{ ps.field(entry, 'shortDescription') }}>{{ pageLead }}</p>
 				{% endif %}
 			</div>
 		{% endif %}

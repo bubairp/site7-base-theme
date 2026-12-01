@@ -1,3 +1,4 @@
+{% import '_macros/pagestudio' as ps %}
 {% import "_macros/ratings" as ratings %}
 {% import '_macros/images' as images %}
 
@@ -14,7 +15,7 @@
 {% set avgRating = ratedCount > 0 ? (totalRate / ratedCount)|number_format(1) : '0.0' %}
 
 {# B1: Use tw-card — removes duplicated card styles and aligns with design system #}
-<div class="product-card group relative text-left">
+<div class="product-card group relative text-left"{{ ps.entry(product) }}>
 	{# Product Image #}
 	{% set category = product.productCategory ? product.productCategory.one() : null %}
 	{% if product.image ? product.image|length : false %}

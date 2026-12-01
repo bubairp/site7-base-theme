@@ -1,0 +1,33 @@
+{#
+	Page Studio (front-end editing): marks what can be edited on the page.
+
+	field: put it inside the tag that prints a field. Give it the element that holds the field (the page, a
+	block or one of its items) and the field's handle ('title' for the entry's own title). Words are edited in
+	place; an image (Assets field) opens the image picker.
+
+		{% import '_macros/pagestudio' as ps %}
+		<h2 class="…"{{ ps.field(block, 'heading') }}>{{ block.heading }}</h2>
+		<img src="…"{{ ps.field(block, 'image') }}>
+
+	block: on the wrapper of an entry shown outside the theme's block list (a banner slide), so a click opens its
+	panel.  area: on a part of the page shown again on its own after a change (e.g. the banner).
+
+	They print nothing unless the Page Studio plugin is installed and a user who may edit is looking at a draft.
+	Template caches are off then, so the attributes never reach a cache or a visitor.
+#}
+{% macro field(element, handle) -%}
+	{%- if craft.pagestudio is defined %}{{ craft.pagestudio.field(element, handle) }}{% endif -%}
+{%- endmacro %}
+
+{% macro block(element, name = null) -%}
+	{%- if craft.pagestudio is defined %}{{ craft.pagestudio.block(element, name) }}{% endif -%}
+{%- endmacro %}
+
+{# entry: on the card (or link) of another page shown here, e.g. a blog post in a list: a click offers to edit that page. #}
+{% macro entry(element) -%}
+	{%- if craft.pagestudio is defined %}{{ craft.pagestudio.entry(element) }}{% endif -%}
+{%- endmacro %}
+
+{% macro area(name) -%}
+	{%- if craft.pagestudio is defined %}{{ craft.pagestudio.area(name) }}{% endif -%}
+{%- endmacro %}

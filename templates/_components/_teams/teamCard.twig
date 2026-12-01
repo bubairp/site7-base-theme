@@ -1,6 +1,7 @@
+{% import '_macros/pagestudio' as ps %}
 {% import "_macros/utils" as utils %}
 {% import "_macros/images" as images %}
-<div class="team-card group relative flex flex-col h-full {{ (clickAction ?? 'detailPage') == 'none' ? 'is-static' : '' }}">
+<div class="team-card group relative flex flex-col h-full {{ (clickAction ?? 'detailPage') == 'none' ? 'is-static' : '' }}"{{ ps.entry(team) }}>
 	{% if team.image|length %}
 		<div class="team-card-photo">
 			{{ images.singleImg(team.image.0, 600, {'ratio': 1}, 'w-full h-full object-cover', { alt: team.title }) }}

@@ -1,9 +1,10 @@
+{% import '_macros/pagestudio' as ps %}
 {% import "_macros/images" as images %}
 
 {% set align = (cardAlignClass ?? 'text-left')|replace({'text-start': 'text-left', 'text-end': 'text-right'}) %}
 {% set iconAlign = 'center' in align ? 'mx-auto' : ('right' in align ? 'ms-auto' : '') %}
 
-<a class="service-card group {{ align }}" href="{{ item.url }}">
+<a class="service-card group {{ align }}" href="{{ item.url }}"{{ ps.entry(item) }}>
 	{% if item.image|length %}
 		<span class="service-card-icon {{ iconAlign }}" {{ images.iconMask(item.image.0) }}>{{ images.singleImg(item.image.0, 56, {'ratio': 1}, 'w-full h-full object-contain') }}</span>
 	{% endif %}

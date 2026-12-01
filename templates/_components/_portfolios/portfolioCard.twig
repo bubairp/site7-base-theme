@@ -1,7 +1,8 @@
+{% import '_macros/pagestudio' as ps %}
 {% import "_macros/images" as images %}
 {# Image-led project card: the photo carries it, the title sits underneath. #}
 {% set portCats = portfolio.portfolioCategories.all() %}
-<div class="project-card group relative">
+<div class="project-card group relative"{{ ps.entry(portfolio) }}>
 	<div class="project-card-media">
 		{% if portfolio.image|length %}
 			{{ images.singleImg(portfolio.image.0, 800, {'ratio': 1.333}, 'w-full h-full object-cover', { alt: portfolio.title }) }}

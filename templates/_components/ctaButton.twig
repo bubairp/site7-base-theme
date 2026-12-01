@@ -1,4 +1,5 @@
 {% macro renderButton(buttons, styles = {}, customClasses = '', attributes = {}) %}
+	{% import '_macros/pagestudio' as ps %}
 	{% for button in buttons %}
 
 		{% set link = button.linkUrl %}
@@ -59,7 +60,7 @@
 
 				{# Label #}
 				{% if link.label is not empty and tAlign != 'center' %}
-					<span>{{ link.label }}</span>
+					<span{{ ps.field(button, 'linkUrl') }}>{{ link.label }}</span>
 				{% endif %}
 
 				{# Icon – Right #}

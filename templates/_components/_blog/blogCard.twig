@@ -1,9 +1,10 @@
+{% import '_macros/pagestudio' as ps %}
 {% import '_macros/images' as images %}
 {# variant: 'card' (grid/slider) or 'row' (list view: image beside the text) #}
 {% set variant = variant ?? 'card' %}
 {% set blogCats = blog.blogCategories.all() %}
 
-<div class="post-card post-card--{{ variant }} group relative">
+<div class="post-card post-card--{{ variant }} group relative"{{ ps.entry(blog) }}>
 	{% if blog.image|length %}
 		<a href="{{ blog.url }}" class="post-card-media" tabindex="-1" aria-hidden="true">
 			{{ images.singleImg(blog.image.0, variant == 'row' ? 560 : 480, {'ratio': 1.6}, 'w-full h-full object-cover', { alt: blog.title }) }}

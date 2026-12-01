@@ -1,6 +1,7 @@
 {% import '_components/ctaButton' as buttons %}
 {% import "_macros/images" as images %}
 {% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
+{% import '_macros/pagestudio' as ps %}
 
 {% set blockType = block.type.handle ?? '' %}
 {% set blockTypeUid = block.uid  ?? '' %}
@@ -161,15 +162,15 @@
 				<div class="{{ block.image|length ? 'md:col-span-6' : 'md:col-span-12 lg:col-span-12' }} {{ alignClass }}">
 					{% if ctaBannerItemDisplaySubHeading %}
 						<div class="mb-2">
-							<span class="section-eyebrow smallText-badge">{{ ctaBannerItemSubHeading }}</span>
+							<span class="section-eyebrow smallText-badge"{{ ps.field(block, 'plainTextSub') }}>{{ ctaBannerItemSubHeading }}</span>
 						</div>
 					{% endif %}
-					<{{headingTags}} class="block-heading-title cta-title">{{ ctaBannerItemHeading|replace({'<span class="text-primary">': '{', '</span>': '}'})|e|replace({'{': '<em>', '}': '</em>'})|raw }}</{{headingTags}}>
-					<div class="block-description cta-text tw-rich-text">{{ ctaBannerItemDescription }}</div>
+					<{{headingTags}} class="block-heading-title cta-title"{{ ps.field(block, 'plainText') }}>{{ ctaBannerItemHeading|replace({'<span class="text-primary">': '{', '</span>': '}'})|e|replace({'{': '<em>', '}': '</em>'})|raw }}</{{headingTags}}>
+					<div class="block-description cta-text tw-rich-text"{{ ps.field(block, 'Description') }}>{{ ctaBannerItemDescription }}</div>
 					<div class="flex flex-wrap {{ justifyClass }} gap-3">{{ buttons.renderButton(ctaBannerItemButton) }}</div>
 				</div>
 				{% if block.image|length %}
-					<div class="md:col-span-6 text-center">{{ images.singleImg(block.image.0, 640, {}, 'cta-image mx-auto md:mx-0') }}</div>
+					<div class="md:col-span-6 text-center"{{ ps.field(block, 'image') }}>{{ images.singleImg(block.image.0, 640, {}, 'cta-image mx-auto md:mx-0') }}</div>
 				{% endif %}
 			</div>
 			{% set ctaBannerItemImageVideo = block.imageVideo.one() ?? null %}

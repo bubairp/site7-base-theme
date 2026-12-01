@@ -1,5 +1,6 @@
 {# headingContent.twig — Heading + Content matrix block #}
 {% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
+{% import '_macros/pagestudio' as ps %}
 
 {% set heading     = block.heading ?? '' %}
 {# Dropdown: use its value, and only allow real heading tags (an empty value would print "<>") #}
@@ -37,11 +38,11 @@
 <section class="header-content-block heading-content block-section {{ blockType }}{{ blockTypeUid }}-style {{ bsClasses(blockStyle) }}" data-theme="{{ themeSwitche ? 'dark' : 'light' }}" style="{{ bsStyle(blockStyle) }}">
 	<div class="{{ containerWidth }} flex flex-col justify-center {{ align == 'center' ? 'items-center' : (align == 'right' ? 'items-end' : 'items-start') }}">
 		{% if hasHeading %}
-			<{{ headingTags }} class="block-heading-title heading-content-title w-full {{ hasContent ? '' : 'mb-0' }}" style="text-align:{{ align }}">{{ heading|raw }}</{{ headingTags }}>
+			<{{ headingTags }} class="block-heading-title heading-content-title w-full {{ hasContent ? '' : 'mb-0' }}" style="text-align:{{ align }}"{{ ps.field(block, 'heading') }}>{{ heading|raw }}</{{ headingTags }}>
 		{% endif %}
 
 		{% if hasContent %}
-			<div class="block-description heading-content-text tw-rich-text w-full {{ align == 'center' ? 'mx-auto' : (align == 'right' ? 'ml-auto' : 'mr-auto') }}" style="text-align:{{ align }}">{{ contentData|raw }}</div>
+			<div class="block-description heading-content-text tw-rich-text w-full {{ align == 'center' ? 'mx-auto' : (align == 'right' ? 'ml-auto' : 'mr-auto') }}" style="text-align:{{ align }}"{{ ps.field(block, 'contentdata') }}>{{ contentData|raw }}</div>
 		{% endif %}
 	</div>
 </section>

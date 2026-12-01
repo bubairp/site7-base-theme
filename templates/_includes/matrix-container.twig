@@ -29,7 +29,10 @@
 		{% for index, itemField in matrixContainerData %}
 			{% set blockStyle = itemField.blockStyle.one() ?? null %}
 			{% set customClasses = blockStyle.cssClasses ?? '' %}
-			<div class="{{ itemField.type.handle }} entry-type {{ visibility.classes(blockStyle, itemField) }} {{ customClasses }}" id="entry-block-{{ id_prefix ?? '' }}{{ index }}">
+			{# Page Studio (front-end editing): which block this is, for users who may edit pages from the site. The
+			   canonical id stays the same in a draft, where Craft may copy the block. Outside the cache tag. #}
+			{% set pageStudio = currentUser and currentUser.can('pagestudio-edit') %}
+			<div class="{{ itemField.type.handle }} entry-type {{ visibility.classes(blockStyle, itemField) }} {{ customClasses }}" id="entry-block-{{ id_prefix ?? '' }}{{ index }}"{% if pageStudio %} data-ps-block="{{ itemField.canonicalId }}" data-ps-name="{{ itemField.type.name }}"{% endif %}>
 				{# Listing blocks read request params (search / category) and paginate, so their
 				   output depends on the query string. The {% cache %} tag is scoped to the path
 				   only, which would serve the same cached grid for every search/filter. Render

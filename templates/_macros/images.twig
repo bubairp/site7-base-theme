@@ -30,7 +30,7 @@
 
 		{# SVG / GIF #}
 		{% if ext in ['svg','gif'] %}
-			<img src="{{ image.url }}" width="{{ width }}" height="{{ height }}" alt="{{ image.title }}" class="{{ classes }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
+			<img src="{{ image.url }}" width="{{ width }}" height="{{ height }}" alt="{{ (image.alt ?? null) ?: image.title }}" class="{{ classes }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
 
 		{% elseif ext in ['jpeg','jpg','png','webp'] %}
 
@@ -78,7 +78,7 @@
 					{% if srcsetItemsWebp|length %}
 						<source srcset="{{ srcsetItemsWebp|join(', ')|raw }}" sizes="{{ imgSizes }}" type="image/webp">
 					{% endif %}
-					<img class="{{ classes }} scale-with-grid" width="{{ width }}" height="{{ height }}" alt="{{ image.title }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" src="{{ firstUrl }}" srcset="{{ srcsetItems|join(', ') }}" sizes="{{ imgSizes }}" {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
+					<img class="{{ classes }} scale-with-grid" width="{{ width }}" height="{{ height }}" alt="{{ (image.alt ?? null) ?: image.title }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" src="{{ firstUrl }}" srcset="{{ srcsetItems|join(', ') }}" sizes="{{ imgSizes }}" {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
 				</picture>
 			{% endif %}
 
@@ -114,7 +114,7 @@
 		{% set isLazy = options.lazy and ('no-lazy' not in classes) %}
 
 		{% if ext in ['svg','gif'] %}
-			<img src="{{ image.url }}" width="{{ width }}" {% if height %}height="{{ height }}"{% endif %} class="{{ classes }} scale-with-grid" alt="{{ image.title }}" {% if isLazy %}loading="lazy"{% endif %} {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
+			<img src="{{ image.url }}" width="{{ width }}" {% if height %}height="{{ height }}"{% endif %} class="{{ classes }} scale-with-grid" alt="{{ (image.alt ?? null) ?: image.title }}" {% if isLazy %}loading="lazy"{% endif %} {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
 
 		{% else %}
 			{% set transform = {
@@ -133,7 +133,7 @@
 				<picture>
 					{% if webp %}<source srcset="{{ webp|raw }}" type="image/webp">
 					{% endif %}
-					<img src="{{ url }}" width="{{ width }}" {% if height %}height="{{ height }}"{% endif %} class="{{ classes }} scale-with-grid" alt="{{ image.title }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
+					<img src="{{ url }}" width="{{ width }}" {% if height %}height="{{ height }}"{% endif %} class="{{ classes }} scale-with-grid" alt="{{ (image.alt ?? null) ?: image.title }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
 				</picture>
 			{% endif %}
 		{% endif %}
@@ -165,7 +165,7 @@
 			<picture>
 				{% if webp %}<source srcset="{{ webp|raw }}" type="image/webp">
 				{% endif %}
-				<img src="{{ url }}" width="{{ width }}" height="{{ height }}" class="{{ classes }} scale-with-grid" alt="{{ image.title }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
+				<img src="{{ url }}" width="{{ width }}" height="{{ height }}" class="{{ classes }} scale-with-grid" alt="{{ (image.alt ?? null) ?: image.title }}" {% if isLazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" {% for name, value in attr %} {{ name }}="{{ value }}" {% endfor %}>
 			</picture>
 		{% endif %}
 	{% elseif width and height %}

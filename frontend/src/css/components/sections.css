@@ -955,6 +955,10 @@
     font-size: 1.0625rem;
   }
 
+  [data-theme="dark"] .split-text {
+    color: color-mix(in srgb, var(--parchment) 82%, transparent);
+  }
+
   .split-text ul {
     list-style: none;
     padding-left: 0;

@@ -1,0 +1,7 @@
+{#- CTA Banner part: the image beside the text (only when the block has one).
+	Variables come from _blocks/ctaBanner.twig. -#}
+{% import '_macros/images' as images %}
+{% import '_macros/pagestudio' as ps %}
+{% if block.image|length %}
+	<div class="md:col-span-6 text-center"{{ ps.field(block, 'image') }}>{{ images.singleImg(block.image.0, 640, {}, 'cta-image mx-auto md:mx-0') }}</div>
+{% endif %}

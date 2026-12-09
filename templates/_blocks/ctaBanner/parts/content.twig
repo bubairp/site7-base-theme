@@ -1,0 +1,14 @@
+{#- CTA Banner part: eyebrow, heading, description and buttons.
+	A theme changes this by putting its own _blocks/ctaBanner/parts/content.twig
+	in its templates/; everything else comes from the base. Variables come from
+	_blocks/ctaBanner.twig. -#}
+{% import '_components/ctaButton' as buttons %}
+{% import '_macros/pagestudio' as ps %}
+{% if ctaBannerItemDisplaySubHeading %}
+	<div class="mb-2">
+		<span class="section-eyebrow smallText-badge"{{ ps.field(block, 'plainTextSub') }}>{{ ctaBannerItemSubHeading }}</span>
+	</div>
+{% endif %}
+<{{headingTags}} class="block-heading-title cta-title"{{ ps.field(block, 'plainText') }}>{{ ctaBannerItemHeading|replace({'<span class="text-primary">': '{', '</span>': '}'})|e|replace({'{': '<em>', '}': '</em>'})|raw }}</{{headingTags}}>
+<div class="block-description cta-text tw-rich-text"{{ ps.field(block, 'Description') }}>{{ ctaBannerItemDescription }}</div>
+<div class="flex flex-wrap {{ justifyClass }} gap-3">{{ buttons.renderButton(ctaBannerItemButton) }}</div>

@@ -1,7 +1,7 @@
-{% import '_components/ctaButton' as buttons %}
-{% import "_macros/images" as images %}
+{#- CTA Banner. The markup pieces a theme may change are parts:
+	_blocks/ctaBanner/parts/content, media and background. A theme overrides
+	one by having the same file in its templates/. -#}
 {% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
-{% import '_macros/pagestudio' as ps %}
 
 {% set blockType = block.type.handle ?? '' %}
 {% set blockTypeUid = block.uid  ?? '' %}
@@ -160,34 +160,11 @@
 			<div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10 w-full">
 
 				<div class="{{ block.image|length ? 'md:col-span-6' : 'md:col-span-12 lg:col-span-12' }} {{ alignClass }}">
-					{% if ctaBannerItemDisplaySubHeading %}
-						<div class="mb-2">
-							<span class="section-eyebrow smallText-badge"{{ ps.field(block, 'plainTextSub') }}>{{ ctaBannerItemSubHeading }}</span>
-						</div>
-					{% endif %}
-					<{{headingTags}} class="block-heading-title cta-title"{{ ps.field(block, 'plainText') }}>{{ ctaBannerItemHeading|replace({'<span class="text-primary">': '{', '</span>': '}'})|e|replace({'{': '<em>', '}': '</em>'})|raw }}</{{headingTags}}>
-					<div class="block-description cta-text tw-rich-text"{{ ps.field(block, 'Description') }}>{{ ctaBannerItemDescription }}</div>
-					<div class="flex flex-wrap {{ justifyClass }} gap-3">{{ buttons.renderButton(ctaBannerItemButton) }}</div>
+					{% include '_blocks/ctaBanner/parts/content' %}
 				</div>
-				{% if block.image|length %}
-					<div class="md:col-span-6 text-center"{{ ps.field(block, 'image') }}>{{ images.singleImg(block.image.0, 640, {}, 'cta-image mx-auto md:mx-0') }}</div>
-				{% endif %}
+				{% include '_blocks/ctaBanner/parts/media' %}
 			</div>
-			{% set ctaBannerItemImageVideo = block.imageVideo.one() ?? null %}
-			{% if ctaBannerItemImageVideo %}
-				{% if ctaBannerItemImageVideo.kind == 'video' %}
-					<video class="absolute inset-0 w-full h-full object-cover opacity-25 z-0 pointer-events-none" autoplay loop muted playsinline>
-						<source src="{{ ctaBannerItemImageVideo.url }}" type="{{ ctaBannerItemImageVideo.mimeType }}">
-					</video>
-				{% elseif ctaBannerItemImageVideo.kind == 'json' %}
-					{% set embedded = craft.embeddedAssets.get(ctaBannerItemImageVideo) %}
-					{% if embedded %}
-						<div class="absolute inset-0 w-full h-full opacity-25 z-0 pointer-events-none overflow-hidden [&>iframe]:absolute [&>iframe]:top-1/2 [&>iframe]:left-1/2 [&>iframe]:-translate-x-1/2 [&>iframe]:-translate-y-1/2 [&>iframe]:w-[max(100vw,177.77vh)] [&>iframe]:h-[max(100vh,56.25vw)] [&>iframe]:max-w-none">{{ embedded.getIframeCode(['autoplay=1', 'loop=1', 'muted=1', 'controls=0', 'background=1'])|raw }}</div>
-					{% endif %}
-				{% else %}
-					<div class="absolute inset-0 w-full h-full opacity-25 bg-cover bg-center z-0" style="background-image: url('{{ images.bgImageUrl(ctaBannerItemImageVideo)|trim }}');"></div>
-				{% endif %}
-			{% endif %}
+			{% include '_blocks/ctaBanner/parts/background' %}
 		</div>
 	</div>
 </section>

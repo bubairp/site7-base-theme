@@ -1,0 +1,18 @@
+{#- CTA Banner part: the faded video, embed or image behind the box.
+	Variables come from _blocks/ctaBanner.twig. -#}
+{% import '_macros/images' as images %}
+{% set ctaBannerItemImageVideo = block.imageVideo.one() ?? null %}
+{% if ctaBannerItemImageVideo %}
+	{% if ctaBannerItemImageVideo.kind == 'video' %}
+		<video class="absolute inset-0 w-full h-full object-cover opacity-25 z-0 pointer-events-none" autoplay loop muted playsinline>
+			<source src="{{ ctaBannerItemImageVideo.url }}" type="{{ ctaBannerItemImageVideo.mimeType }}">
+		</video>
+	{% elseif ctaBannerItemImageVideo.kind == 'json' %}
+		{% set embedded = craft.embeddedAssets.get(ctaBannerItemImageVideo) %}
+		{% if embedded %}
+			<div class="absolute inset-0 w-full h-full opacity-25 z-0 pointer-events-none overflow-hidden [&>iframe]:absolute [&>iframe]:top-1/2 [&>iframe]:left-1/2 [&>iframe]:-translate-x-1/2 [&>iframe]:-translate-y-1/2 [&>iframe]:w-[max(100vw,177.77vh)] [&>iframe]:h-[max(100vh,56.25vw)] [&>iframe]:max-w-none">{{ embedded.getIframeCode(['autoplay=1', 'loop=1', 'muted=1', 'controls=0', 'background=1'])|raw }}</div>
+		{% endif %}
+	{% else %}
+		<div class="absolute inset-0 w-full h-full opacity-25 bg-cover bg-center z-0" style="background-image: url('{{ images.bgImageUrl(ctaBannerItemImageVideo)|trim }}');"></div>
+	{% endif %}
+{% endif %}

@@ -1,0 +1,8 @@
+{#- Contact part: the section heading and description.
+	A theme changes this by putting its own _blocks/contact/parts/heading.twig
+	in its templates/. Variables come from _blocks/contact.twig. -#}
+{% if headingAndContent %}
+	{% if headingAndContent.heading|length or  headingAndContent.Description|length %}
+		{% include "_components/header-content-block" %}
+	{% endif %}
+{% endif %}

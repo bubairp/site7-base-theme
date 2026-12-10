@@ -3,6 +3,7 @@
 	is the usual blockStyle; the grid of columns is its builderContainerStyle, per device.
 	The nested entries are eager-loaded by matrix-container, so this costs no query there.
 #}
+{% import '_macros/pagestudio' as ps %}
 {% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
 {% set blockStyle = block.blockStyle ?? [] %}
 {% set columns = block.builderColumns.all() %}
@@ -16,7 +17,7 @@
 	{% endif %}
 
 	{{ bsResponsive(blockStyle, scopedSel) }}
-	<section{% if block.anchorId ?? null %} id="{{ block.anchorId }}"{% endif %} class="block-section builder-container builderContainer{{ block.uid }}-style {{ bsClasses(blockStyle) }} {{ block.cssClasses ?? '' }}" data-theme="{{ themeDark ? 'dark' : 'light' }}" style="{{ bsStyle(blockStyle) }}">
+	<section{% if block.anchorId ?? null %} id="{{ block.anchorId }}"{% endif %} class="block-section builder-container builderContainer{{ block.uid }}-style {{ bsClasses(blockStyle) }} {{ block.cssClasses ?? '' }}" data-theme="{{ themeDark ? 'dark' : 'light' }}" style="{{ bsStyle(blockStyle) }}"{{ ps.node(block) }}>
 		<div class="{{ bsContainer(blockStyle, 'container mx-auto px-4') }}">
 			{% include '_builder/columns' with {
 				columns: columns,

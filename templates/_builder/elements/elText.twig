@@ -1,3 +1,4 @@
+{% import '_macros/pagestudio' as ps %}
 {% if el.editorFull|length %}
-	<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{{ el.editorFull|raw }}</div>
+	<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"{{ ps.field(el, 'editorFull') }}>{{ el.editorFull|raw }}</div>
 {% endif %}

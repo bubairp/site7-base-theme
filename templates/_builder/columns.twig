@@ -6,14 +6,21 @@
 	The display (grid, flex) comes from classes(), not here: with Hide set per device it is
 	hidden on one device and shown on another, and a second display class would clash.
 #}
+{% import '_macros/pagestudio' as ps %}
+{% set editing = ps.editing()|trim == '1' %}
 {% set perRow = min(columns|length, 6) ~ '' %}
 <div class="builder-columns {{ style.classes('grid', { columns: perRow, gap: 'md' }) }}">
 	{% for column in columns %}
 		{% set columnStyle = column.builderColumnStyle %}
-		<div class="builder-column min-w-0 flex-col {{ columnStyle.classes('flex', { gap: 'sm' }) }} {{ column.cssClasses ?? '' }}">
-			{% for el in column[elementsField].all() %}
-				{% include '_builder/element' with { el: el } only %}
+		<div class="builder-column min-w-0 flex-col {{ columnStyle.classes('flex', { gap: 'sm' }) }} {{ column.cssClasses ?? '' }}"{{ ps.node(column) }}>
+			{% set elements = column[elementsField].all() %}
+			{% for el in elements %}
+				{% include '_builder/element' with { el: el, editing: editing } only %}
 			{% endfor %}
+			{% if editing and not elements|length %}
+				{# Only while editing: somewhere to drop the first element #}
+				<div class="builder-placeholder flex min-h-24 items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line bg-surface-alt p-4 text-center text-sm text-muted">{{ 'Drop an element here'|t }}</div>
+			{% endif %}
 		</div>
 	{% endfor %}
 </div>

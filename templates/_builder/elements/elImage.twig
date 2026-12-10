@@ -1,16 +1,17 @@
 {% import '_macros/images' as images %}
 {% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
 {% set image = el.image.one() %}
 {% if image %}
 	{% set ratio = {'square': 1, 'fourThree': 4 / 3, 'sixteenNine': 16 / 9}[el.aspectRatio.value ?? 'default'] ?? null %}
 	{% set radius = style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' %}
 	{% set link = el.linkUrl ?? null %}
-	<figure class="m-0">
+	<figure class="m-0"{{ ps.field(el, 'image') }}>
 		{% if link and link.url %}<a {{ b.linkAttrs(link) }} class="block">{% endif %}
 		{{ images.singleImg(image, 1200, ratio ? { ratio: ratio } : {}, 'block h-auto w-full object-cover ' ~ radius) }}
 		{% if link and link.url %}</a>{% endif %}
 		{% if el.caption ?? null %}
-			<figcaption class="mt-2 text-sm text-muted">{{ el.caption }}</figcaption>
+			<figcaption class="mt-2 text-sm text-muted"{{ ps.field(el, 'caption') }}>{{ el.caption }}</figcaption>
 		{% endif %}
 	</figure>
 {% endif %}

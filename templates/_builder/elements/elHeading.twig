@@ -1,6 +1,7 @@
 {% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
 {% set tag = el.headingTags.value ?? null ?: 'h2' %}
 {% set link = el.linkUrl ?? null %}
-<{{ tag }} class="m-0">
+<{{ tag }} class="m-0"{{ ps.field(el, 'heading') }}>
 	{%- if link and link.url %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ el.heading }}</a>{% else %}{{ el.heading }}{% endif -%}
 </{{ tag }}>

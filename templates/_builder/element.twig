@@ -2,11 +2,12 @@
 	One builder element: its wrapper carries the style per device (BuilderStyleValue), the
 	element's own template its content. An Inner Section is a grid of columns again.
 #}
+{% import '_macros/pagestudio' as ps %}
 {% set handle = el.type.handle %}
 {% if handle == 'builderInnerSection' %}
 	{% set columns = el.builderInnerColumns.all() %}
 	{% if columns|length %}
-		<div class="builder-inner-section min-w-0 {{ el.cssClasses ?? '' }}">
+		<div class="builder-inner-section min-w-0 {{ el.cssClasses ?? '' }}"{{ ps.node(el) }}>
 			{% include '_builder/columns' with {
 				columns: columns,
 				style: el.builderContainerStyle,
@@ -22,7 +23,13 @@
 		style.has('color') or style.has('background') ? 'builder-inherit-color',
 		style.has('textSize') ? 'builder-inherit-size',
 	]|filter|join(' ') %}
-	<div{% if el.anchorId ?? null %} id="{{ el.anchorId }}"{% endif %} class="builder-el builder-{{ handle }} min-w-0 {{ style.classes('block') }} {{ inherit }} {{ el.cssClasses ?? '' }}">
-		{% include '_builder/elements/' ~ handle ignore missing with { el: el, style: style } only %}
+	<div{% if el.anchorId ?? null %} id="{{ el.anchorId }}"{% endif %} class="builder-el builder-{{ handle }} min-w-0 {{ style.classes('block') }} {{ inherit }} {{ el.cssClasses ?? '' }}"{{ ps.node(el) }}>
+		{% set content %}{% include '_builder/elements/' ~ handle ignore missing with { el: el, style: style } only %}{% endset %}
+		{% if content|trim is not empty %}
+			{{ content }}
+		{% elseif editing ?? false %}
+			{# Only while editing: an element with nothing to show yet (an image not chosen) can still be clicked #}
+			<div class="builder-placeholder rounded-[var(--radius-card)] border border-dashed border-line bg-surface-alt p-4 text-center text-sm text-muted">{{ el.type.name }}</div>
+		{% endif %}
 	</div>
 {% endif %}

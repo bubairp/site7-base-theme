@@ -28,6 +28,16 @@
 	{%- if craft.pagestudio is defined %}{{ craft.pagestudio.entry(element) }}{% endif -%}
 {%- endmacro %}
 
+{# node: on a free-form builder item (Container, column, element), so it can be selected, dragged and dropped into. #}
+{% macro node(element) -%}
+	{%- if craft.pagestudio is defined and craft.pagestudio.node is defined %}{{ craft.pagestudio.node(element) }}{% endif -%}
+{%- endmacro %}
+
+{# editing: whether a draft is being edited here (to show what visitors don't see, e.g. an empty column). #}
+{% macro editing() -%}
+	{%- if craft.pagestudio is defined and craft.pagestudio.editing() %}1{% endif -%}
+{%- endmacro %}
+
 {% macro area(name) -%}
 	{%- if craft.pagestudio is defined %}{{ craft.pagestudio.area(name) }}{% endif -%}
 {%- endmacro %}

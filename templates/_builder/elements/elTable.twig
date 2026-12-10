@@ -1,0 +1,17 @@
+{# The first row is the heading; columns empty in every row are left out #}
+{% set rows = (el.builderTable ?? [])|filter(r => r|filter(v => v|trim)|length) %}
+{% if rows|length %}
+	{% set keys = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']|filter(k => rows|filter(r => (r[k] ?? '')|trim)|length) %}
+	<div class="overflow-x-auto rounded-[var(--radius-card)] border border-solid border-line">
+		<table class="w-full border-collapse text-left text-sm">
+			<thead class="bg-surface-alt">
+				<tr>{% for k in keys %}<th scope="col" class="px-4 py-3 font-semibold text-strong">{{ rows|first[k] ?? '' }}</th>{% endfor %}</tr>
+			</thead>
+			<tbody>
+				{% for row in rows|slice(1) %}
+					<tr class="border-0 border-t border-solid border-line">{% for k in keys %}<td class="px-4 py-3 text-body">{{ row[k] ?? '' }}</td>{% endfor %}</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+{% endif %}

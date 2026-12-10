@@ -1,0 +1,7 @@
+{# One of the site's forms (Wheelform), as the Form block shows it. Its row isn't cached (builderLive). #}
+{% set form = el.selectForm ?? null %}
+{% if form and form.id ?? null %}
+	<div class="tw-card relative flex flex-col p-6 lg:p-8">
+		{% include '_forms/contact' with { form_id: form.id } %}
+	</div>
+{% endif %}

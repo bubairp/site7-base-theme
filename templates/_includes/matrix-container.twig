@@ -15,7 +15,8 @@
 	{% set builderPaths = [bc, bi] %}
 	{% for path in [bc, bi] %}
 		{% set builderPaths = builderPaths|merge([path ~ '.elImage:image', path ~ '.elVideo:video', path ~ '.elVideo:poster',
-			path ~ '.elImageBox:image', path ~ '.elTestimonial:photo', path ~ '.elGallery:images', path ~ '.elCarousel:images']) %}
+			path ~ '.elImageBox:image', path ~ '.elTestimonial:photo', path ~ '.elGallery:images', path ~ '.elCarousel:images',
+			path ~ '.elLogos:images', path ~ '.elBeforeAfter:beforeImage', path ~ '.elBeforeAfter:afterImage', path ~ '.elBlock:builderSavedPick']) %}
 	{% endfor %}
 	{% set matrixContainerData = matrixContentField
         .with(builderPaths|merge([
@@ -58,7 +59,7 @@
 					{% if currentUser and currentUser.admin %}
 						<div class="container mx-auto px-4 py-4"><p class="m-0 rounded-[var(--radius-card)] border border-dashed border-line bg-surface-alt px-4 py-3 text-sm text-muted">{{ "The block {name} isn't installed on this site, so it isn't shown. Install it in Site7 Studio → Library."|t('site', { name: itemField.type.name }) }}</p></div>
 					{% endif %}
-				{% elseif itemField.type.handle in dynamicBlocks %}
+				{% elseif itemField.type.handle in dynamicBlocks or (itemField.type.handle == 'builderContainer' and builderLive(itemField)) %}
 					{% include blockTemplate with { block: itemField } %}
 				{% else %}
 					{% cache using key item_cache_key %}

@@ -1,0 +1,24 @@
+{#
+	Days, hours, minutes and seconds to a date (Alpine, already on every page). The page is
+	cached, so the numbers come from the browser's clock; without script it shows the date.
+#}
+{% import '_macros/pagestudio' as ps %}
+{% set end = el.dateAndTime ?? null %}
+{% if end %}
+	{% set done = (el.doneText ?? '')|trim ?: 'This has ended.'|t %}
+	<div class="flex flex-col gap-3" x-data="{ end: {{ end|date('U') }}000, left: ['–', '–', '–', '–'], done: false,
+		tick() { const s = Math.max(0, Math.floor((this.end - Date.now()) / 1000)); this.done = s === 0; this.left = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60].map((n, i) => i ? String(n).padStart(2, '0') : String(n)) },
+		init() { this.tick(); if (!this.done) { const t = setInterval(() => { this.tick(); if (this.done) clearInterval(t) }, 1000) } } }">
+		{% if el.label ?? null %}<span class="text-sm font-medium text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>{% endif %}
+		<div class="flex flex-wrap gap-3" x-show="!done" role="timer" aria-label="{{ 'Ends {date}'|t('site', { date: end|date('long') }) }}">
+			{% for unit in ['Days'|t, 'Hours'|t, 'Minutes'|t, 'Seconds'|t] %}
+				<span class="flex min-w-[4.5rem] flex-col items-center rounded-[var(--radius-card)] bg-surface-alt px-3 py-2">
+					<span class="builder-counter text-3xl font-semibold leading-tight tabular-nums text-strong" x-text="left[{{ loop.index0 }}]">–</span>
+					<span class="text-xs uppercase tracking-wider text-muted">{{ unit }}</span>
+				</span>
+			{% endfor %}
+		</div>
+		<p class="m-0 text-body" x-show="done" x-cloak{{ ps.field(el, 'doneText') }}>{{ done }}</p>
+		<noscript><p class="m-0 text-body">{{ 'Ends {date}'|t('site', { date: end|date('long') }) }}</p></noscript>
+	</div>
+{% endif %}

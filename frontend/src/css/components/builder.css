@@ -39,3 +39,18 @@
   background: currentColor;
   border-radius: 9999px;
 }
+
+/* Saved Section element: its row's columns side by side only when the element is wide
+   enough; in a narrow column they stack (a container query, so it follows the column, not
+   the screen) */
+.builder-elBlock {
+  container-type: inline-size;
+}
+@container (max-width: 40rem) {
+  .builder-elBlock .builder-columns {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .builder-elBlock .builder-column {
+    grid-column: auto !important;
+  }
+}

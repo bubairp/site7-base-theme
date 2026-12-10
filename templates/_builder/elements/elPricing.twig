@@ -1,0 +1,31 @@
+{% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
+{% set hl = el.builderHighlight ?? false %}
+{% set link = el.linkUrl ?? null %}
+{% set features = (el.builderIconList ?? [])|filter(r => (r.text ?? '')|trim) %}
+<div class="relative flex h-full flex-col gap-5 rounded-[var(--radius-card)] border-2 border-solid bg-surface p-6 lg:p-8 {{ hl ? 'border-primary shadow-[var(--shadow-float)]' : 'border-line' }}">
+	{% if el.badgeText ?? null %}
+		<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider text-on-primary"{{ ps.field(el, 'badgeText') }}>{{ el.badgeText }}</span>
+	{% endif %}
+	<div class="flex flex-col gap-2">
+		<h3 class="m-0 text-xl"{{ ps.field(el, 'heading') }}>{{ el.heading }}</h3>
+		<div class="flex items-baseline gap-1">
+			<span class="builder-counter text-4xl font-semibold leading-none text-strong"{{ ps.field(el, 'price') }}>{{ el.price }}</span>
+			{% if el.pricePeriod ?? null %}<span class="text-muted"{{ ps.field(el, 'pricePeriod') }}>{{ el.pricePeriod }}</span>{% endif %}
+		</div>
+		{% if el.priceNote ?? null %}<p class="m-0 text-sm text-muted"{{ ps.field(el, 'priceNote') }}>{{ b.lines(el.priceNote) }}</p>{% endif %}
+	</div>
+	{% if features|length %}
+		<ul class="m-0 flex list-none flex-col gap-2 p-0">
+			{% for row in features %}
+				<li class="flex items-start gap-2">
+					<i class="builder-icon {{ b.icon(row.icon ?: 'check')|trim }} mt-[0.2em] shrink-0 text-primary" aria-hidden="true"></i>
+					<span>{{ row.text }}</span>
+				</li>
+			{% endfor %}
+		</ul>
+	{% endif %}
+	{% if link and link.url %}
+		<a {{ b.linkAttrs(link) }} class="tw-btn {{ hl ? 'tw-btn-primary' : 'tw-btn-outline' }} mt-auto w-full justify-center"><span{{ ps.field(el, 'linkUrl') }}>{{ link.label ?: link.url }}</span></a>
+	{% endif %}
+</div>

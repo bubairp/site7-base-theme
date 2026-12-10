@@ -1,0 +1,10 @@
+{# Client or partner logos in a row: quiet until pointed at #}
+{% import '_macros/images' as images %}
+{% set list = el.images.all() %}
+{% if list|length %}
+	<ul class="m-0 flex list-none flex-wrap items-center justify-center gap-x-10 gap-y-6 p-0">
+		{% for image in list %}
+			<li>{{ images.singleImg(image, 320, {}, 'block h-10 w-auto max-w-[10rem] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none md:h-12') }}</li>
+		{% endfor %}
+	</ul>
+{% endif %}

@@ -1,0 +1,16 @@
+{#
+	A saved section (Saved sections channel) inside a column: its row's columns. Left out when
+	this element is itself in a saved section, so a section can't hold itself.
+#}
+{% set saved = el.builderSavedPick.one() ?? null %}
+{% set root = el %}
+{% for i in 1..6 %}{% set root = root.owner ?? root %}{% endfor %}
+{% if saved and (root.section.handle ?? null) != 'builderSaved' %}
+	{% set row = saved.builderSavedRow.one() ?? null %}
+	{% if row %}
+		{% set columns = row.builderColumns.all() %}
+		{% if columns|length %}
+			{% include '_builder/columns' with { columns: columns, style: row.builderContainerStyle, elementsField: 'builderElements' } only %}
+		{% endif %}
+	{% endif %}
+{% endif %}

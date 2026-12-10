@@ -1,0 +1,15 @@
+{# Google's map loads only when asked for (a click), so it costs nothing on page load #}
+{% set address = (el.mapAddress ?? '')|trim %}
+{% if address %}
+	{% set src = 'https://www.google.com/maps?q=' ~ address|url_encode ~ '&output=embed' %}
+	<div class="relative overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }} {{ style.has('height') ? 'h-full' : 'aspect-[4/3] md:aspect-video' }} bg-surface-alt" x-data="{ on: false }">
+		<button type="button" class="absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center gap-2 border-0 bg-transparent p-4 text-center text-body" x-show="!on" @click="on = true">
+			<i class="ti ti-map-pin text-4xl text-primary" aria-hidden="true"></i>
+			<span class="font-medium text-strong">{{ address }}</span>
+			<span class="text-sm text-muted">{{ 'Show the map'|t }}</span>
+		</button>
+		<template x-if="on">
+			<iframe src="{{ src }}" class="absolute inset-0 h-full w-full border-0" title="{{ address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+		</template>
+	</div>
+{% endif %}

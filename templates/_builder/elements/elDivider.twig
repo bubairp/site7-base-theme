@@ -1,0 +1,2 @@
+{% set line = {'dashed': 'border-dashed', 'dotted': 'border-dotted'}[el.builderDividerStyle.value ?? 'solid'] ?? 'border-solid' %}
+<hr class="m-0 border-0 border-t border-line {{ line }}">

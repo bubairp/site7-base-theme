@@ -1,0 +1,19 @@
+{#
+	A Container's or Inner Section's columns: a grid, its columns per row by default one per
+	column (up to 6) on desktop and tablet, one on mobile; each column a stack of elements.
+	columns: the column entries; style: the Container's BuilderStyleValue;
+	elementsField: builderElements (in a Container) or builderInnerElements (in an Inner Section).
+	The display (grid, flex) comes from classes(), not here: with Hide set per device it is
+	hidden on one device and shown on another, and a second display class would clash.
+#}
+{% set perRow = min(columns|length, 6) ~ '' %}
+<div class="builder-columns {{ style.classes('grid', { columns: perRow, gap: 'md' }) }}">
+	{% for column in columns %}
+		{% set columnStyle = column.builderColumnStyle %}
+		<div class="builder-column min-w-0 flex-col {{ columnStyle.classes('flex', { gap: 'sm' }) }} {{ column.cssClasses ?? '' }}">
+			{% for el in column[elementsField].all() %}
+				{% include '_builder/element' with { el: el } only %}
+			{% endfor %}
+		</div>
+	{% endfor %}
+</div>

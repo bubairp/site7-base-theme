@@ -1,0 +1,12 @@
+/* components/builder.css: the free-form builder (site7-engine docs/26) */
+
+/* A colour, background or text size set on a builder element wins over the element's
+   own (headings, icons, rich text). Outside @layer on purpose, so it also wins over the
+   templates' text-primary / text-4xl utilities. */
+.builder-inherit-color :is(h1, h2, h3, h4, h5, h6, .builder-icon, .tw-rich-text) {
+  color: inherit;
+}
+
+.builder-inherit-size :is(h1, h2, h3, h4, h5, h6, .builder-icon, .tw-rich-text) {
+  font-size: inherit;
+}

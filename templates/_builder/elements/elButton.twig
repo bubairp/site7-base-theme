@@ -1,0 +1,11 @@
+{% import '_builder/macros' as b %}
+{% set link = el.linkUrl ?? null %}
+{% if link and link.url %}
+	{% set look = el.builderButtonStyle.value ?? null ?: 'primary' %}
+	{% set size = el.builderButtonSize.value ?? null ?: 'md' %}
+	{% set icon = b.icon(el.iconClass ?? '')|trim %}
+	<a {{ b.linkAttrs(link) }} class="tw-btn tw-btn-{{ look }}{{ size != 'md' ? ' tw-btn-' ~ size }}">
+		{%- if icon %}<i class="{{ icon }}" aria-hidden="true"></i> {% endif -%}
+		{{ link.label ?: link.url }}
+	</a>
+{% endif %}

@@ -1,0 +1,16 @@
+{# Free-form builder helpers #}
+
+{# A Tabler icon's classes from what an editor typed: "phone", "ti-phone" or "ti ti-phone" #}
+{% macro icon(value) %}
+	{%- set name = (value ?? '')|trim -%}
+	{%- if name -%}
+		{{- (name starts with 'ti-' or name starts with 'ti ' ? name : 'ti-' ~ name)|icon -}}
+	{%- endif -%}
+{% endmacro %}
+
+{# href and target of a Link field value, for an <a> #}
+{% macro linkAttrs(link) %}
+	{%- if link and link.url -%}
+		href="{{ link.url }}"{% if link.target %} target="{{ link.target }}" rel="noopener"{% endif %}
+	{%- endif -%}
+{% endmacro %}

@@ -1,0 +1,28 @@
+{#
+	Free-form builder: a Container (docs/26 §3). Section style (background, spacing, width)
+	is the usual blockStyle; the grid of columns is its builderContainerStyle, per device.
+	The nested entries are eager-loaded by matrix-container, so this costs no query there.
+#}
+{% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
+{% set blockStyle = block.blockStyle ?? [] %}
+{% set columns = block.builderColumns.all() %}
+
+{% if columns|length %}
+	{% set scopedSel = '.builderContainer' ~ block.uid ~ '-style' %}
+	{% set themeDark = null %}
+	{% set blockStyleData = blockStyle|length ? blockStyle.one() : null %}
+	{% if blockStyleData and blockStyleData.background is defined %}
+		{% set themeDark = blockStyleData.background.one().themeDark ?? null %}
+	{% endif %}
+
+	{{ bsResponsive(blockStyle, scopedSel) }}
+	<section{% if block.anchorId ?? null %} id="{{ block.anchorId }}"{% endif %} class="block-section builder-container builderContainer{{ block.uid }}-style {{ bsClasses(blockStyle) }} {{ block.cssClasses ?? '' }}" data-theme="{{ themeDark ? 'dark' : 'light' }}" style="{{ bsStyle(blockStyle) }}">
+		<div class="{{ bsContainer(blockStyle, 'container mx-auto px-4') }}">
+			{% include '_builder/columns' with {
+				columns: columns,
+				style: block.builderContainerStyle,
+				elementsField: 'builderElements',
+			} only %}
+		</div>
+	</section>
+{% endif %}

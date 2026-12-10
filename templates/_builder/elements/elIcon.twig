@@ -1,0 +1,10 @@
+{% import '_builder/macros' as b %}
+{% set icon = b.icon(el.iconClass ?? '')|trim %}
+{% if icon %}
+	{% set size = {'small': 'text-2xl', 'large': 'text-6xl'}[el.iconSize.value ?? 'default'] ?? 'text-4xl' %}
+	{% set link = el.linkUrl ?? null %}
+	{% set tag = link and link.url ? 'a' : 'span' %}
+	<{{ tag }} {% if tag == 'a' %}{{ b.linkAttrs(link) }} aria-label="{{ link.label ?: link.url }}"{% endif %} class="builder-icon inline-flex leading-none text-primary {{ style.has('textSize') ? '' : size }}">
+		<i class="{{ icon }}" aria-hidden="true"></i>
+	</{{ tag }}>
+{% endif %}

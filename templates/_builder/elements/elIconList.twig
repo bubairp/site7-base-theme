@@ -1,0 +1,13 @@
+{% import '_builder/macros' as b %}
+{% set rows = (el.builderIconList ?? [])|filter(r => (r.text ?? '')|trim) %}
+{% if rows|length %}
+	<ul class="m-0 flex list-none flex-col gap-2 p-0">
+		{% for row in rows %}
+			{% set icon = b.icon(row.icon ?: 'check')|trim %}
+			<li class="flex items-start gap-2">
+				<i class="builder-icon {{ icon }} mt-[0.2em] shrink-0 text-primary" aria-hidden="true"></i>
+				{% if row.url ?? null %}<a href="{{ row.url }}" class="text-inherit hover:underline">{{ row.text }}</a>{% else %}<span>{{ row.text }}</span>{% endif %}
+			</li>
+		{% endfor %}
+	</ul>
+{% endif %}

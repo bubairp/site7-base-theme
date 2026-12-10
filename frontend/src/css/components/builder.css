@@ -11,6 +11,47 @@
   font-size: inherit;
 }
 
+/* An element's text colour (Style → Colours) reaches all its text: labels, captions, quotes,
+   tab and accordion titles (they use the theme's text colours, muted a little softer), a
+   button's or badge's label too. Links keep theirs (Link colour). */
+.builder-text-color {
+  --color-strong: var(--bs-color);
+  --color-ink: var(--bs-color);
+  --color-body: var(--bs-color);
+  --color-charcoal: var(--bs-color);
+  --color-muted: color-mix(in srgb, var(--bs-color) 78%, transparent);
+  --color-graphite: color-mix(in srgb, var(--bs-color) 78%, transparent);
+}
+
+.builder-text-color :is(.tw-btn, .builder-badge) {
+  color: var(--bs-color);
+}
+
+/* An element's text size (Style → Text) scales all its text and keeps its steps: a label or
+   caption set smaller (text-sm…) stays that much smaller than the size chosen */
+.builder-inherit-size * {
+  --text-xs: 0.75em;
+  --text-sm: 0.875em;
+  --text-base: 1em;
+  --text-lg: 1.125em;
+  --text-xl: 1.25em;
+  --text-2xl: 1.5em;
+  --text-3xl: 1.875em;
+  --text-4xl: 2.25em;
+  --text-5xl: 3em;
+  --text-6xl: 3.75em;
+}
+
+.builder-inherit-size .tw-btn {
+  font-size: 0.9375em;
+}
+
+/* Icon colour (Style → Colours, on elements with icons): the icons only, over the element's
+   text colour too; a Social Icons link keeps its hover colour */
+.builder-icon-color .builder-icon:not(a:hover) {
+  color: var(--bs-icon);
+}
+
 /* Progress Bar: the browser's own <progress>, in the theme's colours (a colour set on the
    element colours the bar) */
 .builder-progress {
@@ -94,6 +135,31 @@
 
 .builder-link-color a:not(.tw-btn):not(.builder-link-color [data-theme="light"] *) {
   color: var(--bs-link);
+}
+
+/* A text colour or size on a section or column (Style → Colours / Text): every element's text in it
+   takes it, muted text a little softer. Headings keep theirs (Heading colour and their own size set
+   them); an element's own colour or size wins (it is nearer); a light card inside keeps the theme's. */
+.builder-box-color {
+  --color-body: var(--bs-color);
+  --color-charcoal: var(--bs-color);
+  --color-muted: color-mix(in srgb, var(--bs-color) 78%, transparent);
+  --color-graphite: color-mix(in srgb, var(--bs-color) 78%, transparent);
+}
+
+.builder-box-color :is(.tw-rich-text, .builder-icon-list):not(.builder-box-color [data-theme="light"] *) {
+  color: var(--bs-color);
+}
+
+.builder-box-color [data-theme="light"] {
+  --color-body: var(--text-body);
+  --color-charcoal: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-graphite: var(--text-muted);
+}
+
+.builder-box-size :is(.tw-rich-text, .builder-icon-list) {
+  font-size: inherit;
 }
 
 /* Background video (builder-bgvideo.js): fades in once it plays, over the poster */

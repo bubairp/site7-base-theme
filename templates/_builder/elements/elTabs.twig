@@ -8,13 +8,13 @@
 	{% set id = 'tabs-' ~ el.id %}
 	{% set count = rows|length %}
 	<div class="flex flex-col gap-4" x-data="{ tab: 0, go(i) { this.tab = (i + {{ count }}) % {{ count }}; this.$nextTick(() => this.$refs['t' + this.tab].focus()) } }">
-		<div role="tablist" class="flex flex-wrap gap-1 border-b border-line" @keydown.right.prevent="go(tab + 1)" @keydown.left.prevent="go(tab - 1)">
+		<div role="tablist" class="border-b border-line" @keydown.right.prevent="go(tab + 1)" @keydown.left.prevent="go(tab - 1)">
 			{% for row in rows %}
 				{% set i = loop.index0 %}
 				<button type="button" role="tab" id="{{ id }}-t{{ i }}" x-ref="t{{ i }}" aria-controls="{{ id }}-p{{ i }}"
 					aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}"
 					:aria-selected="tab === {{ i }} ? 'true' : 'false'" :tabindex="tab === {{ i }} ? 0 : -1" @click="tab = {{ i }}"
-					class="-mb-px cursor-pointer border-0 border-b-2 bg-transparent px-4 py-2 font-medium {{ loop.first ? 'border-primary text-strong' : 'border-transparent text-muted' }}"
+					class="-mb-px inline-block cursor-pointer border-0 border-b-2 bg-transparent px-4 py-2 font-medium {{ loop.first ? 'border-primary text-strong' : 'border-transparent text-muted' }}"
 					:class="tab === {{ i }} ? 'border-primary text-strong' : 'border-transparent text-muted'">{{ row.title }}</button>
 			{% endfor %}
 		</div>

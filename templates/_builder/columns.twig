@@ -10,13 +10,19 @@
 {% import '_macros/pagestudio' as ps %}
 {% set editing = ps.editing()|trim == '1' %}
 {% set perRow = min(columns|length, 6) ~ '' %}
+{# The row's columns on each screen (as the grid's classes make them): a column's span is kept within it #}
+{% set spanLimit = {
+	desktop: style.get('desktop', 'columns') ?? perRow,
+	tablet: style.effective('tablet', 'columns') ?? perRow,
+	mobile: style.get('mobile', 'columns') ?? '1',
+} %}
 <div class="builder-columns grid {{ style.classes('grid', { columns: perRow, gap: 'md' }, 'grid') }}">
 	{% for column in columns %}
 		{% set columnStyle = column.builderColumnStyle %}
 		{% set media = (column.bgImage ?? null) ? column.bgImage.one() : null %}
 		{% set dark = columnStyle.dark(media is not null) %}
 		{% set vars = columnStyle.vars() %}
-		<div class="builder-column relative isolate min-w-0 flex-col {{ columnStyle.classes('flex', { gap: 'sm' }) }} {{ column.cssClasses ?? '' }}"{% if dark is not null %} data-theme="{{ dark ? 'dark' : 'light' }}"{% endif %}{% if vars %} style="{{ vars }}"{% endif %}{{ ps.node(column) }}>
+		<div class="builder-column relative isolate min-w-0 flex-col {{ columnStyle.has('color') ? 'builder-box-color' }} {{ columnStyle.has('textSize') ? 'builder-box-size' }} {{ columnStyle.classes('flex', { gap: 'sm' }, 'self', spanLimit) }} {{ column.cssClasses ?? '' }}"{% if dark is not null %} data-theme="{{ dark ? 'dark' : 'light' }}"{% endif %}{% if vars %} style="{{ vars }}"{% endif %}{{ ps.node(column) }}>
 			{% include '_builder/background' with { style: columnStyle, media: media, poster: null } only %}
 			{% set elements = column[elementsField].all() %}
 			{% for el in elements %}

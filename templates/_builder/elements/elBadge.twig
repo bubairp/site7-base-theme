@@ -4,5 +4,5 @@
 		primary: 'bg-primary text-on-primary', accent: 'bg-accent text-on-primary', neutral: 'bg-surface-alt text-strong',
 		success: 'bg-success/15 text-success', warning: 'bg-warning/15 text-warning', danger: 'bg-danger/15 text-danger',
 	}[el.builderBadgeStyle.value ?? 'primary'] ?? 'bg-primary text-on-primary' %}
-	<span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider {{ look }}"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
+	<span class="builder-badge inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider {{ look }}"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
 {% endif %}

@@ -1,7 +1,7 @@
-{% import "_macros/images" as images %}
+{#- Image with Text. The markup pieces a theme may change are parts:
+	_blocks/imageWithText/parts/heading, media and copy. A theme overrides one
+	by having the same file in its templates/. -#}
 {% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
-{% import '_components/ctaButton' as buttons %}
-{% import '_macros/pagestudio' as ps %}
 {% set headingAndContent = block.headingAndContent.one() %}
 {% set blockStyle = block.blockStyle ?? [] %}
 {% set blockType = block.type.handle ?? '' %}
@@ -60,49 +60,15 @@
 	{{ bsResponsive(blockStyle, scopedSel) }}
 	<section class="block-section split-section {{ blockType }}{{blockTypeUid}}-style {{ bsClasses(blockStyle) }}" data-theme="{{ themeSwitche ? 'dark' : 'light' }}" style="{{ bsStyle(blockStyle) }}">
 		<div class="{{ isFullWidth ? 'split-full' : containerWidth }}">
-			{% if headingAndContent %}
-				{% if headingAndContent.heading|length or headingAndContent.Description|length %}
-					{% if isFullWidth %}<div class="container mx-auto px-4">{% endif %}
-					{% include "_components/header-content-block" %}
-					{% if isFullWidth %}</div>{% endif %}
-				{% endif %}
-			{% endif %}
+			{% include '_blocks/imageWithText/parts/heading' %}
 
 			<div class="split-grid {{ isColumnReverse ? 'is-reversed' : '' }}">
 				<div class="split-media {{ isColumnReverse ? 'lg:order-2' : '' }}">
-					{% if media %}
-						<div class="split-frame is-{{ mediaKind }} {{ isImageBorderRadius ? 'is-rounded' : 'is-square' }}" {% if shapeRatio %}style="--split-ratio: {{ shapeRatio }};"{% endif %}{{ layout.getFieldByHandle('imageVideo') ? ps.field(block, 'imageVideo') : '' }}>
-							{% if mediaKind == 'image' %}
-								{{ images.singleImg(media, 1000, imageRatio ? {'ratio': imageRatio} : {}, 'split-image w-full ' ~ (isImageBorderRadius ? 'is-rounded' : 'is-square'), {}) }}
-							{% elseif mediaKind == 'video' %}
-								{# A video file plays like the banners: muted, looped, inline, no controls #}
-								<video class="split-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-									<source src="{{ media.url }}" type="{{ media.mimeType }}">
-								</video>
-							{% else %}
-								{% set embedded = craft.embeddedAssets.get(media) %}
-								{% if embedded %}
-									{{ embedded.getIframeCode(['autoplay=0', 'loop=0', 'background=0', 'class=split-embed'])|raw }}
-								{% endif %}
-							{% endif %}
-						</div>
-					{% endif %}
+					{% include '_blocks/imageWithText/parts/media' %}
 				</div>
 
 				<div class="split-copy {{ isColumnReverse ? 'lg:order-1' : '' }}">
-					<div class="flex flex-col justify-center {{ align == 'center' ? 'items-center text-center' : (align == 'right' ? 'items-end text-right' : 'items-start text-left') }}">
-						{% if block.title %}
-							{# {word} is the accent; older sites wrote it as <span class="text-primary">word</span> #}
-							<{{titleTags}} class="block-heading-title split-title w-full"{{ ps.field(block, 'title') }}>{{ block.title|replace({'<span class="text-primary">': '{', '</span>': '}'})|e|replace({'{': '<em>', '}': '</em>'})|raw }}</{{titleTags}}>
-						{% endif %}
-
-						<div class="block-description split-text tw-rich-text w-full"{{ ps.field(block, 'textContent') }}>{{ block.textContent }}</div>
-
-						{% set imageTextBtn = layout.getFieldByHandle('button') ? block.button : null %}
-						{% if imageTextBtn|length %}
-							<div class="flex flex-wrap items-center gap-4 pt-2 lg:pt-4">{{ buttons.renderButton(imageTextBtn) }}</div>
-						{% endif %}
-					</div>
+					{% include '_blocks/imageWithText/parts/copy' %}
 				</div>
 			</div>
 		</div>

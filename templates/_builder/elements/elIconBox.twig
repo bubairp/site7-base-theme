@@ -1,0 +1,20 @@
+{% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
+{% set icon = b.icon(el.iconClass ?? '')|trim %}
+{% set link = el.linkUrl ?? null %}
+{% set linked = link and link.url %}
+<div class="flex flex-col gap-3">
+	{% if icon %}
+		<span class="builder-icon inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-alt text-3xl leading-none text-primary">
+			<i class="{{ icon }}" aria-hidden="true"></i>
+		</span>
+	{% endif %}
+	{% if el.heading ?? null %}
+		<h3 class="m-0 text-xl"{{ ps.field(el, 'heading') }}>
+			{%- if linked %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ el.heading }}</a>{% else %}{{ el.heading }}{% endif -%}
+		</h3>
+	{% endif %}
+	{% if el.editorFull|length %}
+		<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"{{ ps.field(el, 'editorFull') }}>{{ el.editorFull|raw }}</div>
+	{% endif %}
+</div>

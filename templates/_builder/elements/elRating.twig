@@ -1,0 +1,8 @@
+{% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
+<div class="flex flex-wrap items-center gap-2">
+	{{ b.stars(el.rating, style.has('textSize') ? '' : 'text-2xl') }}
+	{% if el.label ?? null %}
+		<span class="text-sm text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
+	{% endif %}
+</div>

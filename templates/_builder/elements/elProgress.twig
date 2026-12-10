@@ -1,0 +1,12 @@
+{# A labelled bar; the browser's own <progress>, styled in components/builder.css #}
+{% import '_macros/pagestudio' as ps %}
+{% set p = max(0, min(100, el.percent ?? 0)) %}
+<div class="flex flex-col gap-2">
+	{% if el.label ?? null %}
+		<div class="flex items-baseline justify-between gap-4 text-sm">
+			<span class="font-medium text-strong"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
+			<span class="tabular-nums text-muted">{{ p|round }}%</span>
+		</div>
+	{% endif %}
+	<progress class="builder-progress" value="{{ p }}" max="100" aria-label="{{ el.label ?: 'Progress'|t }}">{{ p|round }}%</progress>
+</div>

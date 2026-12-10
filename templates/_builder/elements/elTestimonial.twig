@@ -1,0 +1,21 @@
+{% import '_macros/images' as images %}
+{% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
+{% if el.quote ?? null %}
+	{% set photo = el.photo.one() %}
+	<figure class="m-0 flex flex-col gap-4">
+		{% if el.rating ?? null %}{{ b.stars(el.rating, 'text-lg') }}{% endif %}
+		<blockquote class="m-0 text-lg text-strong"{{ ps.field(el, 'quote') }}>{{ b.lines(el.quote) }}</blockquote>
+		{% if (el.personName ?? null) or photo %}
+			<figcaption class="flex items-center gap-3">
+				{% if photo %}
+					{{ images.singleImg(photo, 96, { ratio: 1 }, 'h-12 w-12 shrink-0 rounded-full object-cover') }}
+				{% endif %}
+				<span class="flex flex-col">
+					{% if el.personName ?? null %}<span class="font-semibold text-strong"{{ ps.field(el, 'personName') }}>{{ el.personName }}</span>{% endif %}
+					{% if el.personRole ?? null %}<span class="text-sm text-muted"{{ ps.field(el, 'personRole') }}>{{ el.personRole }}</span>{% endif %}
+				</span>
+			</figcaption>
+		{% endif %}
+	</figure>
+{% endif %}

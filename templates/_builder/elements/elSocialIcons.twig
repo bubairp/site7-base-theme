@@ -1,0 +1,24 @@
+{# Round icon links; the icon comes from the link's address #}
+{% set networks = {
+	'facebook.': 'facebook', 'fb.com': 'facebook', 'instagram.': 'instagram', 'twitter.': 'x', 'x.com': 'x',
+	'linkedin.': 'linkedin', 'youtube.': 'youtube', 'youtu.be': 'youtube', 'tiktok.': 'tiktok',
+	'pinterest.': 'pinterest', 'github.': 'github', 'wa.me': 'whatsapp', 'whatsapp.': 'whatsapp',
+	't.me': 'telegram', 'threads.': 'threads', 'dribbble.': 'dribbble', 'behance.': 'behance', 'vimeo.': 'vimeo',
+} %}
+{% set rows = (el.builderSocialLinks ?? [])|filter(r => (r.url ?? '')|trim matches '/^(https?:|mailto:|tel:)/i') %}
+{% if rows|length %}
+	<ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+		{% for row in rows %}
+			{% set url = row.url|trim %}
+			{% set network = networks|filter((v, k) => k in url|lower)|first %}
+			{% set icon = network ? 'ti-brand-' ~ network : (url starts with 'mailto:' ? 'ti-mail' : (url starts with 'tel:' ? 'ti-phone' : 'ti-world')) %}
+			{% set name = row.label ?: (network ? network|capitalize : url|replace('/^(https?:\\/\\/|mailto:|tel:)(www\\.)?/i', '')|split('/')|first) %}
+			<li>
+				<a href="{{ url }}"{% if url starts with 'http' %} target="_blank" rel="noopener"{% endif %} aria-label="{{ name }}" title="{{ name }}"
+					class="builder-icon inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-alt text-xl leading-none text-strong no-underline transition-colors hover:bg-primary hover:text-on-primary motion-reduce:transition-none">
+					<i class="ti {{ icon }}" aria-hidden="true"></i>
+				</a>
+			</li>
+		{% endfor %}
+	</ul>
+{% endif %}

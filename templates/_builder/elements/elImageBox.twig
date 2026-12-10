@@ -1,0 +1,23 @@
+{% import '_macros/images' as images %}
+{% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
+{% set image = el.image.one() %}
+{% set link = el.linkUrl ?? null %}
+{% set linked = link and link.url %}
+<div class="flex flex-col gap-3">
+	{% if image %}
+		<figure class="m-0 overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }}"{{ ps.field(el, 'image') }}>
+			{% if linked %}<a {{ b.linkAttrs(link) }} class="block" tabindex="-1" aria-hidden="true">{% endif %}
+			{{ images.singleImg(image, 800, { ratio: 4 / 3 }, 'block h-auto w-full object-cover') }}
+			{% if linked %}</a>{% endif %}
+		</figure>
+	{% endif %}
+	{% if el.heading ?? null %}
+		<h3 class="m-0 text-xl"{{ ps.field(el, 'heading') }}>
+			{%- if linked %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ el.heading }}</a>{% else %}{{ el.heading }}{% endif -%}
+		</h3>
+	{% endif %}
+	{% if el.editorFull|length %}
+		<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"{{ ps.field(el, 'editorFull') }}>{{ el.editorFull|raw }}</div>
+	{% endif %}
+</div>

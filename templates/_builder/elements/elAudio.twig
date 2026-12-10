@@ -1,0 +1,28 @@
+{#
+	SoundCloud or Spotify: a play button; the player (and its scripts) load only on a click.
+	An audio file: the browser's own player, preload="none".
+#}
+{% set url = (el.audioUrl ?? '')|trim %}
+{% set embed = null %}
+{% set height = 166 %}
+{% if url matches '/^https:\\/\\/(www\\.|m\\.)?soundcloud\\.com\\//i' %}
+	{% set embed = 'https://w.soundcloud.com/player/?url=' ~ url|url_encode ~ '&auto_play=true&visual=false' %}
+{% elseif url matches '/^https:\\/\\/open\\.spotify\\.com\\/(intl-[a-z-]+\\/)?(track|album|playlist|episode|show|artist)\\/[A-Za-z0-9]+/i' %}
+	{% set path = url|replace('/^https:\\/\\/open\\.spotify\\.com\\/(?:intl-[a-z-]+\\/)?((?:track|album|playlist|episode|show|artist)\\/[A-Za-z0-9]+).*$/i', '$1') %}
+	{% set embed = 'https://open.spotify.com/embed/' ~ path ~ '?autoplay=1' %}
+	{% set height = path starts with 'track' or path starts with 'episode' ? 152 : 352 %}
+{% endif %}
+
+{% if embed %}
+	<div x-data="{ on: false }">
+		<button type="button" x-show="!on" @click="on = true" class="flex w-full cursor-pointer items-center gap-4 rounded-[var(--radius-card)] border border-solid border-line bg-surface-alt p-4 text-left text-strong">
+			<span class="tw-btn tw-btn-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-full p-0"><i class="ti ti-player-play text-xl" aria-hidden="true"></i></span>
+			<span class="font-medium">{{ 'Play'|t }} <span class="text-sm font-normal text-muted">({{ url matches '/soundcloud/i' ? 'SoundCloud' : 'Spotify' }})</span></span>
+		</button>
+		<template x-if="on">
+			<iframe src="{{ embed }}" class="block w-full rounded-[var(--radius-card)] border-0" height="{{ height }}" title="{{ 'Audio player'|t }}" allow="autoplay; encrypted-media; clipboard-write" loading="lazy"></iframe>
+		</template>
+	</div>
+{% elseif url matches '/^https?:\\/\\/.+\\.(mp3|m4a|ogg|oga|wav|aac)(\\?.*)?$/i' or url matches '/^\\/.+\\.(mp3|m4a|ogg|oga|wav|aac)$/i' %}
+	<audio class="block w-full" controls preload="none" src="{{ url }}"></audio>
+{% endif %}

@@ -1,0 +1,23 @@
+{# Images in a slider (the site's Swiper, frontend components/carousel.js, loaded only when a .swiper is on the page) #}
+{% import '_macros/images' as images %}
+{% set list = el.images.all() %}
+{% if list|length %}
+	{% set per = (el.builderPerRow.value ?? '3')|number_format(0) + 0 %}
+	{% set ratio = {'square': 1, 'fourThree': 4 / 3, 'sixteenNine': 16 / 9}[el.aspectRatio.value ?? 'default'] ?? 4 / 3 %}
+	{% set config = {
+		spaceBetween: 16,
+		slidesPerView: 1,
+		pagination: { el: '.swiper-pagination', clickable: true },
+		breakpoints: { '576': { slidesPerView: min(per, 2) }, '992': { slidesPerView: per } },
+	} %}
+	<div class="swiper" data-swiper-options='{{ config|json_encode|raw }}'>
+		<div class="swiper-wrapper">
+			{% for image in list %}
+				<div class="swiper-slide">
+					{{ images.singleImg(image, per > 1 ? 800 : 1400, { ratio: ratio }, 'block h-auto w-full rounded-[var(--radius-card)] object-cover') }}
+				</div>
+			{% endfor %}
+		</div>
+		<div class="swiper-pagination relative bottom-0 mt-2 pt-4"></div>
+	</div>
+{% endif %}

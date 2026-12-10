@@ -1,0 +1,18 @@
+{#
+	A number that counts up when it comes into view (frontend js/components/builder.js;
+	the page shows the final number without it).
+#}
+{% import '_macros/pagestudio' as ps %}
+{% set n = el.counterNumber %}
+{% if n is not null and n is not same as('') %}
+	<div class="flex flex-col gap-1">
+		<span class="builder-counter text-5xl font-semibold leading-none tabular-nums text-strong">
+			{%- if el.prefix ?? null %}<span{{ ps.field(el, 'prefix') }}>{{ el.prefix }}</span>{% endif -%}
+			<span data-builder-count="{{ n }}"{{ ps.field(el, 'counterNumber') }}>{{ n|number_format(0) }}</span>
+			{%- if el.suffix ?? null %}<span{{ ps.field(el, 'suffix') }}>{{ el.suffix }}</span>{% endif -%}
+		</span>
+		{% if el.label ?? null %}
+			<span class="text-sm text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
+		{% endif %}
+	</div>
+{% endif %}

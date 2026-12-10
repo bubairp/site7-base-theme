@@ -3,10 +3,39 @@
 /* A colour, background or text size set on a builder element wins over the element's
    own (headings, icons, rich text). Outside @layer on purpose, so it also wins over the
    templates' text-primary / text-4xl utilities. */
-.builder-inherit-color :is(h1, h2, h3, h4, h5, h6, .builder-icon, .tw-rich-text) {
+.builder-inherit-color :is(h1, h2, h3, h4, h5, h6, .builder-icon, .builder-counter, .tw-rich-text) {
   color: inherit;
 }
 
-.builder-inherit-size :is(h1, h2, h3, h4, h5, h6, .builder-icon, .tw-rich-text) {
+.builder-inherit-size :is(h1, h2, h3, h4, h5, h6, .builder-icon, .builder-counter, .tw-rich-text) {
   font-size: inherit;
+}
+
+/* Progress Bar: the browser's own <progress>, in the theme's colours (a colour set on the
+   element colours the bar) */
+.builder-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.625rem;
+  border: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+}
+.builder-inherit-color .builder-progress {
+  color: inherit;
+}
+.builder-progress::-webkit-progress-bar {
+  background: var(--color-surface-alt);
+  border-radius: 9999px;
+}
+.builder-progress::-webkit-progress-value {
+  background: currentColor;
+  border-radius: 9999px;
+}
+.builder-progress::-moz-progress-bar {
+  background: currentColor;
+  border-radius: 9999px;
 }

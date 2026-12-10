@@ -14,7 +14,8 @@
 	{% set bi = bc ~ '.builderInnerSection:builderInnerColumns.builderInnerColumn:builderInnerElements' %}
 	{% set builderPaths = [bc, bi] %}
 	{% for path in [bc, bi] %}
-		{% set builderPaths = builderPaths|merge([path ~ '.elImage:image', path ~ '.elVideo:video', path ~ '.elVideo:poster']) %}
+		{% set builderPaths = builderPaths|merge([path ~ '.elImage:image', path ~ '.elVideo:video', path ~ '.elVideo:poster',
+			path ~ '.elImageBox:image', path ~ '.elTestimonial:photo', path ~ '.elGallery:images', path ~ '.elCarousel:images']) %}
 	{% endfor %}
 	{% set matrixContainerData = matrixContentField
         .with(builderPaths|merge([

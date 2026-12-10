@@ -14,3 +14,26 @@
 		href="{{ link.url }}"{% if link.target %} target="{{ link.target }}" rel="noopener"{% endif %}
 	{%- endif -%}
 {% endmacro %}
+
+{# Five stars for a 0–5 rating; halves show as half a star. Inline SVG (Tabler's star): the
+   icon font has no filled star, and a second font for five stars would cost more #}
+{% macro stars(rating, classes = 'text-xl') %}
+	{%- set r = max(0, min(5, rating ?? 0)) -%}
+	{%- set path = 'M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z' -%}
+	<span class="builder-icon inline-flex gap-0.5 leading-none text-warning {{ classes }}" role="img" aria-label="{{ 'Rated {r} out of 5'|t('site', { r: r }) }}">
+		{%- for i in 1..5 -%}
+			{%- set fill = r >= i ? 'full' : (r >= i - 0.5 ? 'half' : 'none') -%}
+			<span class="relative inline-block h-[1em] w-[1em]" aria-hidden="true">
+				{%- if fill != 'full' -%}
+					<svg class="absolute inset-0 h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="{{ path }}"/></svg>
+				{%- endif -%}
+				{%- if fill != 'none' -%}
+					<span class="absolute inset-y-0 left-0 overflow-hidden {{ fill == 'half' ? 'w-1/2' : 'w-full' }}"><svg class="block h-[1em] w-[1em]" viewBox="0 0 24 24" fill="currentColor"><path d="{{ path }}"/></svg></span>
+				{%- endif -%}
+			</span>
+		{%- endfor -%}
+	</span>
+{%- endmacro %}
+
+{# A plain-text field's words with its line breaks #}
+{% macro lines(text) %}{{ (text ?? '')|trim|nl2br }}{% endmacro %}

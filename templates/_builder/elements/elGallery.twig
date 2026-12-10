@@ -1,0 +1,17 @@
+{# A grid of images that open in the site's lightbox (frontend components/gallery.js, loaded only when a .gallery is on the page) #}
+{% import '_macros/images' as images %}
+{% set list = el.images.all() %}
+{% if list|length %}
+	{% set cols = {
+		'1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-2 md:grid-cols-3', '4': 'grid-cols-2 md:grid-cols-4',
+		'5': 'grid-cols-2 md:grid-cols-3 lg:grid-cols-5', '6': 'grid-cols-3 md:grid-cols-4 lg:grid-cols-6',
+	}[el.builderPerRow.value ?? '3'] ?? 'grid-cols-2 md:grid-cols-3' %}
+	{% set ratio = {'square': 1, 'fourThree': 4 / 3, 'sixteenNine': 16 / 9}[el.aspectRatio.value ?? 'default'] ?? 1 %}
+	<div class="gallery grid gap-3 {{ cols }}">
+		{% for image in list %}
+			<a class="gallery-item group block overflow-hidden rounded-[var(--radius-card)]" href="{{ image.getUrl({ width: 1920 }) }}"{% if image.alt ?? null %} data-sub-html="{{ image.alt }}"{% endif %}>
+				{{ images.singleImg(image, 700, { ratio: ratio }, 'block h-auto w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none') }}
+			</a>
+		{% endfor %}
+	</div>
+{% endif %}

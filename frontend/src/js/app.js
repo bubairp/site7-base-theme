@@ -259,6 +259,7 @@ const initApp = () => {
     if (document.querySelector('.gallery:not(body)')) import('./components/gallery.js').then(m => m.initGallery());
     if (document.querySelector('.masonry-grid')) import('./components/masonry-grid.js').then(m => m.initMasonryGrid());
     if (document.querySelector('[data-ba-slider]')) import('./components/before-after-slider.js').then(m => m.initBeforeAfterSlider());
+    if (document.querySelector('[data-builder-count]')) import('./components/builder-counter.js').then(m => m.initBuilderCounters());
 };
 
 export default initApp;

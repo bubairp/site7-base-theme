@@ -54,3 +54,70 @@
     grid-column: auto !important;
   }
 }
+
+/* A builder item with its own text tone (Style → Background → Text on it, or a dark background):
+   its text follows the tone. In the components layer, so a text colour set on it still wins. */
+@layer components {
+  :is(.builder-container, .builder-inner-section, .builder-column, .builder-el)[data-theme] {
+    color: var(--body-color);
+  }
+
+  /* On a dark one the theme's text colours turn light: the elements use text-strong, text-body,
+     text-muted and border-line, which read these */
+  :is(.builder-container, .builder-inner-section, .builder-column, .builder-el)[data-theme="dark"] {
+    --color-strong: var(--on-dark);
+    --color-body: color-mix(in srgb, var(--on-dark) 86%, transparent);
+    --color-muted: color-mix(in srgb, var(--on-dark) 72%, transparent);
+    --color-line: color-mix(in srgb, var(--on-dark) 22%, transparent);
+  }
+
+  /* A light one inside a dark one (a light column, an element with a light background, the elements'
+     own light cards: a price card, a table…) goes back to the theme's colours */
+  [data-theme="dark"] [data-theme="light"] {
+    --body-bg: var(--parchment);
+    --body-color: var(--charcoal);
+    --link-color: var(--ink);
+    --color-strong: var(--text-strong);
+    --color-body: var(--text-body);
+    --color-muted: var(--text-muted);
+    --color-line: var(--line);
+    color: var(--body-color);
+  }
+}
+
+/* Heading and link colours set on a section or column (Style → Colours). Outside @layer, like
+   the inherit rules above, so they win over the elements' own heading colours. */
+/* (not inside a light card or column of its own, which keeps the theme's) */
+.builder-heading-color :is(h1, h2, h3, h4, h5, h6):not(.builder-heading-color [data-theme="light"] *) {
+  color: var(--bs-heading);
+}
+
+.builder-link-color a:not(.tw-btn):not(.builder-link-color [data-theme="light"] *) {
+  color: var(--bs-link);
+}
+
+/* Background video (builder-bgvideo.js): fades in once it plays, over the poster */
+.builder-bg-video {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out-soft, ease);
+}
+
+.builder-bg-video.is-playing {
+  opacity: 1;
+}
+
+/* A YouTube / Vimeo background covers the item at any shape (16:9, cropped) */
+.builder-bg-embed {
+  container-type: size;
+}
+
+.builder-bg-embed iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  max-width: none;
+  border: 0;
+  transform: translate(-50%, -50%);
+}

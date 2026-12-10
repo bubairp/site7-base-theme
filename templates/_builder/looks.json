@@ -91,11 +91,17 @@
                     "builderStyle": {
                         "desktop": {
                             "background": "surfaceAlt",
-                            "padding": "md",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
                         },
                         "mobile": {
-                            "padding": "sm"
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }
@@ -200,9 +206,12 @@
                         "desktop": {
                             "background": "surfaceAlt",
                             "radius": "full",
-                            "padding": "sm",
                             "color": "primary",
-                            "width": "auto"
+                            "width": "auto",
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }
@@ -232,11 +241,17 @@
                     "builderColumnStyle": {
                         "desktop": {
                             "background": "surface",
-                            "padding": "md",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
                         },
                         "mobile": {
-                            "padding": "sm"
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }
@@ -249,11 +264,17 @@
                     "builderColumnStyle": {
                         "desktop": {
                             "background": "primary",
-                            "padding": "lg",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "lg",
+                            "paddingRight": "lg",
+                            "paddingBottom": "lg",
+                            "paddingLeft": "lg"
                         },
                         "mobile": {
-                            "padding": "md"
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
                         }
                     }
                 }
@@ -281,11 +302,17 @@
                     "builderColumnStyle": {
                         "desktop": {
                             "background": "surface",
-                            "padding": "md",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
                         },
                         "mobile": {
-                            "padding": "sm"
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }
@@ -356,11 +383,17 @@
                     "builderStyle": {
                         "desktop": {
                             "background": "surface",
-                            "padding": "md",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
                         },
                         "mobile": {
-                            "padding": "sm"
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }
@@ -387,8 +420,11 @@
                     "builderStyle": {
                         "desktop": {
                             "background": "surface",
-                            "padding": "sm",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }
@@ -415,11 +451,17 @@
                     "builderStyle": {
                         "desktop": {
                             "background": "surface",
-                            "padding": "md",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
                         },
                         "mobile": {
-                            "padding": "sm"
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }
@@ -432,11 +474,17 @@
                     "builderStyle": {
                         "desktop": {
                             "background": "surfaceDark",
-                            "padding": "md",
-                            "radius": "card"
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
                         },
                         "mobile": {
-                            "padding": "sm"
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
                         }
                     }
                 }

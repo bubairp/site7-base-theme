@@ -21,7 +21,7 @@
   }
 
   /* Two plain sections in a row share their gap instead of doubling it */
-  .matrix-container > .entry-type:has(> .block-section:not(.bg-\[var\(--cms-bg\)\]):not([data-theme="dark"])) + .entry-type > .block-section:not(.bg-\[var\(--cms-bg\)\]):not([data-theme="dark"]) {
+  .matrix-container > .entry-type:has(> .block-section:not(.bg-\[var\(--cms-bg\)\]):not(.builder-filled):not([data-theme="dark"])) + .entry-type > .block-section:not(.bg-\[var\(--cms-bg\)\]):not(.builder-filled):not([data-theme="dark"]) {
     padding-top: 0;
   }
 
@@ -33,13 +33,13 @@
     .matrix-container > .entry-type:first-child > .block-section { padding-top: 88px; }
   }
 
-  /* A coloured section always keeps its own padding */
-  .block-section.bg-\[var\(--cms-bg\)\] {
+  /* A coloured section (a builder Container with a background too) always keeps its own padding */
+  .block-section:is(.bg-\[var\(--cms-bg\)\], .builder-filled) {
     padding-block: 56px;
   }
 
   @media (min-width: 1024px) {
-    .block-section.bg-\[var\(--cms-bg\)\] { padding-block: 96px; }
+    .block-section:is(.bg-\[var\(--cms-bg\)\], .builder-filled) { padding-block: 96px; }
   }
 
   /* ── Section head: eyebrow → serif title → lead ──────────────────── */

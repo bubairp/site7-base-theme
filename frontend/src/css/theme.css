@@ -270,7 +270,9 @@
   --shadow-2xl: 0 40px 100px -16px rgba(42, 43, 47, 0.18);
 }
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Dark: inside a data-theme="dark", unless a nearer data-theme="light" (a light card or column in a
+   dark section) says otherwise; a dark one inside that light one is dark again. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme="light"], [data-theme="dark"] [data-theme="light"] *):not(:where([data-theme="light"] [data-theme="dark"], [data-theme="light"] [data-theme="dark"] *))));
 
 /* =========================================
    DARK MODE OVERRIDES

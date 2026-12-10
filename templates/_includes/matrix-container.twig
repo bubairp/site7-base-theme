@@ -18,6 +18,11 @@
 			path ~ '.elImageBox:image', path ~ '.elTestimonial:photo', path ~ '.elGallery:images', path ~ '.elCarousel:images',
 			path ~ '.elLogos:images', path ~ '.elBeforeAfter:beforeImage', path ~ '.elBeforeAfter:afterImage', path ~ '.elBlock:builderSavedPick']) %}
 	{% endfor %}
+	{# Backgrounds: a section's image / video and its phone picture, a column's image #}
+	{% set inner = bc ~ '.builderInnerSection' %}
+	{% set builderPaths = builderPaths|merge(['builderContainer:bgMedia', 'builderContainer:bgPoster',
+		'builderContainer:builderColumns.builderColumn:bgImage',
+		inner ~ ':bgMedia', inner ~ ':bgPoster', inner ~ ':builderInnerColumns.builderInnerColumn:bgImage']) %}
 	{% set matrixContainerData = matrixContentField
         .with(builderPaths|merge([
             'blockStyle',

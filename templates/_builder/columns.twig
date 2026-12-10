@@ -1,18 +1,23 @@
 {#
 	A Container's or Inner Section's columns: a grid, its columns per row by default one per
 	column (up to 6) on desktop and tablet, one on mobile; each column a stack of elements.
-	columns: the column entries; style: the Container's BuilderStyleValue;
+	columns: the column entries; style: the Container's BuilderStyleValue (its grid part);
 	elementsField: builderElements (in a Container) or builderInnerElements (in an Inner Section).
-	The display (grid, flex) comes from classes(), not here: with Hide set per device it is
-	hidden on one device and shown on another, and a second display class would clash.
+	A column's own style sets its spacing, background (colour, bgImage, overlay), colours,
+	border and, per device, its span, alignment and visibility (the display comes from classes():
+	with Hide set per device it is hidden on one device and shown on another).
 #}
 {% import '_macros/pagestudio' as ps %}
 {% set editing = ps.editing()|trim == '1' %}
 {% set perRow = min(columns|length, 6) ~ '' %}
-<div class="builder-columns {{ style.classes('grid', { columns: perRow, gap: 'md' }) }}">
+<div class="builder-columns grid {{ style.classes('grid', { columns: perRow, gap: 'md' }, 'grid') }}">
 	{% for column in columns %}
 		{% set columnStyle = column.builderColumnStyle %}
-		<div class="builder-column min-w-0 flex-col {{ columnStyle.classes('flex', { gap: 'sm' }) }} {{ column.cssClasses ?? '' }}"{{ ps.node(column) }}>
+		{% set media = (column.bgImage ?? null) ? column.bgImage.one() : null %}
+		{% set dark = columnStyle.dark(media is not null) %}
+		{% set vars = columnStyle.vars() %}
+		<div class="builder-column relative isolate min-w-0 flex-col {{ columnStyle.classes('flex', { gap: 'sm' }) }} {{ column.cssClasses ?? '' }}"{% if dark is not null %} data-theme="{{ dark ? 'dark' : 'light' }}"{% endif %}{% if vars %} style="{{ vars }}"{% endif %}{{ ps.node(column) }}>
+			{% include '_builder/background' with { style: columnStyle, media: media, poster: null } only %}
 			{% set elements = column[elementsField].all() %}
 			{% for el in elements %}
 				{% include '_builder/element' with { el: el, editing: editing } only %}

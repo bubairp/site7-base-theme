@@ -1,46 +1,35 @@
 {#
-	YouTube / Vimeo: a cover and a play button; the player (and its scripts) load only on a
-	click. A video file: the browser's own player, preload="none".
+	One video field, like the Video block: a video file (the browser's own player, preload="none")
+	or a YouTube / Vimeo embed (Embedded Assets). An embed shows a cover and a play button; its
+	player (and its scripts) load only on a click. Cover: the poster, else the video's own picture.
 #}
 {% import '_macros/images' as images %}
-{% set url = (el.videoUrl ?? '')|trim %}
-{% set file = el.video.one() %}
+{% set video = el.video.one() %}
 {% set poster = el.poster.one() %}
 {% set shape = {'square': 'aspect-square', 'fourThree': 'aspect-[4/3]'}[el.aspectRatio.value ?? 'default'] ?? 'aspect-video' %}
 {% set radius = style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' %}
-{% set embed = null %}
-{% set thumb = null %}
-{% if url matches '/(youtu\\.be\\/|youtube\\.com\\/)/' %}
-	{% set id = url|replace('/^.*(?:youtu\\.be\\/|[?&]v=|embed\\/|shorts\\/|live\\/)([\\w-]{11}).*$/', '$1') %}
-	{% if id matches '/^[\\w-]{11}$/' %}
-		{% set embed = 'https://www.youtube-nocookie.com/embed/' ~ id ~ '?autoplay=1&rel=0' %}
-		{% set thumb = 'https://i.ytimg.com/vi/' ~ id ~ '/hqdefault.jpg' %}
-	{% endif %}
-{% elseif url matches '/vimeo\\.com\\//' %}
-	{% set id = url|replace('/^.*vimeo\\.com\\/(?:video\\/)?(\\d+).*$/', '$1') %}
-	{% if id matches '/^\\d+$/' %}
-		{% set embed = 'https://player.vimeo.com/video/' ~ id ~ '?autoplay=1' %}
-	{% endif %}
-{% endif %}
 
-{% if embed %}
-	<div class="relative overflow-hidden bg-surface-dark {{ shape }} {{ radius }}" x-data="{ on: false }">
-		<button type="button" class="group absolute inset-0 w-full cursor-pointer border-0 bg-transparent p-0" x-show="!on" @click="on = true" aria-label="{{ 'Play video'|t }}">
-			{% if poster %}
-				{{ images.singleImg(poster, 1200, {}, 'absolute inset-0 h-full w-full object-cover') }}
-			{% elseif thumb %}
-				<img src="{{ thumb }}" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
-			{% endif %}
-			<span class="tw-btn tw-btn-primary absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-0 transition-transform group-hover:scale-110 motion-reduce:transform-none">
-				<i class="ti ti-player-play text-2xl" aria-hidden="true"></i>
-			</span>
-		</button>
-		<template x-if="on">
-			<iframe src="{{ embed }}" class="absolute inset-0 h-full w-full border-0" title="{{ 'Video'|t }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-		</template>
-	</div>
-{% elseif file %}
+{% if video and video.kind == 'json' %}
+	{% set embedded = craft.embeddedAssets.get(video) %}
+	{% if embedded %}
+		<div class="relative overflow-hidden bg-surface-dark {{ shape }} {{ radius }}" x-data="{ on: false }">
+			<button type="button" class="group absolute inset-0 w-full cursor-pointer border-0 bg-transparent p-0" x-show="!on" @click="on = true" aria-label="{{ 'Play video'|t }}{{ embedded.title ? ': ' ~ embedded.title }}">
+				{% if poster %}
+					{{ images.singleImg(poster, 1200, {}, 'absolute inset-0 h-full w-full object-cover') }}
+				{% elseif embedded.image %}
+					<img src="{{ embedded.image }}" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+				{% endif %}
+				<span class="tw-btn tw-btn-primary absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-0 transition-transform group-hover:scale-110 motion-reduce:transform-none">
+					<i class="ti ti-player-play text-2xl" aria-hidden="true"></i>
+				</span>
+			</button>
+			<template x-if="on">
+				<div class="absolute inset-0 [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0">{{ embedded.getIframeCode(['autoplay=1', 'rel=0'])|raw }}</div>
+			</template>
+		</div>
+	{% endif %}
+{% elseif video %}
 	<video class="block w-full bg-surface-dark {{ shape }} {{ radius }} object-cover" controls preload="none" playsinline{% if poster %} poster="{{ poster.getUrl({ width: 1200 }) }}"{% endif %}>
-		<source src="{{ file.url }}" type="{{ file.mimeType }}">
+		<source src="{{ video.url }}" type="{{ video.mimeType }}">
 	</video>
 {% endif %}

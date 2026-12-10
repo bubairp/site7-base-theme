@@ -12,7 +12,7 @@
 		{% if el.label ?? null %}<span class="text-sm font-medium text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>{% endif %}
 		<div class="flex flex-wrap gap-3" x-show="!done" role="timer" aria-label="{{ 'Ends {date}'|t('site', { date: end|date('long') }) }}">
 			{% for unit in ['Days'|t, 'Hours'|t, 'Minutes'|t, 'Seconds'|t] %}
-				<span class="flex min-w-[4.5rem] flex-col items-center rounded-[var(--radius-card)] bg-surface-alt px-3 py-2">
+				<span class="flex min-w-[4.5rem] flex-col items-center rounded-[var(--radius-card)] bg-surface-alt px-3 py-2" data-theme="light">
 					<span class="builder-counter text-3xl font-semibold leading-tight tabular-nums text-strong" x-text="left[{{ loop.index0 }}]">–</span>
 					<span class="text-xs uppercase tracking-wider text-muted">{{ unit }}</span>
 				</span>

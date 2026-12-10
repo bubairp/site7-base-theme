@@ -2,7 +2,7 @@
 {% set rows = (el.builderTable ?? [])|filter(r => r|filter(v => v|trim)|length) %}
 {% if rows|length %}
 	{% set keys = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']|filter(k => rows|filter(r => (r[k] ?? '')|trim)|length) %}
-	<div class="overflow-x-auto rounded-[var(--radius-card)] border border-solid border-line">
+	<div class="overflow-x-auto rounded-[var(--radius-card)] bg-surface border border-solid border-line" data-theme="light">
 		<table class="w-full border-collapse text-left text-sm">
 			<thead class="bg-surface-alt">
 				<tr>{% for k in keys %}<th scope="col" class="px-4 py-3 font-semibold text-strong">{{ rows|first[k] ?? '' }}</th>{% endfor %}</tr>

@@ -3,7 +3,7 @@
 {% set hl = el.builderHighlight ?? false %}
 {% set link = el.linkUrl ?? null %}
 {% set features = (el.builderIconList ?? [])|filter(r => (r.text ?? '')|trim) %}
-<div class="relative flex h-full flex-col gap-5 rounded-[var(--radius-card)] border-2 border-solid bg-surface p-6 lg:p-8 {{ hl ? 'border-primary shadow-[var(--shadow-float)]' : 'border-line' }}">
+<div class="relative flex h-full flex-col gap-5 rounded-[var(--radius-card)] border-2 border-solid bg-surface p-6 lg:p-8 {{ hl ? 'border-primary shadow-[var(--shadow-float)]' : 'border-line' }}" data-theme="light">
 	{% if el.badgeText ?? null %}
 		<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider text-on-primary"{{ ps.field(el, 'badgeText') }}>{{ el.badgeText }}</span>
 	{% endif %}

@@ -1,0 +1,41 @@
+{#
+	A builder item's background, behind its content (the item is "relative isolate"): an image,
+	a video file or a YouTube / Vimeo embed (Embedded Assets, as in the hero), then the overlay.
+	A video plays muted and looped from 768px when motion is allowed (builder-bgvideo.js loads it);
+	on phones, with reduced motion and until it plays, the poster shows.
+	style: the item's BuilderStyleValue; media: an image, video or embed asset, or null;
+	poster: an image asset, or null.
+#}
+{% import '_macros/images' as images %}
+{% set overlay = style.colour('overlay') %}
+{% if media or overlay %}
+	<div class="builder-bg pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]" aria-hidden="true">
+		{% set fit = style.classes('block', { bgSize: 'cover', bgPosition: 'center' }, 'media') %}
+		{% if media and media.kind == 'image' %}
+			{% if style.get('desktop', 'bgFixed') == 'yes' %}
+				<div class="absolute inset-0 {{ fit }}" style="background-image: url('{{ images.bgImageUrl(media, 2000)|trim }}')"></div>
+			{% else %}
+				<img src="{{ images.bgImageUrl(media, 2000)|trim }}" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full {{ fit }}">
+			{% endif %}
+		{% elseif media and media.kind in ['video', 'json'] %}
+			{% if poster %}
+				<img src="{{ images.bgImageUrl(poster, 2000)|trim }}" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full {{ fit }}">
+			{% endif %}
+			{% if media.kind == 'video' %}
+				<video class="builder-bg-video absolute inset-0 h-full w-full {{ fit }}" muted loop playsinline preload="none" data-builder-bgvideo>
+					<source data-src="{{ media.url }}" type="{{ media.mimeType }}">
+				</video>
+			{% else %}
+				{% set embedded = craft.embeddedAssets.get(media) %}
+				{% if embedded %}
+					<div class="builder-bg-embed absolute inset-0" data-builder-bgvideo>
+						<template>{{ embedded.getIframeCode(['autoplay=1', 'loop=1', 'muted=1', 'mute=1', 'controls=0', 'background=1', 'playsinline=1'])|raw }}</template>
+					</div>
+				{% endif %}
+			{% endif %}
+		{% endif %}
+		{% if overlay %}
+			<div class="absolute inset-0 bg-[var(--bs-overlay)] {{ style.classes('block', { overlayStrength: '50' }, 'overlay') }}"></div>
+		{% endif %}
+	</div>
+{% endif %}

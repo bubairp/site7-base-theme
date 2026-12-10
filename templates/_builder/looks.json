@@ -1,0 +1,161 @@
+{
+    "about": "Free-form builder looks (docs/26 §5): named style presets per element, column and row, by entry type handle. Page Studio offers them under Look. A design overrides this file in its own templates/_builder/looks.json. Values: a field handle and its option; builderStyle / builderColumnStyle / builderContainerStyle take {desktop, tablet, mobile: {prop: option}} and are merged into what is set (other properties stay).",
+    "types": {
+        "elHeading": [
+            {
+                "key": "display",
+                "label": "Display",
+                "description": "Very large, strong colour; smaller on phones.",
+                "values": {
+                    "builderStyle": {"desktop": {"textSize": "5xl", "color": "strong"}, "tablet": {"textSize": "4xl"}, "mobile": {"textSize": "3xl"}}
+                }
+            },
+            {
+                "key": "section-title",
+                "label": "Section title, centred",
+                "description": "Large and centred, with a little space below.",
+                "values": {
+                    "builderStyle": {"desktop": {"textSize": "3xl", "align": "center", "spaceBottom": "sm"}, "mobile": {"textSize": "2xl"}}
+                }
+            },
+            {
+                "key": "eyebrow",
+                "label": "Eyebrow",
+                "description": "Small primary-colour line above a title.",
+                "values": {
+                    "builderStyle": {"desktop": {"textSize": "sm", "color": "primary", "spaceBottom": "xs"}}
+                }
+            }
+        ],
+        "elText": [
+            {
+                "key": "lead",
+                "label": "Lead",
+                "description": "Larger intro text.",
+                "values": {
+                    "builderStyle": {"desktop": {"textSize": "xl", "color": "body"}, "mobile": {"textSize": "lg"}}
+                }
+            },
+            {
+                "key": "small-muted",
+                "label": "Small, muted",
+                "description": "Small, quiet text for notes.",
+                "values": {
+                    "builderStyle": {"desktop": {"textSize": "sm", "color": "muted"}}
+                }
+            },
+            {
+                "key": "boxed",
+                "label": "In a box",
+                "description": "Text on a light box with rounded corners.",
+                "values": {
+                    "builderStyle": {"desktop": {"background": "surfaceAlt", "padding": "md", "radius": "card"}, "mobile": {"padding": "sm"}}
+                }
+            }
+        ],
+        "elButton": [
+            {
+                "key": "primary",
+                "label": "Primary",
+                "description": "The main button colour.",
+                "values": {"builderButtonStyle": "primary", "builderButtonSize": "md"}
+            },
+            {
+                "key": "outline",
+                "label": "Outline",
+                "description": "A lighter button with a border.",
+                "values": {"builderButtonStyle": "outline", "builderButtonSize": "md"}
+            },
+            {
+                "key": "large-centred",
+                "label": "Large, centred",
+                "description": "A big primary button in the middle.",
+                "values": {"builderButtonStyle": "primary", "builderButtonSize": "lg", "builderStyle": {"desktop": {"align": "center"}}}
+            },
+            {
+                "key": "text-link",
+                "label": "Text link",
+                "description": "Looks like a link, no box.",
+                "values": {"builderButtonStyle": "ghost", "builderButtonSize": "sm"}
+            }
+        ],
+        "elImage": [
+            {
+                "key": "rounded",
+                "label": "Rounded",
+                "description": "Full width, rounded corners.",
+                "values": {"builderStyle": {"desktop": {"width": "full", "radius": "card"}}}
+            },
+            {
+                "key": "round",
+                "label": "Round, small",
+                "description": "A small round picture, e.g. a person.",
+                "values": {"builderStyle": {"desktop": {"width": "quarter", "radius": "full", "align": "center"}, "mobile": {"width": "third"}}}
+            }
+        ],
+        "elIcon": [
+            {
+                "key": "large-primary",
+                "label": "Large, primary",
+                "description": "A big icon in the primary colour.",
+                "values": {"iconSize": "large", "builderStyle": {"desktop": {"color": "primary"}}}
+            },
+            {
+                "key": "in-circle",
+                "label": "In a circle",
+                "description": "The icon on a round light background.",
+                "values": {"iconSize": "medium", "builderStyle": {"desktop": {"background": "surfaceAlt", "radius": "full", "padding": "sm", "color": "primary", "width": "auto"}}}
+            }
+        ],
+        "elIconList": [
+            {
+                "key": "muted",
+                "label": "Quiet",
+                "description": "Muted text, a little smaller.",
+                "values": {"builderStyle": {"desktop": {"color": "muted", "textSize": "sm"}}}
+            }
+        ],
+        "builderColumn": [
+            {
+                "key": "card",
+                "label": "Card",
+                "description": "A light box with inner space and rounded corners.",
+                "values": {"builderColumnStyle": {"desktop": {"background": "surface", "padding": "md", "radius": "card"}, "mobile": {"padding": "sm"}}}
+            },
+            {
+                "key": "primary-panel",
+                "label": "Primary panel",
+                "description": "A primary-colour box with light text.",
+                "values": {"builderColumnStyle": {"desktop": {"background": "primary", "padding": "lg", "radius": "card"}, "mobile": {"padding": "md"}}}
+            },
+            {
+                "key": "centred",
+                "label": "Centred",
+                "description": "Everything in the column centred.",
+                "values": {"builderColumnStyle": {"desktop": {"align": "center", "valign": "middle"}}}
+            }
+        ],
+        "builderInnerColumn": [
+            {
+                "key": "card",
+                "label": "Card",
+                "description": "A light box with inner space and rounded corners.",
+                "values": {"builderColumnStyle": {"desktop": {"background": "surface", "padding": "md", "radius": "card"}, "mobile": {"padding": "sm"}}}
+            }
+        ],
+        "builderContainer": [
+            {
+                "key": "centred",
+                "label": "Centred",
+                "description": "Columns centred top to bottom, text centred.",
+                "values": {"builderContainerStyle": {"desktop": {"align": "center", "valign": "middle"}}}
+            },
+            {
+                "key": "wide-gap",
+                "label": "Wide gap",
+                "description": "More space between columns; less on phones.",
+                "values": {"builderContainerStyle": {"desktop": {"gap": "lg"}, "mobile": {"gap": "md"}}}
+            }
+        ]
+    }
+}

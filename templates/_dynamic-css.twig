@@ -52,11 +52,15 @@
 } %}
 {% set fullBodyButtonShape = buttonShapeMap[buttonShapeKey] ?? '' %}
 
-{#  ==== ROOT VARIABLES ==== #}
+{#  ==== ROOT VARIABLES ====
+   Only what the CSS reads as variables: the slider colour (--swiper-theme-color) follows
+   --primary in theme.css and a design may point it elsewhere, and h5/h6 use the body font
+   (base/typography.css), so neither is set here. Theme Settings then show a design's own
+   colours and fonts without changing its look (Site7 Studio ThemeDefaults, docs/60 §4e). #}
 
 {% apply replace({"\n": "", "\r": "", "\t": ""})|raw %}
 :root, [data-theme=light] {
-{% if allPrimaryColor %}--primary:{{ allPrimaryColor }};--primary-rgb:{{ allPrimaryColorRgb }};--swiper-theme-color:{{ allPrimaryColor }};{% endif %}
+{% if allPrimaryColor %}--primary:{{ allPrimaryColor }};--primary-rgb:{{ allPrimaryColorRgb }};{% endif %}
 {% if allSecondaryColor %}--secondary:{{ allSecondaryColor }};--secondary-rgb:{{ allSecondaryColorRgb }};{% endif %}
 {% if allInfoColor %}--info:{{ allInfoColor }};--info-rgb:{{ allInfoColorRgb }};{% endif %}
 {% if allSuccessColor %}--success:{{ allSuccessColor }};--success-rgb:{{ allSuccessColorRgb }};{% endif %}
@@ -76,5 +80,5 @@
 {% if fullBodyLinkHoverColorRgb %}--link-hover-color-rgb:{{ fullBodyLinkHoverColorRgb }};{% endif %}
 {% if fullBodyButtonShape %}--btn-border-radius:{{ fullBodyButtonShape }};{% endif %}
 }
-{% if fullBodyHeadingFontFamily %}h1,.h1,h2,.h2,h3,.h3,h4,.h4,h5,.h5,h6,.h6,.block-heading-title{font-family:{{ fullBodyHeadingFontFamily }};}{% endif %}
+{% if fullBodyHeadingFontFamily %}h1,.h1,h2,.h2,h3,.h3,h4,.h4,.block-heading-title{font-family:{{ fullBodyHeadingFontFamily }};}{% endif %}
 {% endapply %}

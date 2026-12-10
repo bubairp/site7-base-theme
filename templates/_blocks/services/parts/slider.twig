@@ -1,0 +1,13 @@
+{#- Services part: the cards in a slider (display Slider). Variables (cards,
+	perRow, itemThemeSwitche, cardAlignClass) come from _blocks/services.twig. -#}
+{% import "_macros/utils" as utils %}
+<div class="swiper" data-swiper-options='{{ utils.swiperConfig(perRow, 24) }}'>
+	<div class="swiper-wrapper pb-4" data-theme="{{ itemThemeSwitche ? 'dark' : 'light' }}">
+		{% for card in cards %}
+			<div class="swiper-slide h-auto">
+				{% include card.kind == 'service' ? "_components/_services/serviceItem" : "_components/_services/customServiceItem" with { item: card.item, cardAlignClass: cardAlignClass, index: loop.index } %}
+			</div>
+		{% endfor %}
+	</div>
+	<div class="swiper-pagination relative bottom-0 mt-2 pt-4"></div>
+</div>

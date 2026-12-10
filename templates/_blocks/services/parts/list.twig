@@ -1,0 +1,18 @@
+{#- Services part: the numbered list (display List). Variables (cards,
+	itemThemeSwitche) come from _blocks/services.twig. -#}
+<ol class="service-list list-none m-0 p-0" data-theme="{{ itemThemeSwitche ? 'dark' : 'light' }}">
+	{% for card in cards %}
+		{% set item = card.item %}
+		{% set isService = card.kind == 'service' %}
+		{% set link = isService ? null : (item.linkUrl ?? null) %}
+		{% set href = isService ? item.url : (link ? link.url ~ (link.urlSuffix ?? '') : null) %}
+		<li class="service-list-item">
+			<{{ href ? 'a' : 'div' }} {% if href %}href="{{ href }}"{% if link and link.target %} target="{{ link.target }}"{% endif %}{% endif %} class="service-list-row group no-underline">
+				<span class="service-list-index">{{ '%02d'|format(loop.index) }}</span>
+				<span class="service-list-title service-card-title">{{ isService ? item.title : item.plainText }}</span>
+				<span class="service-list-text service-card-text">{{ (isService ? item.shortDescription : item.Description)|striptags|raw }}</span>
+				{% if href %}<i class="ti ti-arrow-up-right service-list-arrow" aria-hidden="true"></i>{% endif %}
+			</{{ href ? 'a' : 'div' }}>
+		</li>
+	{% endfor %}
+</ol>

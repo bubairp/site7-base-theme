@@ -1,5 +1,7 @@
-{% import "_macros/images" as images %}
-{% import "_macros/utils" as utils %}
+{#- Services. The markup pieces a theme may change are parts:
+	_blocks/services/parts/heading, grid, list and slider (one card is
+	_components/_services/serviceItem or customServiceItem). A theme overrides
+	one by having the same file in its templates/. -#}
 {% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
 {% set headingAndContent = block.headingAndContent.one() %}
 {% set customItems = block.customItems.all() ?? [] %}
@@ -57,46 +59,14 @@
 	{{ bsResponsive(blockStyle, scopedSel) }}
 	<section class="block-section services-block services-{{ displayView }} {{ blockType }}{{ blockTypeUid }}-style {{ bsClasses(blockStyle) }}" data-theme="{{ themeSwitche ? 'dark' : 'light' }}" style="{{ bsStyle(blockStyle) }}">
 		<div class="{{ containerWidth }}">
-			{% if headingAndContent %}
-				{% include "_components/header-content-block" %}
-			{% endif %}
+			{% include '_blocks/services/parts/heading' %}
 
 			{% if displayView == 'sliderView' %}
-				<div class="swiper" data-swiper-options='{{ utils.swiperConfig(perRow, 24) }}'>
-					<div class="swiper-wrapper pb-4" data-theme="{{ itemThemeSwitche ? 'dark' : 'light' }}">
-						{% for card in cards %}
-							<div class="swiper-slide h-auto">
-								{% include card.kind == 'service' ? "_components/_services/serviceItem" : "_components/_services/customServiceItem" with { item: card.item, cardAlignClass: cardAlignClass, index: loop.index } %}
-							</div>
-						{% endfor %}
-					</div>
-					<div class="swiper-pagination relative bottom-0 mt-2 pt-4"></div>
-				</div>
-
+				{% include '_blocks/services/parts/slider' %}
 			{% elseif displayView == 'listView' %}
-				<ol class="service-list list-none m-0 p-0" data-theme="{{ itemThemeSwitche ? 'dark' : 'light' }}">
-					{% for card in cards %}
-						{% set item = card.item %}
-						{% set isService = card.kind == 'service' %}
-						{% set link = isService ? null : (item.linkUrl ?? null) %}
-						{% set href = isService ? item.url : (link ? link.url ~ (link.urlSuffix ?? '') : null) %}
-						<li class="service-list-item">
-							<{{ href ? 'a' : 'div' }} {% if href %}href="{{ href }}"{% if link and link.target %} target="{{ link.target }}"{% endif %}{% endif %} class="service-list-row group no-underline">
-								<span class="service-list-index">{{ '%02d'|format(loop.index) }}</span>
-								<span class="service-list-title service-card-title">{{ isService ? item.title : item.plainText }}</span>
-								<span class="service-list-text service-card-text">{{ (isService ? item.shortDescription : item.Description)|striptags|raw }}</span>
-								{% if href %}<i class="ti ti-arrow-up-right service-list-arrow" aria-hidden="true"></i>{% endif %}
-							</{{ href ? 'a' : 'div' }}>
-						</li>
-					{% endfor %}
-				</ol>
-
+				{% include '_blocks/services/parts/list' %}
 			{% else %}
-				<div class="grid grid-cols-1 gap-6 lg:gap-8 {{ gridColsMap[perRow] }}" data-theme="{{ itemThemeSwitche ? 'dark' : 'light' }}">
-					{% for card in cards %}
-						{% include card.kind == 'service' ? "_components/_services/serviceItem" : "_components/_services/customServiceItem" with { item: card.item, cardAlignClass: cardAlignClass, index: loop.index } %}
-					{% endfor %}
-				</div>
+				{% include '_blocks/services/parts/grid' %}
 			{% endif %}
 		</div>
 	</section>

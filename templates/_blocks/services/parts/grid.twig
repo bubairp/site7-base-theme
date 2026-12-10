@@ -1,0 +1,9 @@
+{#- Services part: the cards in a grid (display Grid, Default or Masonry).
+	One card is _components/_services/serviceItem (a Services entry) or
+	customServiceItem (an item typed in the block). Variables (cards, perRow,
+	gridColsMap, itemThemeSwitche, cardAlignClass) come from _blocks/services.twig. -#}
+<div class="grid grid-cols-1 gap-6 lg:gap-8 {{ gridColsMap[perRow] }}" data-theme="{{ itemThemeSwitche ? 'dark' : 'light' }}">
+	{% for card in cards %}
+		{% include card.kind == 'service' ? "_components/_services/serviceItem" : "_components/_services/customServiceItem" with { item: card.item, cardAlignClass: cardAlignClass, index: loop.index } %}
+	{% endfor %}
+</div>

@@ -1,0 +1,16 @@
+{#- Hero Banner part: the heading, description and buttons (left column).
+	A theme changes this by putting its own _blocks/heroBannerItem/parts/content.twig
+	in its templates/. Variables come from _blocks/heroBannerItem.twig. -#}
+{% import '_components/ctaButton' as buttons %}
+{% import '_macros/pagestudio' as ps %}
+<div class="w-full lg:w-1/2 flex flex-col justify-center text-center lg:text-left">
+	<h1 class="font-bold tracking-tight mb-4 block-heading-title"{{ ps.field(block, 'heading') }}>{{ heroBannerSliderItemHeading }}</h1>
+
+	{% if heroBannerSliderItemSwitchOffDes and heroBannerSliderItemDescription %}
+		<div class="block-description {{ themeSwitche ? 'text-gray-200' : 'text-gray-700' }}"{{ ps.field(block, 'description') }}>{{ heroBannerSliderItemDescription }}</div>
+	{% endif %}
+
+	<div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+		{{ buttons.renderButton(heroBannerSliderItemButton) }}
+	</div>
+</div>

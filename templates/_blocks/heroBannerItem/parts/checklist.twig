@@ -1,0 +1,22 @@
+{#- Hero Banner part: the checklist (right column, when it's switched on).
+	Variables come from _blocks/heroBannerItem.twig. -#}
+{% if heroBannerSliderItemDisplayCheckList and heroBannerSliderItemCheckListShow|length > 0 %}
+	<div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
+		<ul class="flex flex-col gap-4 list-none m-0 p-0 w-full max-w-md">
+			{% for checkListShow in heroBannerSliderItemCheckListShow %}
+				<li class="flex items-center p-4 rounded-xl bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/20">
+					<span class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 dark:bg-primary/20 text-accent mr-4" aria-hidden="true">
+						{% if checkListShow.iconClass %}
+							<i class="{{ checkListShow.iconClass|icon }} text-xl"></i>
+						{% else %}
+							<i class="ti ti-check text-xl"></i>
+						{% endif %}
+					</span>
+					<span class="text-lg font-medium">
+						{{ checkListShow.title }}
+					</span>
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+{% endif %}

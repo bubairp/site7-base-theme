@@ -1,7 +1,8 @@
-{% import '_components/ctaButton' as buttons %}
+{#- Hero Banner. The markup pieces a theme may change are parts:
+	_blocks/heroBannerItem/parts/content and checklist. A theme overrides one
+	by having the same file in its templates/. -#}
 {% from '_macros/block-style' import bsClasses, bsStyle, bsResponsive, bsContainer %}
 {% import "_macros/images" as images %}
-{% import '_macros/pagestudio' as ps %}
 
 {% set blockStyle = block.blockStyle ?? [] %}
 {% set blockType = block.type.handle ?? '' %}
@@ -41,40 +42,8 @@
 			<div
 				class="relative z-10 px-6 py-12 md:p-16 xl:p-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
-				{# Left Content: Heading & Description #}
-				<div class="w-full lg:w-1/2 flex flex-col justify-center text-center lg:text-left">
-					<h1 class="font-bold tracking-tight mb-4 block-heading-title"{{ ps.field(block, 'heading') }}>{{ heroBannerSliderItemHeading }}</h1>
-
-					{% if heroBannerSliderItemSwitchOffDes and heroBannerSliderItemDescription %}
-						<div class="block-description {{ themeSwitche ? 'text-gray-200' : 'text-gray-700' }}"{{ ps.field(block, 'description') }}>{{ heroBannerSliderItemDescription }}</div>
-					{% endif %}
-
-					<div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-						{{ buttons.renderButton(heroBannerSliderItemButton) }}
-					</div>
-				</div>
-
-				{# Right Content: Checklist #}
-				{% if heroBannerSliderItemDisplayCheckList and heroBannerSliderItemCheckListShow|length > 0 %}
-					<div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
-						<ul class="flex flex-col gap-4 list-none m-0 p-0 w-full max-w-md">
-							{% for checkListShow in heroBannerSliderItemCheckListShow %}
-								<li class="flex items-center p-4 rounded-xl bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/20">
-									<span class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 dark:bg-primary/20 text-accent mr-4" aria-hidden="true">
-										{% if checkListShow.iconClass %}
-											<i class="{{ checkListShow.iconClass|icon }} text-xl"></i>
-										{% else %}
-											<i class="ti ti-check text-xl"></i>
-										{% endif %}
-									</span>
-									<span class="text-lg font-medium">
-										{{ checkListShow.title }}
-									</span>
-								</li>
-							{% endfor %}
-						</ul>
-					</div>
-				{% endif %}
+				{% include '_blocks/heroBannerItem/parts/content' %}
+				{% include '_blocks/heroBannerItem/parts/checklist' %}
 
 			</div>
 		</div>

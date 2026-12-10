@@ -187,3 +187,124 @@
   border: 0;
   transform: translate(-50%, -50%);
 }
+
+/* ── An element's own style (Style → its name) ─────────────────────────────── */
+
+/* Button: its colour (the text follows: light on dark, unless set), text colour, hover colour,
+   corners and width */
+.builder-btn-color .tw-btn {
+  background-color: var(--bs-btn);
+  border-color: var(--bs-btn);
+}
+.builder-btn-color .tw-btn,
+.builder-btn-text .tw-btn {
+  color: var(--bs-btn-text);
+}
+.builder-btn-hover .tw-btn:hover {
+  background-color: var(--bs-btn-hover);
+  border-color: var(--bs-btn-hover);
+}
+.builder-btn-pill .tw-btn {
+  border-radius: 9999px;
+}
+.builder-btn-soft .tw-btn {
+  border-radius: var(--radius-card);
+}
+.builder-btn-square .tw-btn {
+  border-radius: 0;
+}
+.builder-btn-full .tw-btn {
+  width: 100%;
+}
+
+/* Heading weight: the heading takes the element's */
+.builder-weight :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: inherit;
+}
+
+/* Icon shape and background (Icon, Icon Box, Social Icons). An Icon with a shape or a
+   background gets room round it (a circle unless another shape is chosen); Icon Box and
+   Social Icons have their own size. */
+.builder-icon-bg .builder-icon:not(a:hover) {
+  background-color: var(--bs-icon-bg);
+}
+.builder-icon-none .builder-icon {
+  width: auto;
+  height: auto;
+  background-color: transparent;
+}
+.builder-icon-circle .builder-icon {
+  border-radius: 9999px;
+}
+.builder-icon-rounded .builder-icon {
+  border-radius: var(--radius-card);
+}
+.builder-icon-square .builder-icon {
+  border-radius: 0;
+}
+.builder-elIcon:is(.builder-icon-circle, .builder-icon-rounded, .builder-icon-square, .builder-icon-bg) .builder-icon {
+  width: 1.8em;
+  height: 1.8em;
+  align-items: center;
+  justify-content: center;
+}
+.builder-elIcon:is(.builder-icon-circle, .builder-icon-rounded, .builder-icon-square):not(.builder-icon-bg) .builder-icon {
+  background-color: var(--color-surface-alt);
+}
+.builder-elIcon.builder-icon-bg:not(.builder-icon-rounded, .builder-icon-square, .builder-icon-none) .builder-icon {
+  border-radius: 9999px;
+}
+
+/* Divider line colour; Progress bar colour; Counter number colour */
+.builder-line-color hr {
+  border-color: var(--bs-line);
+}
+.builder-bar-color .builder-progress {
+  color: var(--bs-bar);
+}
+.builder-bar-thin .builder-progress {
+  height: 0.25rem;
+}
+.builder-bar-medium .builder-progress {
+  height: 0.625rem;
+}
+.builder-bar-thick .builder-progress {
+  height: 1rem;
+}
+.builder-number-color .builder-counter {
+  color: var(--bs-number);
+}
+
+/* Tabs, Accordion, Toggle: the open one's colour */
+.builder-active-color [role="tab"][aria-selected="true"] {
+  border-color: var(--bs-active);
+  color: var(--bs-active);
+}
+.builder-active-color details[open] > summary {
+  color: var(--bs-active);
+}
+
+/* On hover: lift (with a shadow), or grey until hover */
+.builder-hover-lift {
+  transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft);
+}
+.builder-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+}
+.builder-hover-colour img {
+  filter: grayscale(1);
+  transition: filter 0.3s var(--ease-out-soft);
+}
+.builder-hover-colour:hover img {
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .builder-hover-lift,
+  .builder-hover-colour img {
+    transition: none;
+  }
+  .builder-hover-lift:hover {
+    transform: none;
+  }
+}

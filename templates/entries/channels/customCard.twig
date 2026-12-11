@@ -1,0 +1,34 @@
+{#
+	A Custom Card's own page (section customCards): where its design is made in Page Studio. It shows the
+	card filled from entries of "Preview with" (blog posts unless set); in Page Studio one card, whose parts
+	can be clicked and changed, otherwise three side by side. Content List uses it through "Custom card".
+#}
+{% extends "_layouts/entry" %}
+{% import '_macros/pagestudio' as ps %}
+
+{% block content %}
+	{% set editing = ps.editing()|trim == '1' %}
+	{% set source = (entry.previewSection ?? null) ? entry.previewSection.value : null %}
+	{% set samples = customCardSamples(source ?: 'blogs', 3) %}
+	{# In Page Studio one card, with a picture when an item has one, so every part shows #}
+	<section class="block-section">
+		<div class="container mx-auto px-4 py-12">
+			<p class="text-sm text-muted">{{ 'Custom card'|t }}</p>
+			<h1 class="mb-2 text-3xl font-semibold text-strong">{{ entry.title }}</h1>
+			<p class="mb-8 max-w-prose text-body">{{ 'Shown here with real items. A part set to "Fill from the card" shows that part of each item; one an item does not have is hidden.'|t }}</p>
+			{% if editing %}
+				<div class="max-w-sm">
+					{% include '_builder/card' with { card: entry, item: samples|filter(i => i.image)|first ?: (samples|first ?: null), editing: true } only %}
+				</div>
+			{% else %}
+				<div class="builder-cl-items grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					{% for item in samples ?: [null] %}
+						<div class="builder-cl-custom relative h-full">
+							{% include '_builder/card' with { card: entry, item: item } only %}
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		</div>
+	</section>
+{% endblock %}

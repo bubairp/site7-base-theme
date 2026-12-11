@@ -13,6 +13,12 @@
 {% macro card(item, o) %}
 	{% import '_macros/images' as images %}
 	{% import '_macros/pagestudio' as ps %}
+	{% if o.custom %}
+		{# A Custom card: its own design, filled from this item (_builder/card) #}
+		<article class="builder-cl-custom relative h-full"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
+			{% include '_builder/card' with { card: o.custom, item: item } only %}
+		</article>
+	{% else %}
 	{% set image = o.image ? item.image : null %}
 	<article class="builder-cl-card flex flex-col{{ image ? '' : ' builder-cl-noimg' }}{{ o.list ? ' @xl:flex-row' }}"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
 		{% if image %}
@@ -43,6 +49,7 @@
 			{% endif %}
 		</div>
 	</article>
+	{% endif %}
 {% endmacro %}
 {% import _self as t %}
 
@@ -52,6 +59,7 @@
 	{% set per = (style.get('desktop', 'clPerRow') ?: '3') + 0 %}
 	{% set design = style.get('desktop', 'clCard') ?: 'simple' %}
 	{% set o = {
+		custom: (el.builderCustomCard ?? null) ? el.builderCustomCard.one() : null,
 		image: style.get('desktop', 'clImage') != 'hidden' and design != 'minimal',
 		ratio: { 'landscape': 4 / 3, 'wide': 16 / 9, 'square': 1, 'portrait': 3 / 4 }[style.get('desktop', 'clRatio')] ?? (4 / 3),
 		meta: style.get('desktop', 'clMeta') != 'hidden',

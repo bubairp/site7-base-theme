@@ -1124,3 +1124,8 @@
 .builder-cl-arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .builder-cl-arrow.swiper-button-disabled { opacity: 0.4; cursor: default; }
 .builder-cl-arrow.swiper-button-lock { display: none; }
+
+/* Custom Card (_builder/card): the item's link covers the card; its own links and buttons stay above it */
+.builder-card-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.builder-card-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.builder-card a:not(.builder-card-cover), .builder-card button { position: relative; z-index: 2; }

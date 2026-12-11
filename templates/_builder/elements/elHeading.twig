@@ -6,12 +6,14 @@
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
 {% set tag = el.headingTags.value ?? null ?: 'h2' %}
-{% set link = el.linkUrl ?? null %}
+{# In a Custom Card (fill): the item's part instead of its own words, and no link of its own (the card is the link) #}
+{% set fill = fill ?? null %}
+{% set link = fill ? null : (el.linkUrl ?? null) %}
 {% set eyebrow = (el.badgeText ?? '')|trim %}
 {% set lead = ((el.Description ?? '') ~ '')|striptags|trim|length ? el.Description : null %}
-{% set text = (el.heading ?? '')|purify %}
+{% set text = fill ? fill.text|e : (el.heading ?? '')|purify %}
 {% set heading %}
-	<{{ tag }} class="m-0"{{ ps.field(el, 'heading') }}>
+	<{{ tag }} class="m-0"{% if not fill %}{{ ps.field(el, 'heading') }}{% endif %}>
 		{%- if link and link.url %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ text|raw }}</a>{% else %}{{ text|raw }}{% endif -%}
 	</{{ tag }}>
 {% endset %}

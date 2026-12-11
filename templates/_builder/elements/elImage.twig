@@ -7,7 +7,9 @@
 {% import '_macros/images' as images %}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
-{% set image = el.image.one() %}
+{# In a Custom Card (fill): the item's picture, and no link of its own (the card is the link) #}
+{% set fill = fill ?? null %}
+{% set image = fill ? fill.image : el.image.one() %}
 {% if image %}
 	{% set shape = style.get('desktop', 'imgShape') %}
 	{% set shape = shape in ['wide', 'portrait'] ? shape : (el.aspectRatio.value ?? 'default') %}
@@ -17,10 +19,10 @@
 	{% set zoom = style.get('desktop', 'imgClick') == 'zoom' %}
 	{% set over = style.get('desktop', 'imgCaption') == 'over' %}
 	{% set radius = style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' %}
-	{% set link = zoom ? null : (el.linkUrl ?? null) %}
+	{% set link = zoom or fill ? null : (el.linkUrl ?? null) %}
 	{# Showing all of it: the whole picture (not cropped) in the shape's box #}
 	{% set img = images.singleImg(image, 1200, ratio and not contain ? { ratio: ratio } : {}, 'builder-img block h-auto w-full ' ~ box ~ ' ' ~ (contain ? 'object-contain' : 'object-cover') ~ ' ' ~ radius) %}
-	<figure class="builder-img-figure relative m-0{{ zoom ? ' gallery' }}"{{ ps.field(el, 'image') }}>
+	<figure class="builder-img-figure relative m-0{{ zoom ? ' gallery' }}"{% if not fill %}{{ ps.field(el, 'image') }}{% endif %}>
 		{% if zoom %}
 			<a href="{{ image.url }}" class="gallery-item group relative block cursor-zoom-in overflow-hidden {{ radius }}" aria-label="{{ 'Open the picture large'|t }}">
 				{{ img }}

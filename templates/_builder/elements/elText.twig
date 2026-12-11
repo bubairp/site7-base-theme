@@ -1,4 +1,8 @@
 {% import '_macros/pagestudio' as ps %}
-{% if el.editorFull|length %}
+{# In a Custom Card (fill): the item's part (its short text, date…) instead of its own text #}
+{% set fill = fill ?? null %}
+{% if fill %}
+	<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"><p>{{ fill.text }}</p></div>
+{% elseif el.editorFull|length %}
 	<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"{{ ps.field(el, 'editorFull') }}>{{ el.editorFull|raw }}</div>
 {% endif %}

@@ -1,0 +1,31 @@
+{#
+	A Custom Card for one item (modules\theme\CustomCard): its design's Container (Card, builderSavedRow) with
+	its style, background and columns; an element whose "Fill from the card" is set shows the item's part
+	(builderCardFill, through the item kept while this renders). The item's link covers the card, so all of
+	it opens the item; a button or link in it stays clickable above that.
+	card: the Custom card entry; item: a Content List item (or a sample; null: the elements' own content);
+	editing: the card's own page in Page Studio (its parts can be clicked and changed).
+#}
+{% import '_macros/pagestudio' as ps %}
+{% set row = customCardRow(card) %}
+{% if row %}
+	{{ builderCardPush(item) }}
+	{% set columns = row.builderColumns.all() %}
+	{% set style = row.builderContainerStyle %}
+	{% set media = (row.bgMedia ?? null) ? row.bgMedia.one() : null %}
+	{% set poster = (row.bgPoster ?? null) ? row.bgPoster.one() : null %}
+	{% set dark = style.dark(media is not null) %}
+	{% set vars = style.vars() %}
+	<div class="builder-card relative isolate h-full {{ style.has('color') ? 'builder-box-color' }} {{ style.has('textSize') ? 'builder-box-size' }} {{ style.classes('block') }} {{ row.cssClasses ?? '' }}"{% if dark is not null %} data-theme="{{ dark ? 'dark' : 'light' }}"{% endif %}{% if vars %} style="{{ vars }}"{% endif %}{% if editing ?? false %}{{ ps.node(row) }}{% endif %}>
+		{% include '_builder/background' with { style: style, media: media, poster: poster } only %}
+		{% if columns|length %}
+			{% include '_builder/columns' with { columns: columns, style: style, elementsField: 'builderElements' } only %}
+		{% elseif editing ?? false %}
+			<div class="builder-placeholder flex min-h-24 items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line bg-surface-alt p-4 text-center text-sm text-muted">{{ 'Add a column, then its elements'|t }}</div>
+		{% endif %}
+		{% if (item.url ?? null) and not (editing ?? false) %}
+			<a href="{{ item.url }}" class="builder-card-cover" aria-label="{{ item.title ?? '' }}"></a>
+		{% endif %}
+	</div>
+	{{ builderCardPop() }}
+{% endif %}

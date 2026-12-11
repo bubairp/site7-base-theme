@@ -32,6 +32,8 @@ export const initCarousel = () => {
   // Carousel initialisation
   const carousels = document.querySelectorAll('.swiper')
   forEach(carousels, (index, value) => {
+    // Already a carousel (this runs again when Page Studio shows a changed part of the page)
+    if (value.swiper) return
     let options
     if (value.dataset.swiperOptions != undefined)
       options = fitLoop(value, JSON.parse(value.dataset.swiperOptions))

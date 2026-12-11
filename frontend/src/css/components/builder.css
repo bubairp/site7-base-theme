@@ -216,6 +216,30 @@
 .builder-btn-full .tw-btn {
   width: 100%;
 }
+/* Only the icon: a square (round with Round corners) button */
+.builder-btn-icon-only .tw-btn {
+  aspect-ratio: 1;
+  padding: 0;
+  width: 3rem;
+}
+.builder-btn-icon-only .tw-btn-sm { width: 2.5rem; }
+.builder-btn-icon-only .tw-btn-lg { width: 3.5rem; }
+/* The icon moves a little on hover (towards the text's end) */
+.builder-btn-i {
+  transition: transform 0.2s var(--ease-out-soft);
+}
+.builder-btn-nudge .tw-btn:hover .builder-btn-i {
+  transform: translateX(3px);
+}
+.builder-btn-nudge.builder-btn-icon-after .tw-btn:hover .builder-btn-i,
+.builder-btn-nudge.builder-btn-icon-only .tw-btn:hover .builder-btn-i {
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .builder-btn-i {
+    transition: none;
+  }
+}
 
 /* Heading weight: the heading takes the element's */
 .builder-weight :is(h1, h2, h3, h4, h5, h6) {
@@ -708,6 +732,55 @@
 @media (prefers-reduced-motion: reduce) {
   .builder-tabs-tab,
   .builder-tabs-chev {
+    transition: none;
+  }
+}
+
+/* Heading (elHeading) with an eyebrow and a lead: the theme's colours that flip with the nearest dark or light
+   part (sections.css's [data-theme="dark"] rules would also reach a light column inside a dark section) */
+[data-theme="light"] {
+  --builder-eyebrow: var(--accent);
+}
+[data-theme="dark"] {
+  --builder-eyebrow: color-mix(in srgb, var(--parchment) 78%, var(--accent));
+}
+.builder-heading .section-eyebrow {
+  color: var(--builder-eyebrow, var(--accent));
+}
+.builder-heading .section-lead {
+  color: var(--color-body);
+}
+
+/* Image (elImage): the part kept in view, a caption over the picture, the zoom mark when a click opens it large */
+.builder-img-top .builder-img { object-position: top; }
+.builder-img-bottom .builder-img { object-position: bottom; }
+.builder-img-cap-over .builder-img-cap {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 2.5rem 1rem 0.875rem;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: linear-gradient(to top, color-mix(in srgb, var(--surface-dark) 80%, transparent), transparent);
+  color: var(--on-dark);
+  pointer-events: none;
+}
+.builder-img-zoom-i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface-dark) 45%, transparent);
+  color: var(--on-dark);
+  font-size: 2rem;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out-soft);
+}
+.gallery-item:hover .builder-img-zoom-i,
+.gallery-item:focus-visible .builder-img-zoom-i {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .builder-img-zoom-i {
     transition: none;
   }
 }

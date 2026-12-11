@@ -20,9 +20,10 @@ export const initGallery = () => {
   // A page's wrapper also gets its slug/section as classes, so an entry or page called
   // "gallery" is itself a .gallery around the real ones. Only bind the innermost
   // galleries; binding the wrapper too opened two lightboxes on one click (and the
-  // zoom buttons then drove the hidden one).
+  // zoom buttons then drove the hidden one). One that is already a lightbox is skipped too
+  // (data-lightbox), so this can run again when Page Studio swaps in a changed part.
   const gallery = [...document.querySelectorAll('.gallery')].filter(
-    (el) => el !== document.body && !el.querySelector('.gallery') && !el.getAttribute('lg-uid')
+    (el) => el !== document.body && !el.querySelector('.gallery') && !el.dataset.lightbox
   )
 
   for (let i = 0; i < gallery.length; i++) {
@@ -33,6 +34,7 @@ export const initGallery = () => {
       thumbnailPlugin = thumbnails ? [lgThumbnail] : [],
       plugins = [...defaultPlugins, ...videoPlugin, ...thumbnailPlugin]
 
+    gallery[i].dataset.lightbox = 'on'
     lightGallery(gallery[i], {
       selector: '.gallery-item',
       plugins: plugins,

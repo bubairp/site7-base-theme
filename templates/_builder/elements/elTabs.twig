@@ -12,6 +12,9 @@
 {% import '_macros/images' as images %}
 {% import '_components/ctaButton' as buttons %}
 {% set items = (el.tabItems ?? null) ? el.tabItems.all() : [] %}
+{# Craft's form adds a blank item to an empty list (the field needs at least one): only blanks count as none, so
+   old text-only items still show #}
+{% set items = items|filter(i => (i.plainText ?? '')|trim or ((i.Description ?? '') ~ '')|striptags|trim or ((i.images ?? null) and i.images.exists()))|length ? items : [] %}
 {# Numbered from 0 (a filter keeps the table's own numbers) #}
 {% set legacy = items|length ? [] : (el.builderItems ?? [])|filter(r => (r.title ?? '')|trim)|reduce((list, r) => list|merge([r]), []) %}
 {% if items|length or legacy|length %}

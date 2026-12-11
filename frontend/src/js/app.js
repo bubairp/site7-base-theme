@@ -217,6 +217,12 @@ const initGlassHeader = () => {
     window.addEventListener('resize', () => { setThinbarHeight(); onScroll(); });
 };
 
+// Sliders and lightboxes; each skips what it has already started, so this can run again
+const initSwappable = () => {
+    if (document.querySelector('.swiper')) import('./components/carousel.js').then(m => m.initCarousel());
+    if (document.querySelector('.gallery:not(body)')) import('./components/gallery.js').then(m => m.initGallery());
+};
+
 const initApp = () => {
     // Initialize Alpine
     window.Alpine = Alpine;
@@ -255,8 +261,9 @@ const initApp = () => {
     // Heavy components are code-split and only loaded when the page uses them.
     // The page is visible immediately; pre-init layout for sliders is handled in
     // css/vendors/swiper.css (.swiper:not(.swiper-initialized)).
-    if (document.querySelector('.swiper')) import('./components/carousel.js').then(m => m.initCarousel());
-    if (document.querySelector('.gallery:not(body)')) import('./components/gallery.js').then(m => m.initGallery());
+    initSwappable();
+    // Page Studio shows a changed part of the page in place: its sliders and lightboxes start again
+    document.addEventListener('ps:swapped', initSwappable);
     if (document.querySelector('.masonry-grid')) import('./components/masonry-grid.js').then(m => m.initMasonryGrid());
     if (document.querySelector('[data-ba-slider]')) import('./components/before-after-slider.js').then(m => m.initBeforeAfterSlider());
     if (document.querySelector('[data-builder-count]')) import('./components/builder-counter.js').then(m => m.initBuilderCounters());

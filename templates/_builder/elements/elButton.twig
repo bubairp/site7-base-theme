@@ -1,3 +1,7 @@
+{#
+	Button: its link, look, size and icon. The icon goes before or after the text, or alone (the text then
+	stays for screen readers), as the Buttons section's icon position (Style: Icon); it can nudge on hover.
+#}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
 {% set link = el.linkUrl ?? null %}
@@ -5,8 +9,11 @@
 	{% set look = el.builderButtonStyle.value ?? null ?: 'primary' %}
 	{% set size = el.builderButtonSize.value ?? null ?: 'md' %}
 	{% set icon = b.icon(el.iconClass ?? '')|trim %}
-	<a {{ b.linkAttrs(link) }} class="tw-btn tw-btn-{{ look }}{{ size != 'md' ? ' tw-btn-' ~ size }}">
-		{%- if icon %}<i class="{{ icon }}" aria-hidden="true"></i> {% endif -%}
-		<span{{ ps.field(el, 'linkUrl') }}>{{ link.label ?: link.url }}</span>
+	{% set place = icon ? (style.get('desktop', 'buttonIcon') ?: 'before') : 'before' %}
+	{% set mark = icon ? '<i class="builder-btn-i ' ~ icon ~ '" aria-hidden="true"></i>' : '' %}
+	<a {{ b.linkAttrs(link) }} class="tw-btn tw-btn-{{ look }}{{ size != 'md' ? ' tw-btn-' ~ size }}"{% if place == 'only' %} title="{{ link.label ?: link.url }}"{% endif %}>
+		{%- if place == 'before' %}{{ mark|raw }}{% endif -%}
+		<span class="{{ place == 'only' ? 'sr-only' }}"{{ ps.field(el, 'linkUrl') }}>{{ link.label ?: link.url }}</span>
+		{%- if place in ['after', 'only'] %}{{ mark|raw }}{% endif -%}
 	</a>
 {% endif %}

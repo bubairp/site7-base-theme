@@ -1,7 +1,30 @@
+{#
+	Heading, as the sections' heading (header-content-block): an eyebrow above it, the heading (its tag, a
+	link; simple markup such as <span> or <em> for a highlight) and a lead paragraph under it, all optional
+	but the heading. Alone it is the bare heading, as before.
+#}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
 {% set tag = el.headingTags.value ?? null ?: 'h2' %}
 {% set link = el.linkUrl ?? null %}
-<{{ tag }} class="m-0"{{ ps.field(el, 'heading') }}>
-	{%- if link and link.url %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ el.heading }}</a>{% else %}{{ el.heading }}{% endif -%}
-</{{ tag }}>
+{% set eyebrow = (el.badgeText ?? '')|trim %}
+{% set lead = ((el.Description ?? '') ~ '')|striptags|trim|length ? el.Description : null %}
+{% set text = (el.heading ?? '')|purify %}
+{% set heading %}
+	<{{ tag }} class="m-0"{{ ps.field(el, 'heading') }}>
+		{%- if link and link.url %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ text|raw }}</a>{% else %}{{ text|raw }}{% endif -%}
+	</{{ tag }}>
+{% endset %}
+{% if eyebrow or lead %}
+	<div class="builder-heading">
+		{% if eyebrow %}
+			<span class="section-eyebrow smallText-badge"{{ ps.field(el, 'badgeText') }}>{{ eyebrow }}</span>
+		{% endif %}
+		{{ heading }}
+		{% if lead %}
+			<div class="builder-heading-lead section-lead tw-rich-text"{{ ps.field(el, 'Description') }}>{{ lead }}</div>
+		{% endif %}
+	</div>
+{% else %}
+	{{ heading }}
+{% endif %}

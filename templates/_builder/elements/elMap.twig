@@ -1,15 +1,40 @@
-{# Google's map loads only when asked for (a click), so it costs nothing on page load #}
+{#
+	Map: Google's map of an address, or of a pasted embed code (as the Map section: your own pins or a saved
+	map; only its https address is used, in this element's own iframe). By default it loads on a click, so
+	it costs nothing on page load; Style "Map loads" can load it with the page. How close and road or
+	satellite apply to an address.
+#}
 {% set address = (el.mapAddress ?? '')|trim %}
-{% if address %}
-	{% set src = 'https://www.google.com/maps?q=' ~ address|url_encode ~ '&output=embed' %}
-	<div class="relative overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }} {{ style.has('height') ? 'h-full' : 'aspect-[4/3] md:aspect-video' }} bg-surface-alt" x-data="{ on: false }">
-		<button type="button" class="absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center gap-2 border-0 bg-transparent p-4 text-center text-body" x-show="!on" @click="on = true">
-			<i class="ti ti-map-pin text-4xl text-primary" aria-hidden="true"></i>
-			<span class="font-medium text-strong">{{ address }}</span>
-			<span class="text-sm text-muted">{{ 'Show the map'|t }}</span>
-		</button>
-		<template x-if="on">
-			<iframe src="{{ src }}" class="absolute inset-0 h-full w-full border-0" title="{{ address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-		</template>
+{% set code = (el.shortDescription ?? '')|trim %}
+{% set embed = null %}
+{% if code %}
+	{% set found = code matches '/^https:\\/\\/\\S+$/' ? code : null %}
+	{% if not found %}
+		{# src="…" from the pasted <iframe> #}
+		{% set parts = code|split('src="') %}
+		{% set found = parts|length > 1 ? (parts[1]|split('"')|first) : null %}
+	{% endif %}
+	{% set embed = found and found starts with 'https://' ? found|replace({'&amp;': '&'}) : null %}
+{% endif %}
+{% if address or embed %}
+	{# Google's own zoom and road map unless Style says otherwise #}
+	{% set zoom = {'city': 12, 'area': 14, 'street': 17}[style.get('desktop', 'mapZoom')] ?? null %}
+	{% set extra = (zoom ? '&z=' ~ zoom : '') ~ (style.get('desktop', 'mapType') == 'satellite' ? '&t=k' : '') %}
+	{% set src = embed ?: 'https://www.google.com/maps?q=' ~ address|url_encode ~ extra ~ '&output=embed' %}
+	{% set title = address ?: 'Map'|t %}
+	{% set auto = style.get('desktop', 'mapLoad') == 'page' %}
+	<div class="relative overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }} {{ style.has('height') ? 'h-full' : 'aspect-[4/3] md:aspect-video' }} bg-surface-alt" x-data="{ on: {{ auto ? 'true' : 'false' }} }">
+		{% if auto %}
+			<iframe src="{{ src }}" class="absolute inset-0 h-full w-full border-0" title="{{ title }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+		{% else %}
+			<button type="button" class="absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center gap-2 border-0 bg-transparent p-4 text-center text-body" x-show="!on" @click="on = true">
+				<i class="ti ti-map-pin text-4xl text-primary" aria-hidden="true"></i>
+				{% if address %}<span class="font-medium text-strong">{{ address }}</span>{% endif %}
+				<span class="text-sm text-muted">{{ 'Show the map'|t }}</span>
+			</button>
+			<template x-if="on">
+				<iframe src="{{ src }}" class="absolute inset-0 h-full w-full border-0" title="{{ title }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+			</template>
+		{% endif %}
 	</div>
 {% endif %}

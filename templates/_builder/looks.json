@@ -114,7 +114,13 @@
                 "description": "The main button colour.",
                 "values": {
                     "builderButtonStyle": "primary",
-                    "builderButtonSize": "md"
+                    "builderButtonSize": "md",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "before",
+                            "buttonIconMove": "none"
+                        }
+                    }
                 }
             },
             {
@@ -123,7 +129,13 @@
                 "description": "A lighter button with a border.",
                 "values": {
                     "builderButtonStyle": "outline",
-                    "builderButtonSize": "md"
+                    "builderButtonSize": "md",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "before",
+                            "buttonIconMove": "none"
+                        }
+                    }
                 }
             },
             {
@@ -135,7 +147,9 @@
                     "builderButtonSize": "lg",
                     "builderStyle": {
                         "desktop": {
-                            "align": "center"
+                            "align": "center",
+                            "buttonIcon": "before",
+                            "buttonIconMove": "none"
                         }
                     }
                 }
@@ -146,7 +160,45 @@
                 "description": "Looks like a link, no box.",
                 "values": {
                     "builderButtonStyle": "ghost",
-                    "builderButtonSize": "sm"
+                    "builderButtonSize": "sm",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "before",
+                            "buttonIconMove": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "arrow",
+                "label": "With an arrow",
+                "description": "An arrow after the text that moves a little on hover.",
+                "values": {
+                    "builderButtonStyle": "primary",
+                    "builderButtonSize": "md",
+                    "iconClass": "arrow-right",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "after",
+                            "buttonIconMove": "nudge"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "arrow-link",
+                "label": "Text link with an arrow",
+                "description": "Just the words and an arrow, no box.",
+                "values": {
+                    "builderButtonStyle": "ghost",
+                    "builderButtonSize": "sm",
+                    "iconClass": "arrow-right",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "after",
+                            "buttonIconMove": "nudge"
+                        }
+                    }
                 }
             }
         ],
@@ -159,7 +211,11 @@
                     "builderStyle": {
                         "desktop": {
                             "width": "full",
-                            "radius": "card"
+                            "radius": "card",
+                            "imgShape": "none",
+                            "imgFit": "cover",
+                            "imgClick": "link",
+                            "imgCaption": "below"
                         }
                     }
                 }
@@ -173,10 +229,48 @@
                         "desktop": {
                             "width": "quarter",
                             "radius": "full",
-                            "align": "center"
+                            "align": "center",
+                            "imgShape": "none",
+                            "imgFit": "cover",
+                            "imgClick": "link",
+                            "imgCaption": "below"
                         },
                         "mobile": {
                             "width": "third"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "panorama",
+                "label": "Panorama, caption over",
+                "description": "A wide strip of the picture, full width, its caption over it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "width": "full",
+                            "radius": "card",
+                            "imgShape": "wide",
+                            "imgFit": "cover",
+                            "imgClick": "link",
+                            "imgCaption": "over"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "zoom",
+                "label": "Opens large",
+                "description": "Rounded; a click opens the picture large, with zoom.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "width": "full",
+                            "radius": "card",
+                            "imgShape": "none",
+                            "imgFit": "cover",
+                            "imgClick": "zoom",
+                            "imgCaption": "below"
                         }
                     }
                 }

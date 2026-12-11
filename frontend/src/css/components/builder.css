@@ -468,6 +468,250 @@
   }
 }
 
+/* Tabs (elTabs), as the Tab View section: a line under the tabs (default), pills, on the side or boxed; on a narrow
+   column (under 32rem) an accordion, or tabs that scroll sideways (.builder-tabs-scroll). Colours: Open tab colour
+   (--bs-active), Tab colour, Line colour (the text: the element's Text colour); the theme's flip on a dark background. */
+.builder-tabs {
+  --tabs-on: var(--bs-active, var(--accent));
+  --tabs-off: var(--bs-tabs-text, color-mix(in srgb, var(--color-body) 80%, transparent));
+  --tabs-line: var(--bs-tabs-line, var(--color-line));
+  --tabs-box-bg: var(--surface-alt);
+}
+[data-theme="dark"] .builder-tabs {
+  --tabs-box-bg: color-mix(in srgb, var(--on-dark) 8%, transparent);
+}
+[data-theme="dark"] [data-theme="light"] .builder-tabs {
+  --tabs-box-bg: var(--surface-alt);
+}
+.builder-tabs-list {
+  display: none;
+  gap: 0.25rem 0.5rem;
+}
+.builder-tabs-tab {
+  flex: none;
+  padding: var(--tabs-pad, 0.75rem 1rem);
+  border: 0 solid transparent;
+  background: transparent;
+  color: var(--tabs-off);
+  font-weight: 600;
+  font-size: var(--tabs-size, 1rem);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out-soft), background-color 0.2s var(--ease-out-soft), border-color 0.2s var(--ease-out-soft);
+}
+.builder-tabs-tab:hover {
+  color: var(--color-strong);
+}
+.builder-tabs .builder-tabs-tab[aria-selected="true"] {
+  color: var(--tabs-on);
+}
+.builder-tabs-panels {
+  min-width: 0;
+  flex: 1;
+}
+.builder-tabs-item {
+  border-bottom: 1px solid var(--tabs-line);
+}
+.builder-tabs-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-strong);
+  font-weight: 600;
+  font-size: var(--tabs-size, 1rem);
+  text-align: left;
+  cursor: pointer;
+}
+.builder-tabs-toggle[aria-expanded="true"] {
+  color: var(--tabs-on);
+}
+.builder-tabs-chev {
+  flex: none;
+  font-size: 1.25em;
+  transition: transform 0.3s var(--ease-out-soft);
+}
+.builder-tabs-toggle[aria-expanded="true"] .builder-tabs-chev {
+  transform: rotate(180deg);
+}
+.builder-tabs-panel {
+  padding-bottom: 1.5rem;
+}
+.builder-tabs-panel:focus {
+  outline: none;
+}
+.builder-tabs-body.has-image {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+.builder-tabs-copy,
+.builder-tabs-media {
+  min-width: 0;
+}
+
+/* Tabs that scroll sideways on a narrow column (no accordion) */
+.builder-tabs-scroll .builder-tabs-list {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.builder-tabs-scroll .builder-tabs-toggle {
+  display: none;
+}
+.builder-tabs-scroll .builder-tabs-item {
+  border: 0;
+}
+
+@container (min-width: 32rem) {
+  .builder-tabs-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .builder-tabs-toggle {
+    display: none;
+  }
+  .builder-tabs-item {
+    border: 0;
+  }
+  .builder-tabs-list + .builder-tabs-panels {
+    padding-top: 2rem;
+  }
+  .builder-tabs-panel {
+    padding-bottom: 0;
+  }
+}
+@container (min-width: 48rem) {
+  .builder-tabs-body.has-image {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .builder-tabs-img-left .builder-tabs-media {
+    order: -1;
+  }
+}
+.builder-tabs-img-top .builder-tabs-body.has-image {
+  grid-template-columns: 1fr;
+}
+.builder-tabs-img-top .builder-tabs-media {
+  order: -1;
+}
+
+/* A line under the tabs (default) */
+.builder-tabs-list {
+  border-bottom: 1px solid var(--tabs-line);
+}
+.builder-tabs-tab {
+  margin-bottom: -1px;
+  border-bottom-width: 2px;
+}
+.builder-tabs .builder-tabs-tab[aria-selected="true"] {
+  border-color: var(--tabs-on);
+}
+
+/* Pills */
+.builder-tabs-pills .builder-tabs-list {
+  border: 0;
+  gap: 0.5rem;
+}
+.builder-tabs-pills .builder-tabs-tab {
+  margin: 0;
+  padding: var(--tabs-pad, 0.5rem 1.25rem);
+  border: 1px solid var(--tabs-line);
+  border-radius: 999px;
+}
+.builder-tabs-pills .builder-tabs-tab:hover {
+  border-color: var(--tabs-on);
+}
+.builder-tabs-pills .builder-tabs .builder-tabs-tab[aria-selected="true"] {
+  border-color: var(--tabs-on);
+  background: var(--tabs-on);
+  color: var(--on-primary);
+}
+
+/* Boxed: the tabs as folder tabs over a framed panel */
+.builder-tabs-boxed .builder-tabs-tab {
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+.builder-tabs-boxed .builder-tabs .builder-tabs-tab[aria-selected="true"] {
+  border-color: var(--tabs-line);
+  background: var(--tabs-box-bg);
+  box-shadow: inset 0 2px 0 var(--tabs-on);
+}
+.builder-tabs-boxed .builder-tabs-list {
+  gap: 0.25rem;
+}
+@container (min-width: 32rem) {
+  .builder-tabs-boxed .builder-tabs-list + .builder-tabs-panels {
+    padding: 2rem;
+    border: 1px solid var(--tabs-line);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    background: var(--tabs-box-bg);
+  }
+}
+
+/* On the side (a wide column): the tabs in a column, the panel beside them */
+@container (min-width: 42rem) {
+  .builder-tabs-side .builder-tabs-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+  .builder-tabs-side .builder-tabs-list {
+    width: 15rem;
+    flex: none;
+    flex-direction: column;
+    border: 0;
+  }
+  .builder-tabs-side .builder-tabs-tab {
+    width: 100%;
+    margin: 0;
+    border-bottom-width: 0;
+    border-left-width: 2px;
+    border-radius: var(--radius-card);
+  }
+  .builder-tabs-side .builder-tabs .builder-tabs-tab[aria-selected="true"] {
+    background: var(--tabs-box-bg);
+  }
+  .builder-tabs-side .builder-tabs-list + .builder-tabs-panels {
+    padding-top: 0.75rem;
+  }
+}
+
+/* Placement (top and pills): centred, or filling the width */
+.builder-tabs-center .builder-tabs-list {
+  justify-content: center;
+}
+.builder-tabs-fill .builder-tabs-tab {
+  flex: 1 1 0;
+  text-align: center;
+}
+@container (min-width: 42rem) {
+  .builder-tabs-side.builder-tabs-fill .builder-tabs-tab {
+    text-align: left;
+  }
+}
+
+.builder-tabs-sm { --tabs-size: 0.875rem; --tabs-pad: 0.5rem 0.875rem; }
+.builder-tabs-md { --tabs-size: 1rem; }
+.builder-tabs-lg { --tabs-size: 1.125rem; --tabs-pad: 1rem 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .builder-tabs-tab,
+  .builder-tabs-chev {
+    transition: none;
+  }
+}
+
 /* On hover: lift (with a shadow), or grey until hover */
 .builder-hover-lift {
   transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft);

@@ -1,1 +1,5 @@
-{% include '_builder/elements/_items' with { el: el, exclusive: false } only %}
+{#
+	Toggle: the Accordion element (its items, layouts, looks and Style), but by default every item starts
+	closed and opening one leaves the others open (Style: Opening one, First item change that).
+#}
+{% include '_builder/elements/elAccordion' with { toggle: true } %}

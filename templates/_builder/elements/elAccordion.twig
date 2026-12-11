@@ -14,8 +14,10 @@
 {% set legacy = items|length ? [] : (el.builderItems ?? [])|filter(r => (r.title ?? '')|trim)|reduce((list, r) => list|merge([r]), []) %}
 {% if items|length or legacy|length %}
 	{% set mode = items|length ? (el.accordionDisplayMode.value ?? 'simpleAccordion') : 'simpleAccordion' %}
-	{% set many = style.get('desktop', 'accOpen') == 'many' %}
-	{% set firstOpen = style.get('desktop', 'accFirst') != 'closed' %}
+	{# The Toggle (elToggle.twig) is this with every item closed and many open by default #}
+	{% set toggle = toggle ?? false %}
+	{% set many = toggle ? style.get('desktop', 'accOpen') != 'one' : style.get('desktop', 'accOpen') == 'many' %}
+	{% set firstOpen = toggle ? style.get('desktop', 'accFirst') == 'open' : style.get('desktop', 'accFirst') != 'closed' %}
 	{% set split = mode in ['accordionWithChangingImage', 'accordionWithSingleImage'] %}
 	{% set single = mode == 'accordionWithSingleImage' ? ((el.image ?? null) ? el.image.one() : null) : null %}
 	{% set id = 'acc-' ~ el.id %}

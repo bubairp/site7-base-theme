@@ -1,26 +1,86 @@
 {#
-	Tabs (Alpine, already on every page): arrow keys move between tabs. Without Alpine the
-	first tab shows.
+	Tabs, as the Tab View section has them: each tab a title, rich text, a picture beside the text and
+	buttons. How the tabs look (a line under them, pills, on the side, boxed), where they sit, their size,
+	the picture's side and the colours are the element's Style (Element, builder.css .builder-tabs-*).
+	On a narrow column the tabs are an accordion (one open, it can be closed) or a row that scrolls; one
+	Alpine state (`active`) drives both, so the open tab stays the same. role tablist / tab / tabpanel;
+	arrow keys, Home and End move between tabs. Panels fade in.
+	Old tabs (the text-only table of the first Tabs) show while Tabs is empty.
 #}
 {% import '_builder/macros' as b %}
-{% set rows = (el.builderItems ?? [])|filter(r => (r.title ?? '')|trim) %}
-{% if rows|length %}
+{% import '_macros/pagestudio' as ps %}
+{% import '_macros/images' as images %}
+{% import '_components/ctaButton' as buttons %}
+{% set items = (el.tabItems ?? null) ? el.tabItems.all() : [] %}
+{# Numbered from 0 (a filter keeps the table's own numbers) #}
+{% set legacy = items|length ? [] : (el.builderItems ?? [])|filter(r => (r.title ?? '')|trim)|reduce((list, r) => list|merge([r]), []) %}
+{% if items|length or legacy|length %}
 	{% set id = 'tabs-' ~ el.id %}
-	{% set count = rows|length %}
-	<div class="flex flex-col gap-4" x-data="{ tab: 0, go(i) { this.tab = (i + {{ count }}) % {{ count }}; this.$nextTick(() => this.$refs['t' + this.tab].focus()) } }">
-		<div role="tablist" class="border-b border-line" @keydown.right.prevent="go(tab + 1)" @keydown.left.prevent="go(tab - 1)">
-			{% for row in rows %}
-				{% set i = loop.index0 %}
-				<button type="button" role="tab" id="{{ id }}-t{{ i }}" x-ref="t{{ i }}" aria-controls="{{ id }}-p{{ i }}"
-					aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}"
-					:aria-selected="tab === {{ i }} ? 'true' : 'false'" :tabindex="tab === {{ i }} ? 0 : -1" @click="tab = {{ i }}"
-					class="-mb-px inline-block cursor-pointer border-0 border-b-2 bg-transparent px-4 py-2 font-medium {{ loop.first ? 'border-primary text-strong' : 'border-transparent text-muted' }}"
-					:class="tab === {{ i }} ? 'border-primary text-strong' : 'border-transparent text-muted'">{{ row.title }}</button>
-			{% endfor %}
+	{% set count = items|length ?: legacy|length %}
+	{% set side = style.get('desktop', 'tabsStyle') == 'side' %}
+	<div class="builder-tabs @container"
+		x-data="{
+			active: 0,
+			count: {{ count }},
+			go(step) {
+				const n = this.count;
+				this.active = step === 'first' ? 0 : step === 'last' ? n - 1 : (((this.active ?? 0) + step) % n + n) % n;
+				this.$nextTick(() => this.$root.querySelector('.builder-tabs-list [role=tab][aria-selected=true]')?.focus());
+			},
+		}">
+		<div class="builder-tabs-wrap">
+			<div role="tablist" class="builder-tabs-list" aria-orientation="{{ side ? 'vertical' : 'horizontal' }}"
+				@keydown.right.prevent="go(1)" @keydown.down.prevent="go(1)" @keydown.left.prevent="go(-1)" @keydown.up.prevent="go(-1)"
+				@keydown.home.prevent="go('first')" @keydown.end.prevent="go('last')">
+				{% for i in 0..(count - 1) %}
+					{% set item = items[i] ?? null %}
+					<button type="button" role="tab" id="{{ id }}-t{{ i }}" aria-controls="{{ id }}-p{{ i }}"
+						aria-selected="{{ i == 0 ? 'true' : 'false' }}" tabindex="{{ i == 0 ? '0' : '-1' }}"
+						:aria-selected="active === {{ i }} ? 'true' : 'false'" :tabindex="active === {{ i }} ? 0 : -1"
+						@click="active = {{ i }}" class="builder-tabs-tab">
+						<span{% if item %}{{ ps.field(item, 'plainText') }}{% endif %}>{{ item ? item.plainText : legacy[i].title }}</span>
+					</button>
+				{% endfor %}
+			</div>
+			<div class="builder-tabs-panels">
+				{% for i in 0..(count - 1) %}
+					{% set item = items[i] ?? null %}
+					<div class="builder-tabs-item">
+						{# A narrow column: the same tab as an accordion heading #}
+						<button type="button" class="builder-tabs-toggle" aria-controls="{{ id }}-p{{ i }}"
+							aria-expanded="{{ i == 0 ? 'true' : 'false' }}" :aria-expanded="active === {{ i }} ? 'true' : 'false'"
+							@click="active = active === {{ i }} ? null : {{ i }}">
+							<span{% if item %}{{ ps.field(item, 'plainText') }}{% endif %}>{{ item ? item.plainText : legacy[i].title }}</span>
+							<i class="ti ti-chevron-down builder-tabs-chev" aria-hidden="true"></i>
+						</button>
+						<div role="tabpanel" id="{{ id }}-p{{ i }}" aria-labelledby="{{ id }}-t{{ i }}" tabindex="0"
+							x-show="active === {{ i }}" x-transition:enter.opacity.duration.250ms{% if i != 0 %} x-cloak{% endif %}
+							class="builder-tabs-panel">
+							{% if item %}
+								{% set image = (item.images ?? null) ? item.images.one() : null %}
+								{% set hasButtons = (item.button ?? null) ? item.button.exists() : false %}
+								<div class="builder-tabs-body{{ image ? ' has-image' }}">
+									<div class="builder-tabs-copy">
+										{% if ((item.Description ?? '') ~ '')|striptags|trim|length %}
+											<div class="tw-rich-text"{{ ps.field(item, 'Description') }}>{{ item.Description }}</div>
+										{% endif %}
+										{% if hasButtons %}
+											<div class="flex flex-wrap items-center gap-4 pt-6">{{ buttons.renderButton(item.button) }}</div>
+										{% endif %}
+									</div>
+									{% if image %}
+										<div class="builder-tabs-media">
+											{{ images.singleImg(image, 800, {'ratio': 1.4}, 'w-full rounded-[var(--radius-card)]') }}
+										</div>
+									{% endif %}
+								</div>
+							{% else %}
+								<div class="builder-tabs-copy">{{ b.lines(legacy[i].text) }}</div>
+							{% endif %}
+						</div>
+					</div>
+				{% endfor %}
+			</div>
 		</div>
-		{% for row in rows %}
-			{% set i = loop.index0 %}
-			<div role="tabpanel" id="{{ id }}-p{{ i }}" aria-labelledby="{{ id }}-t{{ i }}" tabindex="0" class="text-body"{% if not loop.first %} hidden{% endif %} :hidden="tab !== {{ i }}">{{ b.lines(row.text) }}</div>
-		{% endfor %}
 	</div>
 {% endif %}

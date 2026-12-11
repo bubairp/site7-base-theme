@@ -53,8 +53,10 @@
 {% endmacro %}
 {% import _self as t %}
 
-{% set items = builderList(el) %}
-{% if items|length %}
+{% set state = builderListState(el) %}
+{% set items = state.items %}
+{% set active = state.cat != '' or state.q != '' %}
+{% if items|length or active %}
 	{% set layout = style.get('desktop', 'clLayout') ?: 'grid' %}
 	{% set per = (style.get('desktop', 'clPerRow') ?: '3') + 0 %}
 	{% set design = style.get('desktop', 'clCard') ?: 'simple' %}
@@ -73,8 +75,70 @@
 	} %}
 	{% set gap = style.get('desktop', 'clGap') ?: 'normal' %}
 
-	<div class="builder-cl builder-cl-gap-{{ gap }} @container">
-		{% if layout == 'slider' and items|length > 1 %}
+	{# More pages, a category filter, a search box (Content), how they look (Style): links that work without the
+	   script (this element's own URL params); builder-list.js swaps or adds the cards in place #}
+	{% set filter = state.filter == 'category' and state.cats|length > 0 %}
+	{% set paging = layout == 'slider' and state.paging != 'numbers' ? 'none' : state.paging %}
+	{% set pager = {
+		look: style.get('desktop', 'clPagerLook') ?: 'boxed',
+		more: style.get('desktop', 'clMoreLook') ?: 'outline',
+		align: style.get('desktop', 'clPagerAlign') ?: 'center',
+	} %}
+	{% set bar = style.get('desktop', 'clBarAlign') ?: 'spread' %}
+	{% set name = state.name %}
+	<div class="builder-cl builder-cl-gap-{{ gap }} @container" data-cl="{{ name }}"{% if paging == 'scroll' %} data-cl-scroll{% endif %}>
+		{% if filter or state.search %}
+			<div class="builder-cl-bar builder-cl-bar-{{ bar }}">
+				{% if filter %}
+					{% set look = style.get('desktop', 'clFilterLook') ?: 'pills' %}
+					{% if look == 'dropdown' %}
+						<form class="builder-cl-select-form" method="get" data-cl-form>
+							<label class="sr-only" for="{{ name }}-cat">{{ 'Category'|t }}</label>
+							<select id="{{ name }}-cat" name="{{ name }}-cat" class="builder-cl-select" data-cl-select>
+								<option value="">{{ 'All'|t }}</option>
+								{% for slug, title in state.cats %}
+									<option value="{{ slug }}"{% if slug == state.cat %} selected{% endif %}>{{ title }}</option>
+								{% endfor %}
+							</select>
+							{% if state.q %}<input type="hidden" name="{{ name }}-q" value="{{ state.q }}">{% endif %}
+							<noscript><button type="submit" class="tw-btn tw-btn-outline-primary tw-btn-sm">{{ 'Show'|t }}</button></noscript>
+						</form>
+					{% else %}
+						<nav class="builder-cl-filter builder-cl-filter-{{ look }}" aria-label="{{ 'Filter by category'|t }}">
+							<a href="{{ builderListLink(state, { cat: '', page: 1 }) }}" class="builder-cl-chip" data-cl-nav{% if state.cat == '' %} aria-current="true"{% endif %}>{{ 'All'|t }}</a>
+							{% for slug, title in state.cats %}
+								<a href="{{ builderListLink(state, { cat: slug, page: 1 }) }}" class="builder-cl-chip" data-cl-nav{% if slug == state.cat %} aria-current="true"{% endif %}>{{ title }}</a>
+							{% endfor %}
+						</nav>
+					{% endif %}
+				{% endif %}
+				{% if state.search %}
+					<form class="builder-cl-search" role="search" method="get" data-cl-form>
+						<label class="sr-only" for="{{ name }}-q">{{ 'Search'|t }}</label>
+						<input type="search" id="{{ name }}-q" name="{{ name }}-q" value="{{ state.q }}" placeholder="{{ 'Search…'|t }}" class="builder-cl-search-input" maxlength="80">
+						{% if state.cat %}<input type="hidden" name="{{ name }}-cat" value="{{ state.cat }}">{% endif %}
+						<button type="submit" class="builder-cl-search-btn" aria-label="{{ 'Search'|t }}"><i class="ti ti-search" aria-hidden="true"></i></button>
+					</form>
+				{% endif %}
+			</div>
+		{% endif %}
+		{% if paging != 'none' and state.total > 0 and style.get('desktop', 'clCount') != 'hidden' %}
+			{% set from = (state.page - 1) * state.limit + 1 %}
+			{% set to = min(state.page * state.limit, state.total) %}
+			<p class="builder-cl-count" data-cl-count aria-live="polite">
+				{%- if paging == 'numbers' -%}
+					{{ 'Showing {from}–{to} of {total}'|t('site', { from: from, to: to, total: state.total }) }}
+				{%- else -%}
+					{{ 'Showing {to} of {total}'|t('site', { to: to, total: state.total }) }}
+				{%- endif -%}
+			</p>
+		{% endif %}
+		{% if not items|length %}
+			<div class="builder-cl-empty">
+				<p>{% if state.q %}{{ 'Nothing found for “{q}”.'|t('site', { q: state.q }) }}{% elseif state.cat %}{{ 'Nothing in this category yet.'|t }}{% else %}{{ 'Nothing here yet.'|t }}{% endif %}</p>
+				<a href="{{ builderListLink(state, { cat: '', q: '', page: 1 }) }}" class="builder-cl-clear" data-cl-nav>{{ 'Show all'|t }}</a>
+			</div>
+		{% elseif layout == 'slider' and items|length > 1 %}
 			{% set id = 'builder-cl-' ~ el.id %}
 			{% set config = {
 				slidesPerView: 1,
@@ -106,8 +170,30 @@
 			{% else %}
 				{% set cols = 'grid ' ~ ({ 1: '', 2: '@xl:grid-cols-2', 3: '@xl:grid-cols-2 @4xl:grid-cols-3', 4: '@lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4' }[per] ?? '') %}
 			{% endif %}
-			<div class="builder-cl-items {{ cols }}">
+			<div class="builder-cl-items {{ cols }}" data-cl-items>
 				{% for item in items %}{{ t.card(item, o) }}{% endfor %}
+			</div>
+		{% endif %}
+		{% if state.pages > 1 and paging == 'numbers' %}
+			<nav class="builder-cl-pager builder-cl-pager-{{ pager.look }} builder-cl-at-{{ pager.align }}" aria-label="{{ 'Pages'|t }}">
+				{% if state.page > 1 %}
+					<a href="{{ builderListLink(state, { page: state.page - 1 }) }}" class="builder-cl-page builder-cl-step" data-cl-nav rel="prev" aria-label="{{ 'Previous page'|t }}"><i class="ti ti-chevron-left" aria-hidden="true"></i>{% if pager.look == 'plain' %} {{ 'Previous'|t }}{% endif %}</a>
+				{% endif %}
+				{% set last = 0 %}
+				{% for n in 1..state.pages %}
+					{% if n == 1 or n == state.pages or (n - state.page)|abs <= 1 %}
+						{% if n - last > 1 %}<span class="builder-cl-gap" aria-hidden="true">…</span>{% endif %}
+						<a href="{{ builderListLink(state, { page: n }) }}" class="builder-cl-page" data-cl-nav{% if n == state.page %} aria-current="page"{% endif %}>{{ n }}</a>
+						{% set last = n %}
+					{% endif %}
+				{% endfor %}
+				{% if state.page < state.pages %}
+					<a href="{{ builderListLink(state, { page: state.page + 1 }) }}" class="builder-cl-page builder-cl-step" data-cl-nav rel="next" aria-label="{{ 'Next page'|t }}">{% if pager.look == 'plain' %}{{ 'Next'|t }} {% endif %}<i class="ti ti-chevron-right" aria-hidden="true"></i></a>
+				{% endif %}
+			</nav>
+		{% elseif state.page < state.pages and paging in ['more', 'scroll'] %}
+			<div class="builder-cl-more-wrap builder-cl-at-{{ pager.align }}" data-cl-more-wrap>
+				<a href="{{ builderListLink(state, { page: state.page + 1 }) }}" class="builder-cl-loadmore {{ { 'outline': 'tw-btn tw-btn-outline-primary', 'filled': 'tw-btn tw-btn-primary', 'link': 'builder-cl-loadmore-link' }[pager.more] ?? '' }}" data-cl-more>{{ 'Load more'|t }}</a>
 			</div>
 		{% endif %}
 	</div>

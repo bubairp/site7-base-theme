@@ -243,6 +243,10 @@ const initApp = () => {
     if (document.querySelector('.masonry-grid')) import('./components/masonry-grid.js').then(m => m.initMasonryGrid());
     if (document.querySelector('[data-builder-count]')) import('./components/builder-counter.js').then(m => m.initBuilderCounters());
     if (document.querySelector('[data-builder-bgvideo]')) import('./components/builder-bgvideo.js').then(m => m.initBuilderBgVideos());
+    // Content Lists' pages, filter and search (and one Page Studio adds later)
+    const initLists = () => document.querySelector('[data-cl]') && import('./components/builder-list.js').then(m => m.initBuilderLists());
+    initLists();
+    document.addEventListener('ps:swapped', initLists);
 };
 
 export default initApp;

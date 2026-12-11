@@ -1,1 +1,68 @@
-{% include '_builder/elements/_items' with { el: el, exclusive: true } only %}
+{#
+	Accordion, as the Accordion section has it: items with a question, an answer (rich text) and a
+	picture; one layout of three (Layout): Simple, With changing image (the open item's picture beside
+	the list) or With single image (the element's Image beside it), the picture on either side. Items
+	open and close smoothly (Alpine x-collapse). How the items look (lines, cards, card header), their
+	icon, colours, sizes and how they open are the element's Style (Element, builder.css .builder-acc-*).
+	Old items (the text-only table of the first Accordion) show while Items is empty.
+#}
+{% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
+{% import '_macros/images' as images %}
+{% set items = (el.expandableContent ?? null) ? el.expandableContent.all() : [] %}
+{# Numbered from 0 (a filter keeps the table's own numbers) #}
+{% set legacy = items|length ? [] : (el.builderItems ?? [])|filter(r => (r.title ?? '')|trim)|reduce((list, r) => list|merge([r]), []) %}
+{% if items|length or legacy|length %}
+	{% set mode = items|length ? (el.accordionDisplayMode.value ?? 'simpleAccordion') : 'simpleAccordion' %}
+	{% set many = style.get('desktop', 'accOpen') == 'many' %}
+	{% set firstOpen = style.get('desktop', 'accFirst') != 'closed' %}
+	{% set split = mode in ['accordionWithChangingImage', 'accordionWithSingleImage'] %}
+	{% set single = mode == 'accordionWithSingleImage' ? ((el.image ?? null) ? el.image.one() : null) : null %}
+	{% set id = 'acc-' ~ el.id %}
+	{% set count = items|length ?: legacy|length %}
+	<div class="builder-acc @container" x-data="{ open: {{ firstOpen ? '[0]' : '[]' }}, many: {{ many ? 'true' : 'false' }}, shown: 0, is(i) { return this.open.includes(i) }, toggle(i) { if (this.is(i)) { this.open = this.open.filter(x => x !== i) } else { this.open = this.many ? [...this.open, i] : [i]; this.shown = i } } }">
+		<div class="{{ split ? 'flex flex-col gap-8 @3xl:flex-row @3xl:items-start @3xl:gap-12' ~ ((el.columnReverse ?? false) ? ' @3xl:flex-row-reverse') }}">
+			<div class="builder-acc-list{{ split ? ' w-full @3xl:w-1/2' }}">
+				{% for i in 0..(count - 1) %}
+					{% set item = items[i] ?? null %}
+					{% set row = item ? null : legacy[i] %}
+					{% set open = firstOpen and i == 0 %}
+					<div class="builder-acc-item" :class="{ 'is-open': is({{ i }}) }">
+						<button type="button" class="builder-acc-q" id="{{ id }}-q{{ i }}" aria-controls="{{ id }}-a{{ i }}" aria-expanded="{{ open ? 'true' : 'false' }}" :aria-expanded="is({{ i }}).toString()" @click="toggle({{ i }})">
+							<span class="builder-acc-q-text"{% if item %}{{ ps.field(item, 'plainText') }}{% endif %}>{{ item ? item.plainText : row.title }}</span>
+							<span class="builder-acc-icon" aria-hidden="true">
+								<i class="ti ti-chevron-down builder-acc-chev"></i>
+								<i class="ti ti-plus builder-acc-plus-i"></i>
+								<i class="ti ti-minus builder-acc-minus-i"></i>
+							</span>
+						</button>
+						<div id="{{ id }}-a{{ i }}" role="region" aria-labelledby="{{ id }}-q{{ i }}" x-show="is({{ i }})" x-collapse{% if not open %} x-cloak{% endif %}>
+							{% if item %}
+								<div class="builder-acc-a"{{ ps.field(item, 'Description') }}>{{ item.Description }}</div>
+							{% else %}
+								<div class="builder-acc-a">{{ b.lines(row.text) }}</div>
+							{% endif %}
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+			{% if mode == 'accordionWithChangingImage' %}
+				{# The open item's picture; the last one opened stays while every item is closed #}
+				<div class="builder-acc-media grid w-full @3xl:w-1/2 @3xl:sticky @3xl:top-32">
+					{% for item in items %}
+						{% set picture = (item.images ?? null) ? item.images.one() : null %}
+						<div class="col-start-1 row-start-1" x-show="shown === {{ loop.index0 }}" x-transition.opacity.duration.300ms{% if not loop.first %} x-cloak{% endif %}>
+							{% if picture %}
+								{{ images.singleImg(picture, 800, { ratio: 1.257 }, 'builder-acc-img w-full') }}
+							{% endif %}
+						</div>
+					{% endfor %}
+				</div>
+			{% elseif mode == 'accordionWithSingleImage' and single %}
+				<div class="builder-acc-media w-full @3xl:w-1/2 @3xl:sticky @3xl:top-32">
+					{{ images.singleImg(single, 800, { ratio: 1.257 }, 'builder-acc-img w-full') }}
+				</div>
+			{% endif %}
+		</div>
+	</div>
+{% endif %}

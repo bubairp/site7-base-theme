@@ -517,6 +517,88 @@
                     }
                 }
             }
+        ],
+        "elAccordion": [
+            {
+                "key": "faq",
+                "label": "FAQ, lines between",
+                "description": "Questions between thin lines, plus and minus to open.",
+                "values": {
+                    "accordionDisplayMode": "simpleAccordion",
+                    "builderStyle": {
+                        "desktop": {
+                            "accStyle": "flat",
+                            "accIcon": "plus",
+                            "accSize": "md",
+                            "accGap": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "cards",
+                "label": "Cards",
+                "description": "Each question in its own bordered card, with space between.",
+                "values": {
+                    "accordionDisplayMode": "simpleAccordion",
+                    "builderStyle": {
+                        "desktop": {
+                            "accStyle": "cards",
+                            "accIcon": "chevron",
+                            "accSize": "md",
+                            "accGap": "md"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "soft",
+                "label": "Soft cards",
+                "description": "Filled cards with no border, plus and minus to open.",
+                "values": {
+                    "accordionDisplayMode": "simpleAccordion",
+                    "builderStyle": {
+                        "desktop": {
+                            "accStyle": "soft",
+                            "accIcon": "plus",
+                            "accSize": "md",
+                            "accGap": "sm"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "header",
+                "label": "Card header",
+                "description": "The question as a framed bar, its answer below it.",
+                "values": {
+                    "accordionDisplayMode": "simpleAccordion",
+                    "builderStyle": {
+                        "desktop": {
+                            "accStyle": "header",
+                            "accIcon": "chevron",
+                            "accSize": "sm",
+                            "accGap": "sm"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "changing-image",
+                "label": "With changing image",
+                "description": "The open question’s picture beside the list (on wide screens).",
+                "values": {
+                    "accordionDisplayMode": "accordionWithChangingImage",
+                    "builderStyle": {
+                        "desktop": {
+                            "accStyle": "bordered",
+                            "accIcon": "chevron",
+                            "accSize": "md",
+                            "accGap": "none"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

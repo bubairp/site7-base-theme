@@ -549,7 +549,13 @@
                             "paddingTop": "md",
                             "paddingRight": "md",
                             "paddingBottom": "md",
-                            "paddingLeft": "md"
+                            "paddingLeft": "md",
+                            "tstLook": "plain",
+                            "tstMark": "shown",
+                            "tstPhoto": "small",
+                            "tstStars": "bottom",
+                            "tstLayout": "grid",
+                            "tstPerRow": "2"
                         },
                         "mobile": {
                             "paddingTop": "sm",
@@ -572,13 +578,135 @@
                             "paddingTop": "md",
                             "paddingRight": "md",
                             "paddingBottom": "md",
-                            "paddingLeft": "md"
+                            "paddingLeft": "md",
+                            "tstLook": "plain",
+                            "tstMark": "shown",
+                            "tstPhoto": "small",
+                            "tstStars": "bottom",
+                            "tstLayout": "grid",
+                            "tstPerRow": "2"
                         },
                         "mobile": {
                             "paddingTop": "sm",
                             "paddingRight": "sm",
                             "paddingBottom": "sm",
                             "paddingLeft": "sm"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "quote-card",
+                "label": "Quote card",
+                "description": "A soft card with a large quote mark and a line above the person.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "tstLook": "card",
+                            "tstMark": "shown",
+                            "tstPhoto": "small",
+                            "tstStars": "bottom",
+                            "tstLayout": "grid",
+                            "tstPerRow": "2"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "large",
+                "label": "Large and centred",
+                "description": "One big centred quote, the stars above it and a large photo.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "tstLook": "large",
+                            "tstMark": "shown",
+                            "tstPhoto": "large",
+                            "tstStars": "top",
+                            "tstLayout": "grid",
+                            "tstPerRow": "1"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "grid",
+                "label": "Cards in a grid",
+                "description": "Picked testimonials as cards, three in a row on wide screens.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "tstLook": "card",
+                            "tstMark": "shown",
+                            "tstPhoto": "small",
+                            "tstStars": "bottom",
+                            "tstLayout": "grid",
+                            "tstPerRow": "3"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "slider",
+                "label": "Cards in a slider",
+                "description": "Picked testimonials as cards that slide on their own, two at a time.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "tstLook": "card",
+                            "tstMark": "shown",
+                            "tstPhoto": "small",
+                            "tstStars": "bottom",
+                            "tstLayout": "slider",
+                            "tstPerRow": "2"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
                         }
                     }
                 }

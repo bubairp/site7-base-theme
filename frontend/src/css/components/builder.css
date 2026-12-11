@@ -930,3 +930,57 @@
 .builder-car-thumb:hover,
 .builder-car-thumb.swiper-slide-thumb-active { opacity: 1; }
 .builder-car-thumb.swiper-slide-thumb-active { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Testimonial (elTestimonial.twig): the Testimonials section's quote-first card in the theme's
+   text colours (so it reads on light and dark); a card, or large and centred */
+.builder-tst-mark {
+  display: block;
+  height: 2.25rem;
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-weight);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.builder-tst-quote {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  font-family: var(--heading-font-family);
+  font-size: 1.25rem;
+  font-weight: var(--quote-weight, 400);
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--color-strong);
+}
+.builder-tst-person {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+}
+.builder-tst-photo,
+.builder-tst-person picture { width: 3rem; height: 3rem; flex-shrink: 0; overflow: hidden; border-radius: 999px; }
+.builder-tst-photo-large .builder-tst-photo,
+.builder-tst-photo-large .builder-tst-person picture { width: 4.5rem; height: 4.5rem; }
+.builder-tst-person picture img { width: 100%; height: 100%; object-fit: cover; }
+.builder-tst-name { font-weight: 600; color: var(--color-strong); }
+.builder-tst-role { font-size: 0.875rem; color: var(--color-body); }
+.builder-tst-stars { display: inline-flex; color: var(--accent); }
+.builder-tst-stars .text-warning { color: var(--accent); }
+.builder-tst-look-card .builder-tst-card {
+  padding: 2.25rem 2rem 1.875rem;
+  border-radius: var(--radius-card);
+  background-color: var(--aged-paper);
+  --color-strong: var(--ink);
+  --color-body: var(--graphite);
+}
+.builder-tst-look-card .builder-tst-person { padding-top: 1.25rem; border-top: 1px solid var(--warm-taupe); }
+.builder-tst-look-large .builder-tst-card { align-items: center; text-align: center; }
+.builder-tst-look-large .builder-tst-quote { font-size: clamp(1.375rem, 2.5vw, 1.875rem); }
+.builder-tst-look-large .builder-tst-person { flex-direction: column; gap: 0.5rem; }
+.builder-tst-look-large .builder-tst-person .ms-auto { margin-inline-start: 0; }
+.builder-tst-look-large .builder-tst-mark { font-size: 5rem; height: 3rem; }
+/* Picked testimonials in a slider: every card as tall as the tallest */
+.builder-tst .swiper-wrapper { align-items: stretch; }
+.builder-tst .swiper-slide { height: auto; }

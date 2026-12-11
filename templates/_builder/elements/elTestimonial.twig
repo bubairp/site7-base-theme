@@ -1,21 +1,75 @@
+{#
+	A testimonial, as the Testimonials section shows them: the quote, then the person (photo, name,
+	role) and stars. Its own quote, or testimonials picked from the Testimonials section (Or pick
+	testimonials), several of them in a grid or a slider. Style (Element, builder.css .builder-tst-*):
+	plain, a card or large and centred; the quote mark; the photo's size; where the stars sit;
+	for several, a grid or a slider and how many in a row.
+#}
 {% import '_macros/images' as images %}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
-{% if el.quote ?? null %}
-	{% set photo = el.photo.one() %}
-	<figure class="m-0 flex flex-col gap-4">
-		{% if el.rating ?? null %}{{ b.stars(el.rating, 'text-lg') }}{% endif %}
-		<blockquote class="m-0 text-lg text-strong"{{ ps.field(el, 'quote') }}>{{ b.lines(el.quote) }}</blockquote>
-		{% if (el.personName ?? null) or photo %}
-			<figcaption class="flex items-center gap-3">
-				{% if photo %}
-					{{ images.singleImg(photo, 96, { ratio: 1 }, 'h-12 w-12 shrink-0 rounded-full object-cover') }}
+
+{% macro card(quote, name, role, photo, rating, el, opts) %}
+	{% import '_macros/images' as images %}
+	{% import '_builder/macros' as b %}
+	{% import '_macros/pagestudio' as ps %}
+	{% set stars = rating ? b.stars(rating, 'text-base') : '' %}
+	<figure class="builder-tst-card m-0 flex h-full flex-col">
+		{% if opts.mark %}<span class="builder-tst-mark" aria-hidden="true">&ldquo;</span>{% endif %}
+		{% if stars and opts.starsTop %}<div class="builder-tst-stars mb-3">{{ stars }}</div>{% endif %}
+		<blockquote class="builder-tst-quote m-0"{% if el %}{{ ps.field(el, 'quote') }}{% endif %}>{{ b.lines(quote) }}</blockquote>
+		{% if name or role or (photo and opts.photo) or (stars and not opts.starsTop) %}
+			<figcaption class="builder-tst-person">
+				{% if photo and opts.photo %}
+					{{ images.singleImg(photo, 160, { ratio: 1 }, 'builder-tst-photo shrink-0 rounded-full object-cover') }}
 				{% endif %}
-				<span class="flex flex-col">
-					{% if el.personName ?? null %}<span class="font-semibold text-strong"{{ ps.field(el, 'personName') }}>{{ el.personName }}</span>{% endif %}
-					{% if el.personRole ?? null %}<span class="text-sm text-muted"{{ ps.field(el, 'personRole') }}>{{ el.personRole }}</span>{% endif %}
+				<span class="flex min-w-0 flex-col">
+					{% if name %}<span class="builder-tst-name"{% if el %}{{ ps.field(el, 'personName') }}{% endif %}>{{ name }}</span>{% endif %}
+					{% if role %}<span class="builder-tst-role"{% if el %}{{ ps.field(el, 'personRole') }}{% endif %}>{{ role }}</span>{% endif %}
 				</span>
+				{% if stars and not opts.starsTop %}<span class="builder-tst-stars ms-auto">{{ stars }}</span>{% endif %}
 			</figcaption>
 		{% endif %}
 	</figure>
+{% endmacro %}
+{% import _self as t %}
+
+{% set opts = {
+	mark: style.get('desktop', 'tstMark') != 'hidden',
+	photo: style.get('desktop', 'tstPhoto') != 'hidden',
+	starsTop: style.get('desktop', 'tstStars') == 'top',
+} %}
+{% set picked = (el.selectTestimonials ?? null) ? el.selectTestimonials.with(['image']).all() : [] %}
+{% set picked = picked|filter(p => (p.comment ?? '')|trim) %}
+
+{% if picked|length %}
+	{% set cards = picked|map(p => t.card(p.comment, (p.authorName ?? '')|trim, (p.authorRole ?? '')|trim, (p.image ?? [])|first ?: null, ((p.ratings.value ?? p.ratings ?? '') ~ '')|trim ? (p.ratings.value ?? p.ratings) + 0 : null, null, opts)) %}
+	{% set per = (style.get('desktop', 'tstPerRow') ?: '2') + 0 %}
+	{% if picked|length == 1 %}
+		<div class="builder-tst">{{ cards|first }}</div>
+	{% elseif style.get('desktop', 'tstLayout') == 'slider' %}
+		{% set id = 'builder-tst-' ~ el.id %}
+		{% set options = {
+			slidesPerView: 1, spaceBetween: 24, loop: true, autoHeight: false,
+			autoplay: { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+			pagination: { el: '#' ~ id ~ '-dots', clickable: true },
+			breakpointsBase: 'container',
+			breakpoints: { '640': { slidesPerView: min(per, 2) }, '960': { slidesPerView: per } },
+		} %}
+		<div class="builder-tst">
+			<div class="swiper" data-swiper-options="{{ options|json_encode }}">
+				<div class="swiper-wrapper">
+					{% for c in cards %}<div class="swiper-slide h-auto">{{ c }}</div>{% endfor %}
+				</div>
+			</div>
+			<div class="swiper-pagination" id="{{ id }}-dots"></div>
+		</div>
+	{% else %}
+		{% set cols = {1: '', 2: '@xl:grid-cols-2', 3: '@xl:grid-cols-2 @4xl:grid-cols-3'}[per] ?? '@xl:grid-cols-2' %}
+		<div class="builder-tst @container">
+			<div class="grid grid-cols-1 gap-6 {{ cols }}">{% for c in cards %}{{ c }}{% endfor %}</div>
+		</div>
+	{% endif %}
+{% elseif (el.quote ?? '')|trim %}
+	<div class="builder-tst">{{ t.card(el.quote, (el.personName ?? '')|trim, (el.personRole ?? '')|trim, el.photo.one(), el.rating ?? null, el, opts) }}</div>
 {% endif %}

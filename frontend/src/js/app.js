@@ -221,6 +221,7 @@ const initGlassHeader = () => {
 const initSwappable = () => {
     if (document.querySelector('.swiper')) import('./components/carousel.js').then(m => m.initCarousel());
     if (document.querySelector('.gallery:not(body)')) import('./components/gallery.js').then(m => m.initGallery());
+    if (document.querySelector('[data-ba-slider]')) import('./components/before-after-slider.js').then(m => m.initBeforeAfterSlider());
 };
 
 const initApp = () => {
@@ -265,7 +266,6 @@ const initApp = () => {
     // Page Studio shows a changed part of the page in place: its sliders and lightboxes start again
     document.addEventListener('ps:swapped', initSwappable);
     if (document.querySelector('.masonry-grid')) import('./components/masonry-grid.js').then(m => m.initMasonryGrid());
-    if (document.querySelector('[data-ba-slider]')) import('./components/before-after-slider.js').then(m => m.initBeforeAfterSlider());
     if (document.querySelector('[data-builder-count]')) import('./components/builder-counter.js').then(m => m.initBuilderCounters());
     if (document.querySelector('[data-builder-bgvideo]')) import('./components/builder-bgvideo.js').then(m => m.initBuilderBgVideos());
 };

@@ -1,29 +1,48 @@
 {#
-	One before/after comparison, as the Before/After Slider block shows it: the before image
-	over the after one, clipped at the divider; a range input drives it
-	(frontend components/before-after-slider.js, loaded only when one is on the page).
+	One before/after comparison, as the Before/After Slider section shows each item: the before
+	image over the after one, clipped at the divider; a range input drives it
+	(frontend components/before-after-slider.js). Both pictures take one shape (Shape, else the
+	before picture's own), the divider starts at Start position, and a heading and text can sit
+	under it. Labels (top, bottom, hidden), the handle (round or just the line) and its colour are
+	the element's Style (Element, builder.css .builder-ba-*).
 #}
+{% import '_macros/pagestudio' as ps %}
 {% import '_macros/images' as images %}
 {% set before = el.beforeImage.one() %}
 {% set after = el.afterImage.one() %}
 {% if before and after %}
-	{% set ratio = (before.width and before.height) ? before.width / before.height : 16 / 9 %}
+	{% set shapeRatio = {'square': 1, 'fourThree': 4 / 3, 'sixteenNine': 16 / 9}[el.aspectRatio.value ?? ''] ?? null %}
+	{% set ratio = shapeRatio ?? ((before.width and before.height) ? before.width / before.height : 16 / 9) %}
+	{% set position = (el.startPosition ?? null) is null ? 50 : min(100, max(0, el.startPosition)) %}
 	{% set beforeLabel = (el.beforeLabel ?? '')|trim ?: 'Before'|t %}
 	{% set afterLabel = (el.afterLabel ?? '')|trim ?: 'After'|t %}
+	{% set heading = (el.itemHeading ?? '')|trim %}
+	{% set description = el.Description ?? null %}
+	{% set hasDescription = description and (description|striptags|trim)|length %}
+	{% set radius = style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' %}
 	{% set imageLayer = 'absolute inset-0 [&>picture]:block [&>picture]:h-full' %}
 	{% set imageClasses = 'ba-slider__picture block size-full max-w-none object-cover' %}
-	{% set label = 'ba-slider__label pointer-events-none absolute top-4 z-[2] max-w-[calc(50%_-_2.5rem)] truncate rounded-full bg-black/55 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-on-dark' %}
-	<div class="ba-slider group relative isolate select-none overflow-hidden rounded-[var(--radius-card)] bg-surface-alt" data-ba-slider style="--ba-position: 50%; aspect-ratio: {{ ratio }};">
-		<div class="ba-slider__img--after {{ imageLayer }}">{{ images.singleImg(after, 1200, { ratio: ratio }, imageClasses) }}</div>
-		<div class="ba-slider__img--before z-[1] [clip-path:inset(0_calc(100%_-_var(--ba-position,50%))_0_0)] {{ imageLayer }}">{{ images.singleImg(before, 1200, { ratio: ratio }, imageClasses) }}</div>
-		<input class="ba-slider__range peer absolute inset-0 z-[3] m-0 size-full cursor-ew-resize touch-pan-y appearance-none bg-transparent opacity-0 [&::-moz-range-thumb]:h-[100vh] [&::-moz-range-thumb]:w-px [&::-moz-range-thumb]:border-0 [&::-webkit-slider-thumb]:h-[100vh] [&::-webkit-slider-thumb]:w-px [&::-webkit-slider-thumb]:appearance-none"
-			type="range" min="0" max="100" step="1" value="50"
-			aria-label="{{ 'Before and after comparison'|t }}" aria-valuetext="{{ beforeLabel }} 50%, {{ afterLabel }} 50%"
-			data-before-label="{{ beforeLabel }}" data-after-label="{{ afterLabel }}">
-		<span class="ba-slider__handle pointer-events-none absolute inset-y-0 left-[var(--ba-position,50%)] z-[2] w-0.5 -translate-x-1/2 bg-on-dark shadow-[0_0_0_1px_rgb(0_0_0/0.12)] peer-focus-visible:[&>span]:outline-3 peer-focus-visible:[&>span]:outline-offset-3 peer-focus-visible:[&>span]:outline-accent peer-focus-visible:[&>span]:outline-solid" aria-hidden="true">
-			<span class="ba-slider__knob absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-on-dark text-xl text-strong shadow-[var(--shadow-float)] transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"><i class="ti ti-arrows-horizontal"></i></span>
-		</span>
-		<span class="ba-slider__label--before left-4 {{ label }}" aria-hidden="true">{{ beforeLabel }}</span>
-		<span class="ba-slider__label--after right-4 {{ label }}" aria-hidden="true">{{ afterLabel }}</span>
-	</div>
+	{% set label = 'ba-slider__label builder-ba-label pointer-events-none absolute top-4 z-[2] max-w-[calc(50%_-_2.5rem)] truncate rounded-full bg-black/55 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-on-dark' %}
+	<figure class="builder-ba m-0 {{ radius }}">
+		<div class="ba-slider group relative isolate select-none overflow-hidden {{ radius }} bg-surface-alt" data-ba-slider style="--ba-position: {{ position }}%; aspect-ratio: {{ ratio }};">
+			<div class="ba-slider__img--after {{ imageLayer }}">{{ images.singleImg(after, 1200, { ratio: ratio }, imageClasses) }}</div>
+			<div class="ba-slider__img--before z-[1] [clip-path:inset(0_calc(100%_-_var(--ba-position,50%))_0_0)] {{ imageLayer }}">{{ images.singleImg(before, 1200, { ratio: ratio }, imageClasses) }}</div>
+			<input class="ba-slider__range peer absolute inset-0 z-[3] m-0 size-full cursor-ew-resize touch-pan-y appearance-none bg-transparent opacity-0 [&::-moz-range-thumb]:h-[100vh] [&::-moz-range-thumb]:w-px [&::-moz-range-thumb]:border-0 [&::-webkit-slider-thumb]:h-[100vh] [&::-webkit-slider-thumb]:w-px [&::-webkit-slider-thumb]:appearance-none"
+				type="range" min="0" max="100" step="1" value="{{ position }}"
+				aria-label="{{ heading ?: 'Before and after comparison'|t }}"
+				aria-valuetext="{{ beforeLabel }} {{ position }}%, {{ afterLabel }} {{ 100 - position }}%"
+				data-before-label="{{ beforeLabel }}" data-after-label="{{ afterLabel }}">
+			<span class="ba-slider__handle builder-ba-bar pointer-events-none absolute inset-y-0 left-[var(--ba-position,50%)] z-[2] w-0.5 -translate-x-1/2 bg-on-dark shadow-[0_0_0_1px_rgb(0_0_0/0.12)] peer-focus-visible:[&>span]:outline-3 peer-focus-visible:[&>span]:outline-offset-3 peer-focus-visible:[&>span]:outline-accent peer-focus-visible:[&>span]:outline-solid" aria-hidden="true">
+				<span class="ba-slider__knob builder-ba-knob absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-on-dark text-xl text-[var(--surface-dark)] shadow-[var(--shadow-float)] transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"><i class="ti ti-arrows-horizontal"></i></span>
+			</span>
+			<span class="ba-slider__label--before left-4 {{ label }}" aria-hidden="true">{{ beforeLabel }}</span>
+			<span class="ba-slider__label--after right-4 {{ label }}" aria-hidden="true">{{ afterLabel }}</span>
+		</div>
+		{% if heading or hasDescription %}
+			<figcaption class="builder-ba-cap mt-4">
+				{% if heading %}<h3 class="m-0 text-xl leading-snug text-strong"{{ ps.field(el, 'itemHeading') }}>{{ heading }}</h3>{% endif %}
+				{% if hasDescription %}<div class="tw-rich-text mt-2 text-body"{{ ps.field(el, 'Description') }}>{{ description }}</div>{% endif %}
+			</figcaption>
+		{% endif %}
+	</figure>
 {% endif %}

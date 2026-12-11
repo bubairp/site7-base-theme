@@ -809,3 +809,17 @@
     transform: none;
   }
 }
+
+/* Before/After (elBeforeAfter.twig): labels at the bottom or hidden, a plain line for a handle,
+   the handle's colour (the line and the knob's ring; the knob stays light so its arrows read) */
+.builder-ba-labels-bottom .builder-ba-label { top: auto; bottom: 1rem; }
+.builder-ba-nolabels .builder-ba-label { display: none; }
+.builder-ba-line .builder-ba-knob {
+  width: 0.25rem;
+  height: 3rem;
+  border-radius: 999px;
+  font-size: 0;
+}
+.builder-ba-handle .builder-ba-bar { background-color: var(--bs-ba-handle); }
+.builder-ba-handle .builder-ba-knob { box-shadow: 0 0 0 2px var(--bs-ba-handle), var(--shadow-float); }
+.builder-ba-handle.builder-ba-line .builder-ba-knob { background-color: var(--bs-ba-handle); }

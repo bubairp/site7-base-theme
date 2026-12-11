@@ -847,6 +847,68 @@
                     }
                 }
             }
+        ],
+        "elBeforeAfter": [
+            {
+                "key": "classic",
+                "label": "Classic",
+                "description": "Round handle with arrows, labels at the top, card corners.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "baLabels": "top",
+                            "baKnob": "round",
+                            "baHandle": "",
+                            "radius": "card"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "labels-bottom",
+                "label": "Labels at the bottom",
+                "description": "Labels along the bottom edge, so the top of the pictures stays clear.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "baLabels": "bottom",
+                            "baKnob": "round",
+                            "baHandle": "",
+                            "radius": "card"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "clean",
+                "label": "Clean line",
+                "description": "Just a thin line to drag, no labels, square corners.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "baLabels": "none",
+                            "baKnob": "line",
+                            "baHandle": "",
+                            "radius": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "accent",
+                "label": "Accent handle",
+                "description": "The line and the handle ring in the accent colour, large corners.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "baLabels": "top",
+                            "baKnob": "round",
+                            "baHandle": "accent",
+                            "radius": "large"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

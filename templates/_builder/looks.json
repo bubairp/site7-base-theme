@@ -979,6 +979,93 @@
                     }
                 }
             }
+        ],
+        "elLogos": [
+            {
+                "key": "row",
+                "label": "Quiet row",
+                "description": "Logos in a centred row, grey until pointed at.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "logoLayout": "row",
+                            "logoPerRow": "5",
+                            "logoColour": "hover",
+                            "logoSize": "medium",
+                            "logoGap": "normal",
+                            "logoTitle": "hidden"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "grid",
+                "label": "Logo wall",
+                "description": "A grid of tiles with thin lines between them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "logoLayout": "grid",
+                            "logoPerRow": "4",
+                            "logoColour": "hover",
+                            "logoSize": "medium",
+                            "logoGap": "normal",
+                            "logoTitle": "hidden"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "list",
+                "label": "Between lines",
+                "description": "One row between two lines, a line between each logo.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "logoLayout": "list",
+                            "logoPerRow": "5",
+                            "logoColour": "grey",
+                            "logoSize": "small",
+                            "logoGap": "normal",
+                            "logoTitle": "hidden"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "slider",
+                "label": "Moving slider",
+                "description": "Logos slide past on their own; pointing at them stops it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "logoLayout": "slider",
+                            "logoPerRow": "5",
+                            "logoColour": "hover",
+                            "logoSize": "medium",
+                            "logoGap": "normal",
+                            "logoTitle": "hidden"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "named",
+                "label": "In colour with names",
+                "description": "Larger logos in their own colours, each with its name under it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "logoLayout": "grid",
+                            "logoPerRow": "3",
+                            "logoColour": "colour",
+                            "logoSize": "large",
+                            "logoGap": "wide",
+                            "logoTitle": "shown"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

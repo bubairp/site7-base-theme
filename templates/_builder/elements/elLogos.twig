@@ -1,10 +1,85 @@
-{# Client or partner logos in a row: quiet until pointed at #}
-{% import '_macros/images' as images %}
-{% set list = el.images.all() %}
-{% if list|length %}
-	<ul class="m-0 flex list-none flex-wrap items-center justify-center gap-x-10 gap-y-6 p-0">
-		{% for image in list %}
-			<li>{{ images.singleImg(image, 320, {}, 'block h-10 w-auto max-w-[10rem] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none md:h-12') }}</li>
-		{% endfor %}
-	</ul>
+{#
+	Client or partner logos, as the Client Logos section shows them: each logo sized by its own
+	shape so all carry about the same weight (.logo-mark, --logo-ratio), with its name (under it, or
+	as a word when there is no picture) and a link. Old logos (pictures only) show while Logos is
+	empty. Style (Element, builder.css .builder-logos-*): a row, a grid, a list between lines or a
+	moving slider; logos per row; grey until pointed at, in colour or always grey; size, gap and
+	the names.
+#}
+{% macro logo(image, title, link, showTitle, item) %}
+	{% import '_macros/images' as images %}
+	{% import '_macros/utils' as utils %}
+	{% import '_macros/pagestudio' as ps %}
+	{% set href = link ? (link.url ?? link) : null %}
+	{% set ratio = image and image.width and image.height ? (image.width / image.height)|round(3) : null %}
+	<{{ href ? 'a' : 'div' }} {% if href %}href="{{ href }}" {{ utils.newTabAttrs(href, 'noopener') }}{% endif %} class="logo-item group">
+		<span class="logo-mark"{% if ratio %} style="--logo-ratio: {{ ratio }};"{% endif %}>
+			{% if image %}
+				{{ images.singleImg(image, image.extension == 'svg' ? 160 : 320, {}, 'logo-img') }}
+			{% elseif title %}
+				<span class="logo-wordmark"{% if item %}{{ ps.field(item, 'title') }}{% endif %}>{{ title }}</span>
+			{% endif %}
+		</span>
+		{% if showTitle and title and image %}
+			<span class="logo-title"{% if item %}{{ ps.field(item, 'title') }}{% endif %}>{{ title }}</span>
+		{% endif %}
+	</{{ href ? 'a' : 'div' }}>
+{% endmacro %}
+{% import _self as logos %}
+{% set items = (el.imageTitleLink ?? null) ? el.imageTitleLink.all() : [] %}
+{# A logo with neither a picture nor a name (Craft's form adds a blank one to an empty list) is left out #}
+{% set items = items|filter(i => (i.title ?? '')|trim or i.image.one()) %}
+{% set pictures = items|length ? [] : ((el.images ?? null) ? el.images.all() : []) %}
+
+{% if items|length or pictures|length %}
+	{% set layout = style.get('desktop', 'logoLayout') ?: 'row' %}
+	{% set perRow = (style.get('desktop', 'logoPerRow') ?: '5') + 0 %}
+	{% set showTitle = style.get('desktop', 'logoTitle') == 'shown' %}
+	{% set marks = [] %}
+	{% for item in items %}
+		{% set marks = marks|merge([logos.logo(item.image.one(), (item.title ?? '')|trim, item.linkUrl ?? null, showTitle, item)]) %}
+	{% endfor %}
+	{% for image in pictures %}
+		{% set marks = marks|merge([logos.logo(image, image.title, null, showTitle, null)]) %}
+	{% endfor %}
+
+	<div class="builder-logos @container">
+		{% if layout == 'slider' %}
+			{# Sizes from the element's own width (breakpointsBase container), not the window's #}
+			{% set options = {
+				slidesPerView: 2, spaceBetween: 16, loop: true, speed: 700,
+				autoplay: { delay: 2600, disableOnInteraction: false, pauseOnMouseEnter: true },
+				breakpointsBase: 'container',
+				breakpoints: {
+					'480': { slidesPerView: min(perRow, 3) },
+					'720': { slidesPerView: min(perRow, 4) },
+					'960': { slidesPerView: perRow }
+				}
+			} %}
+			<div class="swiper builder-logos-slider" data-swiper-options="{{ options|json_encode }}">
+				<div class="swiper-wrapper">
+					{% for mark in marks %}<div class="swiper-slide h-auto">{{ mark }}</div>{% endfor %}
+				</div>
+			</div>
+		{% elseif layout == 'grid' %}
+			{% set cols = {
+				2: 'grid-cols-2',
+				3: 'grid-cols-2 @lg:grid-cols-3',
+				4: 'grid-cols-2 @lg:grid-cols-3 @3xl:grid-cols-4',
+				5: 'grid-cols-2 @lg:grid-cols-3 @3xl:grid-cols-4 @5xl:grid-cols-5',
+				6: 'grid-cols-2 @lg:grid-cols-3 @3xl:grid-cols-4 @5xl:grid-cols-6'
+			}[perRow] ?? 'grid-cols-2 @lg:grid-cols-3' %}
+			<div class="logo-grid builder-logos-grid grid {{ cols }}">
+				{% for mark in marks %}{{ mark }}{% endfor %}
+			</div>
+		{% elseif layout == 'list' %}
+			<div class="logo-row builder-logos-list">
+				{% for mark in marks %}{{ mark }}{% endfor %}
+			</div>
+		{% else %}
+			<div class="builder-logos-row">
+				{% for mark in marks %}{{ mark }}{% endfor %}
+			</div>
+		{% endif %}
+	</div>
 {% endif %}

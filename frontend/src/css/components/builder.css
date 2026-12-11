@@ -853,3 +853,42 @@
 @media (prefers-reduced-motion: reduce) {
   .builder-vid-zoom .builder-vid-cover:is(:hover, :focus-visible) .builder-vid-img { scale: 1; }
 }
+
+/* Logos (elLogos.twig): the Client Logos section's .logo-* marks (sections.css), sized from each
+   logo's shape; their size, the space around them, their colour; lines in the theme's line colour
+   so they show on light and dark */
+.builder-logos {
+  --logo-area: 4400;
+  --logo-min-h: 20px;
+  --logo-max-h: 48px;
+  --logo-max-w: 160px;
+  --logo-pad: 16px;
+}
+.builder-logos-small .builder-logos { --logo-area: 2600; --logo-max-h: 34px; --logo-max-w: 120px; }
+.builder-logos-large .builder-logos { --logo-area: 7200; --logo-max-h: 64px; --logo-max-w: 200px; }
+.builder-logos-tight .builder-logos { --logo-pad: 8px; }
+.builder-logos-wide .builder-logos { --logo-pad: 28px; }
+.builder-logos .logo-item { min-height: 0; padding: var(--logo-pad); }
+.builder-logos .logo-mark { height: auto; min-height: var(--logo-min-h); }
+.builder-logos .logo-wordmark { color: var(--color-strong); }
+.builder-logos .logo-title { color: var(--color-body); }
+.builder-logos-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.builder-logos-row > .logo-item { flex: 0 1 auto; }
+.builder-logos-row .logo-mark { width: auto; }
+.builder-logos .logo-row,
+.builder-logos .logo-grid,
+.builder-logos .logo-grid > .logo-item { border-color: var(--color-line); }
+.builder-logos .logo-row > .logo-item { padding-block: calc(var(--logo-pad) + 12px); }
+.builder-logos .logo-grid > .logo-item { min-height: 0; padding-block: calc(var(--logo-pad) * 2); }
+/* Lines between the list's logos once the element (not the window) is wide enough */
+.builder-logos .logo-row > .logo-item + .logo-item { border-left: 0; }
+@container (min-width: 32rem) {
+  .builder-logos .logo-row > .logo-item + .logo-item { border-left: 1px solid var(--color-line); }
+}
+.builder-logos-colour .logo-mark { filter: none; opacity: 1; }
+.builder-logos-grey .logo-item:hover .logo-mark { filter: grayscale(1); opacity: 0.6; }

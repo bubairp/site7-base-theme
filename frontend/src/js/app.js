@@ -142,30 +142,6 @@ const initLenisScroll = () => {
     });
 };
 
-const initSliderNavItems = () => {
-    const swiperEl = document.querySelector(".swiper");
-    if (!swiperEl) return;
-    const swiperSlides = swiperEl.querySelectorAll(".swiper-slide").length;
-    let currentSlidesPerView = 1;
-    const width = window.innerWidth;
-
-    if (width >= 1200) {
-        currentSlidesPerView = 4;
-    } else if (width >= 860) {
-        currentSlidesPerView = 3;
-    } else if (width >= 500) {
-        currentSlidesPerView = 2;
-    }
-
-    if (swiperSlides <= currentSlidesPerView) {
-        const prevBtn = document.getElementById("popular-prev");
-        const nextBtn = document.getElementById("popular-next");
-
-        if (prevBtn) prevBtn.style.display = "none";
-        if (nextBtn) nextBtn.style.display = "none";
-    }
-};
-
 /**
  * Floating glass header (Header > Style > "Header over banner" = Floating glass).
  * Behaves like functionhealth.com on every page, so the whole site scrolls the same:
@@ -250,7 +226,6 @@ const initApp = () => {
     initTabs();
     initHeaderHeight();
     initGlassHeader();
-    initSliderNavItems();
     initHeaderMenu();
     initSidebarMenu();
     initContactForm();

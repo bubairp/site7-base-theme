@@ -1066,6 +1066,108 @@
                     }
                 }
             }
+        ],
+        "elCarousel": [
+            {
+                "key": "classic",
+                "label": "Classic",
+                "description": "Three at a time with arrows on the sides and dots under it.",
+                "values": {
+                    "builderPerRow": "3",
+                    "builderStyle": {
+                        "desktop": {
+                            "carArrows": "sides",
+                            "carDots": "shown",
+                            "carAuto": "off",
+                            "carLoop": "on",
+                            "carEffect": "slide",
+                            "carGap": "normal",
+                            "carClick": "none",
+                            "carThumbs": "hidden"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "showcase",
+                "label": "One at a time, fading",
+                "description": "One large picture that fades to the next on its own; arrows when pointed at.",
+                "values": {
+                    "builderPerRow": "1",
+                    "builderStyle": {
+                        "desktop": {
+                            "carArrows": "hover",
+                            "carDots": "shown",
+                            "carAuto": "normal",
+                            "carLoop": "on",
+                            "carEffect": "fade",
+                            "carGap": "normal",
+                            "carClick": "none",
+                            "carThumbs": "hidden"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "lightbox",
+                "label": "Opens large",
+                "description": "Three at a time, close together; clicking one opens it large.",
+                "values": {
+                    "builderPerRow": "3",
+                    "builderStyle": {
+                        "desktop": {
+                            "carArrows": "sides",
+                            "carDots": "shown",
+                            "carAuto": "off",
+                            "carLoop": "on",
+                            "carEffect": "slide",
+                            "carGap": "small",
+                            "carClick": "zoom",
+                            "carThumbs": "hidden"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "thumbs",
+                "label": "With small pictures",
+                "description": "One at a time with small pictures under it to pick from; clicking opens it large.",
+                "values": {
+                    "builderPerRow": "1",
+                    "builderStyle": {
+                        "desktop": {
+                            "carArrows": "hover",
+                            "carDots": "hidden",
+                            "carAuto": "off",
+                            "carLoop": "on",
+                            "carEffect": "slide",
+                            "carGap": "normal",
+                            "carClick": "zoom",
+                            "carThumbs": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "ticker",
+                "label": "Moves on its own",
+                "description": "Four at a time sliding past quickly, no arrows or dots.",
+                "values": {
+                    "builderPerRow": "4",
+                    "builderStyle": {
+                        "desktop": {
+                            "carArrows": "none",
+                            "carDots": "hidden",
+                            "carAuto": "fast",
+                            "carLoop": "on",
+                            "carEffect": "slide",
+                            "carGap": "small",
+                            "carClick": "none",
+                            "carThumbs": "hidden"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

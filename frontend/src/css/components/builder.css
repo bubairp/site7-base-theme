@@ -892,3 +892,41 @@
 }
 .builder-logos-colour .logo-mark { filter: none; opacity: 1; }
 .builder-logos-grey .logo-item:hover .logo-mark { filter: grayscale(1); opacity: 0.6; }
+
+/* Carousel (elCarousel.twig): round arrows over the sides (or only when pointed at), the chosen
+   small picture (the dots are the site's own, vendors/swiper.css) */
+.builder-car-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -1.375rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--on-dark);
+  color: var(--surface-dark);
+  font-size: 1.25rem;
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.builder-car-nav:hover,
+.builder-car-nav:focus-visible { background-color: var(--accent); color: var(--on-dark); }
+.builder-car-nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.builder-car-prev { left: 0.75rem; }
+.builder-car-next { right: 0.75rem; }
+.builder-car-nav.swiper-button-disabled { opacity: 0.4; cursor: default; }
+.builder-car-nav.swiper-button-lock { display: none; }
+.builder-car-arrows-hover .builder-car-nav { opacity: 0; }
+.builder-car-arrows-hover .builder-car:is(:hover, :focus-within) .builder-car-nav { opacity: 1; }
+.builder-car-arrows-hover .builder-car:is(:hover, :focus-within) .builder-car-nav.swiper-button-disabled { opacity: 0.4; }
+@media (hover: none) {
+  .builder-car-arrows-hover .builder-car-nav { opacity: 1; }
+}
+.builder-car-thumb { opacity: 0.55; transition: opacity 0.2s; }
+.builder-car-thumb:hover,
+.builder-car-thumb.swiper-slide-thumb-active { opacity: 1; }
+.builder-car-thumb.swiper-slide-thumb-active { outline: 2px solid var(--accent); outline-offset: -2px; }

@@ -15,7 +15,7 @@ export const initCarousel = () => {
 
   // Loop mode needs more slides than are visible at once (Swiper warns and
   // drops it otherwise), so templates can always ask for a loop and short
-  // carousels quietly fall back to a normal one.
+  // carousels quietly fall back to rewinding.
   const fitLoop = (el, options) => {
     if (!options || !options.loop) return options
     const perView = [options, ...Object.values(options.breakpoints || {})]
@@ -24,7 +24,8 @@ export const initCarousel = () => {
     const maxPerView = Math.ceil(Math.max(1, ...perView))
     const slides = el.querySelectorAll(':scope > .swiper-wrapper > .swiper-slide').length
     if (slides < maxPerView + (options.slidesPerGroup || 1)) {
-      return Object.assign({}, options, { loop: false })
+      // Rewind instead: the arrows and autoplay still go from the last back to the first
+      return Object.assign({}, options, { loop: false, rewind: true })
     }
     return options
   }

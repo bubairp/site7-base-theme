@@ -1,23 +1,77 @@
-{# Images in a slider (the site's Swiper, frontend components/carousel.js, loaded only when a .swiper is on the page) #}
+{#
+	Images in a slider (the site's Swiper, frontend components/carousel.js, loaded only when a .swiper
+	is on the page), sized from the element's own width (breakpointsBase container). Style
+	(Element, builder.css .builder-car-*): arrows (on the sides, only when pointed at, or none),
+	dots, moving on its own (and how fast), going round, sliding or fading (one at a time), the
+	space between pictures, opening large in the site's lightbox (gallery.js) and small pictures
+	under it to pick from (one at a time).
+#}
 {% import '_macros/images' as images %}
 {% set list = el.images.all() %}
 {% if list|length %}
 	{% set per = (el.builderPerRow.value ?? '3')|number_format(0) + 0 %}
+	{% set per = per < 1 ? 1 : per %}
 	{% set ratio = {'square': 1, 'fourThree': 4 / 3, 'sixteenNine': 16 / 9}[el.aspectRatio.value ?? 'default'] ?? 4 / 3 %}
+	{% set id = 'builder-car-' ~ el.id %}
+	{% set arrows = style.get('desktop', 'carArrows') != 'none' and list|length > 1 %}
+	{% set dots = style.get('desktop', 'carDots') != 'hidden' and list|length > 1 %}
+	{% set zoom = style.get('desktop', 'carClick') == 'zoom' %}
+	{% set thumbs = per == 1 and style.get('desktop', 'carThumbs') == 'shown' and list|length > 1 %}
+	{% set fade = per == 1 and style.get('desktop', 'carEffect') == 'fade' %}
+	{% set delay = {'slow': 5000, 'normal': 3500, 'fast': 2200}[style.get('desktop', 'carAuto')] ?? null %}
+	{% set gap = {'none': 0, 'small': 8, 'large': 32}[style.get('desktop', 'carGap')] ?? 16 %}
+	{% set radius = style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' %}
+
 	{% set config = {
-		spaceBetween: 16,
+		spaceBetween: gap,
 		slidesPerView: 1,
-		pagination: { el: '.swiper-pagination', clickable: true },
-		breakpoints: { '576': { slidesPerView: min(per, 2) }, '992': { slidesPerView: per } },
+		loop: style.get('desktop', 'carLoop') != 'off',
+		speed: fade ? 700 : 500,
+		breakpointsBase: 'container',
+		breakpoints: { '480': { slidesPerView: min(per, 2) }, '720': { slidesPerView: per } },
+		a11y: { prevSlideMessage: 'Previous picture'|t, nextSlideMessage: 'Next picture'|t },
 	} %}
-	<div class="swiper" data-swiper-options='{{ config|json_encode|raw }}'>
-		<div class="swiper-wrapper">
-			{% for image in list %}
-				<div class="swiper-slide">
-					{{ images.singleImg(image, per > 1 ? 800 : 1400, { ratio: ratio }, 'block h-auto w-full rounded-[var(--radius-card)] object-cover') }}
+	{% if fade %}{% set config = config|merge({ effect: 'fade', fadeEffect: { crossFade: true } }) %}{% endif %}
+	{% if delay %}{% set config = config|merge({ autoplay: { delay: delay, disableOnInteraction: false, pauseOnMouseEnter: true } }) %}{% endif %}
+	{% if dots %}{% set config = config|merge({ pagination: { el: '#' ~ id ~ '-dots', clickable: true } }) %}{% endif %}
+	{% if arrows %}{% set config = config|merge({ navigation: { prevEl: '#' ~ id ~ '-prev', nextEl: '#' ~ id ~ '-next' } }) %}{% endif %}
+	{% if thumbs %}{% set config = config|merge({ thumbs: { swiper: '#' ~ id ~ '-thumbs' } }) %}{% endif %}
+
+	<div class="builder-car relative">
+		<div class="relative">
+			<div class="swiper{{ zoom ? ' gallery' }}" id="{{ id }}" data-swiper-options="{{ config|json_encode }}">
+				<div class="swiper-wrapper">
+					{% for image in list %}
+						<div class="swiper-slide">
+							{% set img = images.singleImg(image, per > 1 ? 800 : 1400, { ratio: ratio }, 'builder-car-img block h-auto w-full object-cover ' ~ radius) %}
+							{% if zoom %}
+								<a href="{{ image.getUrl({ width: 1920 }) }}" class="gallery-item group relative block cursor-zoom-in overflow-hidden {{ radius }}" aria-label="{{ 'Open the picture large'|t }}"{% if image.alt ?? null %} data-sub-html="{{ image.alt }}"{% endif %}>
+									{{ img }}
+									<span class="builder-img-zoom-i" aria-hidden="true"><i class="ti ti-zoom-in"></i></span>
+								</a>
+							{% else %}
+								{{ img }}
+							{% endif %}
+						</div>
+					{% endfor %}
 				</div>
-			{% endfor %}
+			</div>
+			{% if arrows %}
+				<button type="button" id="{{ id }}-prev" class="builder-car-nav builder-car-prev" aria-label="{{ 'Previous picture'|t }}"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+				<button type="button" id="{{ id }}-next" class="builder-car-nav builder-car-next" aria-label="{{ 'Next picture'|t }}"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+			{% endif %}
 		</div>
-		<div class="swiper-pagination relative bottom-0 mt-2 pt-4"></div>
+		{% if thumbs %}
+			<div class="swiper builder-car-thumbs mt-3" id="{{ id }}-thumbs" data-swiper-options="{{ { spaceBetween: 8, slidesPerView: 4, freeMode: true, watchSlidesProgress: true, breakpointsBase: 'container', breakpoints: { '480': { slidesPerView: 5 }, '720': { slidesPerView: 6 } } }|json_encode }}">
+				<div class="swiper-wrapper">
+					{% for image in list %}
+						<div class="swiper-slide builder-car-thumb cursor-pointer overflow-hidden rounded-md">
+							{{ images.singleImg(image, 240, { ratio: ratio }, 'block h-auto w-full object-cover') }}
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+		{% if dots %}<div class="swiper-pagination builder-car-dots" id="{{ id }}-dots"></div>{% endif %}
 	</div>
 {% endif %}

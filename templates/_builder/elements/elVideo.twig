@@ -1,35 +1,67 @@
 {#
-	One video field, like the Video block: a video file (the browser's own player, preload="none")
-	or a YouTube / Vimeo embed (Embedded Assets). An embed shows a cover and a play button; its
-	player (and its scripts) load only on a click. Cover: the poster, else the video's own picture.
+	One video, as the Video section shows it: a video file (the browser's own player) or a YouTube /
+	Vimeo embed (Embedded Assets). By default a cover (Cover image, else the video's own picture)
+	with a play button; the player (and an embed's scripts) load only on a click. Style (Element,
+	builder.css .builder-vid-*): play in place or in a popup (_components/video-modal, moved to
+	<body> so a column's transform or overflow can't trap it), or start at once muted and looping;
+	the play button's size and look, and the cover's zoom and shade on hover.
 #}
 {% import '_macros/images' as images %}
 {% set video = el.video.one() %}
 {% set poster = el.poster.one() %}
 {% set shape = {'square': 'aspect-square', 'fourThree': 'aspect-[4/3]'}[el.aspectRatio.value ?? 'default'] ?? 'aspect-video' %}
 {% set radius = style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' %}
+{% set auto = style.get('desktop', 'vidAuto') == 'muted' %}
+{% set popup = not auto and style.get('desktop', 'vidPlay') == 'popup' %}
+{% set embedded = video and video.kind == 'json' ? craft.embeddedAssets.get(video) : null %}
+{% set isFile = video and video.kind != 'json' %}
 
-{% if video and video.kind == 'json' %}
-	{% set embedded = craft.embeddedAssets.get(video) %}
-	{% if embedded %}
-		<div class="relative overflow-hidden bg-surface-dark {{ shape }} {{ radius }}" x-data="{ on: false }">
-			<button type="button" class="group absolute inset-0 w-full cursor-pointer border-0 bg-transparent p-0" x-show="!on" @click="on = true" aria-label="{{ 'Play video'|t }}{{ embedded.title ? ': ' ~ embedded.title }}">
-				{% if poster %}
-					{{ images.singleImg(poster, 1200, {}, 'absolute inset-0 h-full w-full object-cover') }}
-				{% elseif embedded.image %}
-					<img src="{{ embedded.image }}" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
-				{% endif %}
-				<span class="tw-btn tw-btn-primary absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-0 transition-transform group-hover:scale-110 motion-reduce:transform-none">
-					<i class="ti ti-player-play text-2xl" aria-hidden="true"></i>
-				</span>
-			</button>
-			<template x-if="on">
-				<div class="absolute inset-0 [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0">{{ embedded.getIframeCode(['autoplay=1', 'rel=0'])|raw }}</div>
+{% if embedded or isFile %}
+	{% set label = 'Play video'|t ~ ((embedded.title ?? null) ? ': ' ~ embedded.title : '') %}
+	{# The cover: the picture (or a plain dark box) and the play button #}
+	{% set cover %}
+		{% if poster %}
+			{{ images.singleImg(poster, 1200, {}, 'builder-vid-img absolute inset-0 h-full w-full object-cover') }}
+		{% elseif embedded and embedded.image %}
+			<img src="{{ embedded.image }}" alt="" loading="lazy" decoding="async" class="builder-vid-img absolute inset-0 h-full w-full object-cover">
+		{% endif %}
+		<span class="builder-vid-btn tw-btn tw-btn-primary absolute left-1/2 top-1/2 z-[1] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-0 text-2xl transition-transform group-hover:scale-110 motion-reduce:transform-none">
+			<i class="ti ti-player-play" aria-hidden="true"></i>
+		</span>
+	{% endset %}
+	{% set box = 'builder-vid relative overflow-hidden bg-surface-dark ' ~ shape ~ ' ' ~ radius %}
+	{% set fill = '[&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0' %}
+
+	{% if auto %}
+		{# Starts at once, muted and looping (browsers only autoplay muted video); controls stay to pause it #}
+		{% if embedded %}
+			{% set id = embedded.getVideoId() %}
+			<div class="{{ box }} {{ fill }}">{{ embedded.getIframeCode(['autoplay=1', 'mute=1', 'muted=1', 'loop=1', 'playsinline=1', 'rel=0'] | merge(id and (embedded.providerName ?? '') == 'YouTube' ? ['playlist=' ~ id] : []))|raw }}</div>
+		{% else %}
+			<video class="builder-vid block w-full bg-surface-dark {{ shape }} {{ radius }} object-cover" autoplay muted loop playsinline controls preload="auto"{% if poster %} poster="{{ poster.getUrl({ width: 1200 }) }}"{% endif %}>
+				<source src="{{ video.url }}" type="{{ video.mimeType }}">
+			</video>
+		{% endif %}
+	{% elseif popup %}
+		{% set modalId = 'builder-video-' ~ el.id %}
+		{# Page Studio swaps a changed block in whole, which leaves the old copy's popup in <body>:
+			a new render takes it away first #}
+		<div class="{{ box }}" x-data x-init="document.querySelectorAll('body > [data-builder-modal={{ modalId }}]').forEach(m => m.remove())">
+			<button type="button" class="builder-vid-cover group absolute inset-0 w-full cursor-pointer border-0 bg-transparent p-0" aria-haspopup="dialog" aria-label="{{ label }}" @click="$store.modal.open('{{ modalId }}')">{{ cover }}</button>
+			<template x-teleport="body">
+				<div data-builder-modal="{{ modalId }}">{% include '_components/video-modal' with { modalId: modalId, theVideo: video } only %}</div>
 			</template>
 		</div>
+	{% elseif embedded %}
+		<div class="{{ box }}" x-data="{ on: false }">
+			<button type="button" class="builder-vid-cover group absolute inset-0 w-full cursor-pointer border-0 bg-transparent p-0" x-show="!on" @click="on = true" aria-label="{{ label }}">{{ cover }}</button>
+			<template x-if="on">
+				<div class="absolute inset-0 {{ fill }}">{{ embedded.getIframeCode(['autoplay=1', 'rel=0'])|raw }}</div>
+			</template>
+		</div>
+	{% else %}
+		<video class="builder-vid block w-full bg-surface-dark {{ shape }} {{ radius }} object-cover" controls preload="none" playsinline{% if poster %} poster="{{ poster.getUrl({ width: 1200 }) }}"{% endif %}>
+			<source src="{{ video.url }}" type="{{ video.mimeType }}">
+		</video>
 	{% endif %}
-{% elseif video %}
-	<video class="block w-full bg-surface-dark {{ shape }} {{ radius }} object-cover" controls preload="none" playsinline{% if poster %} poster="{{ poster.getUrl({ width: 1200 }) }}"{% endif %}>
-		<source src="{{ video.url }}" type="{{ video.mimeType }}">
-	</video>
 {% endif %}

@@ -909,6 +909,76 @@
                     }
                 }
             }
+        ],
+        "elVideo": [
+            {
+                "key": "cover",
+                "label": "Cover and play button",
+                "description": "The cover picture with a play button; the video plays in its place.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "vidPlay": "inline",
+                            "vidAuto": "click",
+                            "vidButton": "medium",
+                            "vidButtonLook": "primary",
+                            "vidCover": "none",
+                            "radius": "card"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "popup",
+                "label": "Opens in a popup",
+                "description": "A large light play button; the cover zooms on hover and the video opens over the page.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "vidPlay": "popup",
+                            "vidAuto": "click",
+                            "vidButton": "large",
+                            "vidButtonLook": "light",
+                            "vidCover": "both",
+                            "radius": "card"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "glass",
+                "label": "See-through button",
+                "description": "A frosted play button over a cover that darkens on hover.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "vidPlay": "inline",
+                            "vidAuto": "click",
+                            "vidButton": "large",
+                            "vidButtonLook": "glass",
+                            "vidCover": "shade",
+                            "radius": "card"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "loop",
+                "label": "Plays on its own",
+                "description": "Starts at once, muted and looping, like a moving picture.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "vidPlay": "inline",
+                            "vidAuto": "muted",
+                            "vidButton": "medium",
+                            "vidButtonLook": "primary",
+                            "vidCover": "none",
+                            "radius": "card"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

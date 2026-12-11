@@ -823,3 +823,33 @@
 .builder-ba-handle .builder-ba-bar { background-color: var(--bs-ba-handle); }
 .builder-ba-handle .builder-ba-knob { box-shadow: 0 0 0 2px var(--bs-ba-handle), var(--shadow-float); }
 .builder-ba-handle.builder-ba-line .builder-ba-knob { background-color: var(--bs-ba-handle); }
+
+/* Video (elVideo.twig): the play button's size and look, the cover zooming or darkening on hover */
+.builder-vid-btn-small .builder-vid-btn { width: 3rem; height: 3rem; font-size: 1.25rem; }
+.builder-vid-btn-large .builder-vid-btn { width: 5.5rem; height: 5.5rem; font-size: 2.25rem; }
+.builder-vid-btn-light .builder-vid-btn {
+  background-color: var(--on-dark);
+  border-color: var(--on-dark);
+  color: var(--surface-dark);
+}
+.builder-vid-btn-glass .builder-vid-btn {
+  background-color: color-mix(in srgb, var(--on-dark) 22%, transparent);
+  border-color: color-mix(in srgb, var(--on-dark) 55%, transparent);
+  color: var(--on-dark);
+  backdrop-filter: blur(6px);
+}
+.builder-vid-zoom .builder-vid-img { transition: scale 0.7s ease; }
+.builder-vid-zoom .builder-vid-cover:is(:hover, :focus-visible) .builder-vid-img { scale: 1.05; }
+.builder-vid-shade .builder-vid-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--surface-dark) 20%, transparent);
+  transition: background-color 0.3s ease;
+}
+.builder-vid-shade .builder-vid-cover:is(:hover, :focus-visible)::after {
+  background-color: color-mix(in srgb, var(--surface-dark) 40%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .builder-vid-zoom .builder-vid-cover:is(:hover, :focus-visible) .builder-vid-img { scale: 1; }
+}

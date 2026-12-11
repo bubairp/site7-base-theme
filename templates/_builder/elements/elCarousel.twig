@@ -11,7 +11,7 @@
 {% if list|length %}
 	{% set per = (el.builderPerRow.value ?? '3')|number_format(0) + 0 %}
 	{% set per = per < 1 ? 1 : per %}
-	{% set ratio = {'square': 1, 'fourThree': 4 / 3, 'sixteenNine': 16 / 9}[el.aspectRatio.value ?? 'default'] ?? 4 / 3 %}
+	{% set ratio = {'square': 1, 'fourThree': 4 / 3, 'sixteenNine': 16 / 9}[el.aspectRatio.value ?? 'default'] ?? (4 / 3) %}
 	{% set id = 'builder-car-' ~ el.id %}
 	{% set arrows = style.get('desktop', 'carArrows') != 'none' and list|length > 1 %}
 	{% set dots = style.get('desktop', 'carDots') != 'hidden' and list|length > 1 %}

@@ -1,0 +1,106 @@
+{#
+	Cards from a section (blog posts, case studies, products, team…) or picked entries, with the element's own
+	cards after them, or its own cards alone (Content: Cards from), each card as one shape (modules\theme\ContentList: picture, title, a meta
+	line, short text, link). Style (Element, builder.css .builder-cl-*): in a grid, a list with the picture
+	beside, a slider or a masonry, and how many in a row; the card's design (simple, on a soft background,
+	with a border, raised, text on the picture, text only); and which parts show (picture and its shape,
+	the meta line, the short text and its length, a text link or a button); centred text; what pointing
+	at a card does; the space between cards. The title's link covers the card, so the whole card opens it.
+#}
+{% import '_macros/images' as images %}
+{% import '_macros/pagestudio' as ps %}
+
+{% macro card(item, o) %}
+	{% import '_macros/images' as images %}
+	{% import '_macros/pagestudio' as ps %}
+	{% set image = o.image ? item.image : null %}
+	<article class="builder-cl-card flex flex-col{{ image ? '' : ' builder-cl-noimg' }}{{ o.list ? ' @xl:flex-row' }}"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
+		{% if image %}
+			<div class="builder-cl-media{{ o.list ? ' @xl:w-2/5 @xl:shrink-0' }}">
+				{{ images.singleImg(image, o.width, o.masonry ? {} : { ratio: o.ratio }, 'builder-cl-img block h-auto w-full object-cover') }}
+			</div>
+		{% elseif o.placeholder %}
+			{# Others have a picture: the same shape, empty, so the row lines up #}
+			<div class="builder-cl-media builder-cl-placeholder {{ o.shape }}{{ o.list ? ' @xl:w-2/5 @xl:shrink-0' }}" aria-hidden="true"><i class="ti ti-photo"></i></div>
+		{% endif %}
+		<div class="builder-cl-body">
+			{% if o.meta and item.meta|length %}
+				<p class="builder-cl-meta">{{ item.meta|join(' · ') }}</p>
+			{% endif %}
+			{% if item.title %}
+				<h3 class="builder-cl-title"{% if item.entry %}{{ ps.field(item.entry, 'heading') }}{% endif %}>
+					{%- if item.url %}<a href="{{ item.url }}" class="builder-cl-link">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
+				</h3>
+			{% endif %}
+			{% if o.text and item.text %}
+				<p class="builder-cl-text"{% if item.entry %}{{ ps.field(item.entry, 'cardText') }}{% endif %}>{{ item.text }}</p>
+			{% endif %}
+			{% if item.url and item.button and o.button != 'hidden' %}
+				{# The title's link opens it (the whole card); this only shows where #}
+				<span class="builder-cl-more{{ o.button == 'button' ? ' tw-btn tw-btn-primary tw-btn-sm' : '' }}" aria-hidden="true">
+					{{- item.button }}{% if o.button != 'button' %} <i class="ti ti-arrow-right" aria-hidden="true"></i>{% endif -%}
+				</span>
+			{% endif %}
+		</div>
+	</article>
+{% endmacro %}
+{% import _self as t %}
+
+{% set items = builderList(el) %}
+{% if items|length %}
+	{% set layout = style.get('desktop', 'clLayout') ?: 'grid' %}
+	{% set per = (style.get('desktop', 'clPerRow') ?: '3') + 0 %}
+	{% set design = style.get('desktop', 'clCard') ?: 'simple' %}
+	{% set o = {
+		image: style.get('desktop', 'clImage') != 'hidden' and design != 'minimal',
+		ratio: { 'landscape': 4 / 3, 'wide': 16 / 9, 'square': 1, 'portrait': 3 / 4 }[style.get('desktop', 'clRatio')] ?? (4 / 3),
+		meta: style.get('desktop', 'clMeta') != 'hidden',
+		text: style.get('desktop', 'clText') != 'hidden',
+		button: style.get('desktop', 'clButton') ?: 'link',
+		list: layout == 'list',
+		masonry: layout == 'masonry',
+		width: per == 1 and layout != 'list' ? 1200 : (layout == 'list' ? 640 : 720),
+		shape: { 'wide': 'aspect-video', 'square': 'aspect-square', 'portrait': 'aspect-[3/4]' }[style.get('desktop', 'clRatio')] ?? 'aspect-[4/3]',
+		placeholder: style.get('desktop', 'clImage') != 'hidden' and design not in ['minimal', 'overlay'] and layout != 'masonry' and items|filter(i => i.image)|length > 0,
+	} %}
+	{% set gap = style.get('desktop', 'clGap') ?: 'normal' %}
+
+	<div class="builder-cl builder-cl-gap-{{ gap }} @container">
+		{% if layout == 'slider' and items|length > 1 %}
+			{% set id = 'builder-cl-' ~ el.id %}
+			{% set config = {
+				slidesPerView: 1,
+				spaceBetween: { 'small': 16, 'large': 40 }[gap] ?? 24,
+				loop: items|length > per,
+				breakpointsBase: 'container',
+				breakpoints: { '560': { slidesPerView: min(per, 2) }, '900': { slidesPerView: per } },
+				pagination: { el: '#' ~ id ~ '-dots', clickable: true },
+				navigation: { prevEl: '#' ~ id ~ '-prev', nextEl: '#' ~ id ~ '-next' },
+				a11y: { prevSlideMessage: 'Previous'|t, nextSlideMessage: 'Next'|t },
+			} %}
+			<div class="swiper" id="{{ id }}" data-swiper-options="{{ config|json_encode }}">
+				<div class="swiper-wrapper">
+					{% for item in items %}
+						<div class="swiper-slide">{{ t.card(item, o) }}</div>
+					{% endfor %}
+				</div>
+			</div>
+			<div class="builder-cl-nav">
+				<button type="button" id="{{ id }}-prev" class="builder-cl-arrow" aria-label="{{ 'Previous'|t }}"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+				<div class="swiper-pagination" id="{{ id }}-dots"></div>
+				<button type="button" id="{{ id }}-next" class="builder-cl-arrow" aria-label="{{ 'Next'|t }}"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+			</div>
+		{% else %}
+			{% if layout == 'masonry' %}
+				{% set cols = { 1: '', 2: '@xl:columns-2', 3: '@xl:columns-2 @4xl:columns-3', 4: '@lg:columns-2 @3xl:columns-3 @5xl:columns-4' }[per] ?? '' %}
+			{% elseif layout == 'list' %}
+				{% set cols = per > 1 ? 'grid @5xl:grid-cols-2' : 'grid' %}
+			{% else %}
+				{% set cols = 'grid ' ~ ({ 1: '', 2: '@xl:grid-cols-2', 3: '@xl:grid-cols-2 @4xl:grid-cols-3', 4: '@lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4' }[per] ?? '') %}
+			{% endif %}
+			<div class="builder-cl-items {{ cols }}">
+				{% for item in items %}{{ t.card(item, o) }}{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+{% endif %}

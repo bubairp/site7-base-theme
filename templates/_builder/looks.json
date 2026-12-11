@@ -1296,6 +1296,288 @@
                     }
                 }
             }
+        ],
+        "elContentList": [
+            {
+                "key": "cards",
+                "label": "Raised cards",
+                "description": "Three in a row: picture, date or category, title, a short text and a link, on a card with a shadow that lifts when pointed at.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "3",
+                            "clCard": "raised",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "lift",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "simple",
+                "label": "Simple grid",
+                "description": "Three in a row with no card around them: the picture zooms when pointed at.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "3",
+                            "clCard": "simple",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "zoom",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "soft",
+                "label": "Soft cards with buttons",
+                "description": "Centred text on a soft background, a square picture and a button: good for team members and services.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "3",
+                            "clCard": "boxed",
+                            "clImage": "shown",
+                            "clRatio": "square",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "2",
+                            "clButton": "button",
+                            "clAlign": "center",
+                            "clHover": "lift",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "list",
+                "label": "List, picture beside",
+                "description": "One under another with the picture beside the text, in a bordered card.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "list",
+                            "clPerRow": "1",
+                            "clCard": "bordered",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "none",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "slider",
+                "label": "Card slider",
+                "description": "Three at a time on soft cards, with arrows and dots under them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "slider",
+                            "clPerRow": "3",
+                            "clCard": "boxed",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "lift",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "overlay",
+                "label": "Text on pictures",
+                "description": "Tall pictures with the title on them; the picture zooms when pointed at.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "3",
+                            "clCard": "overlay",
+                            "clImage": "shown",
+                            "clRatio": "portrait",
+                            "clMeta": "shown",
+                            "clText": "hidden",
+                            "clLines": "3",
+                            "clButton": "hidden",
+                            "clAlign": "left",
+                            "clHover": "zoom",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "masonry",
+                "label": "Masonry",
+                "description": "Pictures at their own height in three columns, like a mood board.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "masonry",
+                            "clPerRow": "3",
+                            "clCard": "simple",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "2",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "zoom",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "headlines",
+                "label": "Headlines",
+                "description": "Text only, two columns, a line between: the date or category, the title and two lines.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "2",
+                            "clCard": "minimal",
+                            "clImage": "hidden",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "2",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "none",
+                            "clGap": "normal"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            }
         ]
     }
 }

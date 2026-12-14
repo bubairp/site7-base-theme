@@ -309,6 +309,64 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "soft",
+                "label": "Soft tint",
+                "description": "The icon in the accent colour on a soft round tint; grows a little on hover when linked.",
+                "values": {
+                    "iconSize": "large",
+                    "builderStyle": {
+                        "desktop": {
+                            "icStyle": "soft",
+                            "icHover": "grow"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "ring",
+                "label": "Outline ring",
+                "description": "The icon inside a thin ring of its own colour.",
+                "values": {
+                    "iconSize": "default",
+                    "builderStyle": {
+                        "desktop": {
+                            "icStyle": "outline",
+                            "icHover": "grow",
+                            "color": "primary"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "solid",
+                "label": "Solid",
+                "description": "A white icon on a solid primary circle; turns a little on hover when linked.",
+                "values": {
+                    "iconSize": "default",
+                    "builderStyle": {
+                        "desktop": {
+                            "icStyle": "solid",
+                            "icHover": "turn"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "floating",
+                "label": "Floating square",
+                "description": "A soft tint with rounded square corners that floats gently.",
+                "values": {
+                    "iconSize": "large",
+                    "builderStyle": {
+                        "desktop": {
+                            "icStyle": "soft",
+                            "iconShape": "rounded",
+                            "icMotion": "float"
+                        }
+                    }
+                }
             }
         ],
         "elIconList": [

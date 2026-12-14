@@ -1,10 +1,20 @@
+{#
+	One icon, its size (Content) and maybe a link. Style (Element, builder.css .builder-ic-*): on a soft tint, in an
+	outline ring or solid (its shape from Icon shape, a circle unless another is picked); on hover (when linked)
+	it grows or turns; a gentle motion (floats or pulses; none with reduced motion). Icon colour, background and
+	shape are their own options and win over these.
+#}
 {% import '_builder/macros' as b %}
 {% set icon = b.icon(el.iconClass ?? '')|trim %}
 {% if icon %}
 	{% set size = {'small': 'text-2xl', 'large': 'text-6xl'}[el.iconSize.value ?? 'default'] ?? 'text-4xl' %}
 	{% set link = el.linkUrl ?? null %}
 	{% set tag = link and link.url ? 'a' : 'span' %}
-	<{{ tag }} {% if tag == 'a' %}{{ b.linkAttrs(link) }} aria-label="{{ link.label ?: link.url }}"{% endif %} class="builder-icon inline-flex leading-none text-primary {{ style.has('textSize') ? '' : size }}">
+	{% set draw = style.get('desktop', 'icStyle') %}
+	{% set hover = tag == 'a' ? style.get('desktop', 'icHover') : null %}
+	{% set motion = style.get('desktop', 'icMotion') %}
+	{% set extra = (draw ? ' builder-ic builder-ic-' ~ draw : '') ~ (hover and hover != 'none' ? ' builder-ic-hover-' ~ hover : '') ~ (motion and motion != 'none' ? ' builder-ic-motion-' ~ motion : '') %}
+	<{{ tag }} {% if tag == 'a' %}{{ b.linkAttrs(link) }} aria-label="{{ link.label ?: link.url }}"{% endif %} class="builder-icon inline-flex leading-none text-primary {{ style.has('textSize') ? '' : size }}{{ extra }}">
 		<i class="{{ icon }}" aria-hidden="true"></i>
 	</{{ tag }}>
 {% endif %}

@@ -2217,6 +2217,116 @@
                     }
                 }
             }
+        ],
+        "elTable": [
+            {
+                "key": "card",
+                "label": "Card",
+                "description": "A table in a bordered card with a soft heading row.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "tbFirstCol": "normal",
+                            "tbAlign": "left",
+                            "tbDensity": "md",
+                            "tbMarks": "text",
+                            "tbMobile": "scroll",
+                            "tbLook": "card",
+                            "tbHeader": "soft"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "lines",
+                "label": "Lines",
+                "description": "No box: a bold line under the heading and thin lines between rows.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "tbFirstCol": "normal",
+                            "tbAlign": "left",
+                            "tbDensity": "md",
+                            "tbMarks": "text",
+                            "tbMobile": "scroll",
+                            "tbLook": "lines",
+                            "tbHeader": "plain"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "striped",
+                "label": "Striped",
+                "description": "Every other row tinted, a dark heading row; rows become cards in a narrow space.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "tbFirstCol": "normal",
+                            "tbAlign": "left",
+                            "tbDensity": "md",
+                            "tbMarks": "text",
+                            "tbMobile": "stack",
+                            "tbLook": "stripes",
+                            "tbHeader": "dark"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "compare",
+                "label": "Compare plans",
+                "description": "The first column names each row, yes and no as ticks and crosses, cells centred, an accent heading row.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "tbFirstCol": "heading",
+                            "tbAlign": "center",
+                            "tbDensity": "md",
+                            "tbMarks": "icons",
+                            "tbMobile": "scroll",
+                            "tbLook": "card",
+                            "tbHeader": "accent"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "grid",
+                "label": "Grid",
+                "description": "A line round every cell, small and tight, for a lot of figures.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "tbFirstCol": "normal",
+                            "tbAlign": "left",
+                            "tbDensity": "sm",
+                            "tbMarks": "text",
+                            "tbMobile": "scroll",
+                            "tbLook": "grid",
+                            "tbHeader": "soft"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark",
+                "description": "A dark table with roomy cells; rows become cards in a narrow space.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "tbFirstCol": "heading",
+                            "tbAlign": "left",
+                            "tbDensity": "lg",
+                            "tbMarks": "text",
+                            "tbMobile": "stack",
+                            "tbLook": "dark",
+                            "tbHeader": "soft"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

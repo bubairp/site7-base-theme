@@ -1,17 +1,49 @@
-{# The first row is the heading; columns empty in every row are left out #}
+{#
+	The first row is the heading; columns empty in every row are left out. Style (Element, builder.css .builder-tb-*):
+	the table (a card, lines, stripes, a grid, dark), the heading row (soft, accent, dark, plain), the first column as
+	each row's heading, cells left or centred, how roomy, yes/no turned into ticks and crosses (for comparing plans),
+	and in a narrow space a sideways scroll or each row as a card (a container query on the element's own width).
+#}
+{% macro cell(value, marks, yes, no) %}
+	{%- set v = (value ?? '')|trim -%}
+	{%- if marks and v|lower in yes -%}
+		<i class="builder-tb-yes ti ti-check" aria-hidden="true"></i><span class="sr-only">{{ 'Yes'|t }}</span>
+	{%- elseif marks and v|lower in no -%}
+		<i class="builder-tb-no ti ti-x" aria-hidden="true"></i><span class="sr-only">{{ 'No'|t }}</span>
+	{%- else -%}
+		{{ v }}
+	{%- endif -%}
+{% endmacro %}
+{% import _self as tb %}
 {% set rows = (el.builderTable ?? [])|filter(r => r|filter(v => v|trim)|length) %}
 {% if rows|length %}
 	{% set keys = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']|filter(k => rows|filter(r => (r[k] ?? '')|trim)|length) %}
-	<div class="overflow-x-auto rounded-[var(--radius-card)] bg-surface border border-solid border-line" data-theme="light">
-		<table class="w-full border-collapse text-sm">
-			<thead class="bg-surface-alt">
-				<tr>{% for k in keys %}<th scope="col" class="px-4 py-3 text-[inherit] font-semibold text-strong">{{ rows|first[k] ?? '' }}</th>{% endfor %}</tr>
-			</thead>
-			<tbody>
-				{% for row in rows|slice(1) %}
-					<tr class="border-0 border-t border-solid border-line">{% for k in keys %}<td class="px-4 py-3 text-body">{{ row[k] ?? '' }}</td>{% endfor %}</tr>
-				{% endfor %}
-			</tbody>
-		</table>
+	{% set look = style.get('desktop', 'tbLook') ?: 'card' %}
+	{% set rowHead = style.get('desktop', 'tbFirstCol') == 'heading' %}
+	{% set marks = style.get('desktop', 'tbMarks') == 'icons' %}
+	{% set yes = ['yes', 'y', '✓', '✔', 'true', 'included'] %}
+	{% set no = ['no', 'n', '✗', '✕', '×', 'x', 'false', '-', '—', '–'] %}
+	{% set head = rows|first %}
+	<div class="builder-tb builder-tb-{{ look }} builder-tb-head-{{ style.get('desktop', 'tbHeader') ?: 'soft' }} builder-tb-pad-{{ style.get('desktop', 'tbDensity') ?: 'md' }} builder-tb-small-{{ style.get('desktop', 'tbMobile') ?: 'scroll' }}{{ style.get('desktop', 'tbAlign') == 'center' ? ' builder-tb-center' }}{{ rowHead ? ' builder-tb-rowhead' }}"{% if look == 'dark' %} data-theme="dark"{% elseif look in ['card', 'stripes', 'grid'] %} data-theme="light"{% endif %}>
+		<div class="builder-tb-scroll overflow-x-auto">
+			<table class="w-full border-collapse text-sm">
+				<thead>
+					<tr>{% for k in keys %}<th scope="col">{{ head[k] ?? '' }}</th>{% endfor %}</tr>
+				</thead>
+				<tbody>
+					{% for row in rows|slice(1) %}
+						<tr>
+							{% for k in keys %}
+								{% if loop.first and rowHead %}
+									<th scope="row" data-label="{{ head[k] ?? '' }}">{{ tb.cell(row[k] ?? '', marks, yes, no) }}</th>
+								{% else %}
+									<td data-label="{{ head[k] ?? '' }}">{{ tb.cell(row[k] ?? '', marks, yes, no) }}</td>
+								{% endif %}
+							{% endfor %}
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
 	</div>
 {% endif %}

@@ -6,16 +6,18 @@
 export const initBuilderCounters = () => {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const format = new Intl.NumberFormat('en');
   const run = (node) => {
     const target = parseFloat(node.dataset.builderCount);
     if (!isFinite(target)) return;
+    // A number with decimals (4.8) counts with them: 0.0, 1.3 … 4.8
+    const decimals = Math.min(2, parseInt(node.dataset.builderDecimals || '0', 10) || 0);
+    const format = new Intl.NumberFormat('en', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     const start = performance.now();
     const duration = 1500;
     const step = (now) => {
       const t = Math.min(1, (now - start) / duration);
       // Ease out: fast first, slow at the end
-      node.textContent = format.format(Math.round(target * (1 - Math.pow(1 - t, 3))));
+      node.textContent = format.format(target * (1 - Math.pow(1 - t, 3)));
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -34,7 +36,7 @@ export const initBuilderCounters = () => {
     // Below the fold: start at 0, count when it shows; already in view: leave it as it is
     const box = node.getBoundingClientRect();
     if (box.top > window.innerHeight) {
-      node.textContent = '0';
+      node.textContent = new Intl.NumberFormat('en', { minimumFractionDigits: Math.min(2, parseInt(node.dataset.builderDecimals || '0', 10) || 0) }).format(0);
       observer.observe(node);
     }
   });

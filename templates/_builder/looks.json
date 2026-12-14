@@ -131,8 +131,7 @@
                 "values": {
                     "builderStyle": {
                         "desktop": {
-                            "textSize": "xl",
-                            "color": "body"
+                            "textSize": "xl"
                         },
                         "mobile": {
                             "textSize": "lg"
@@ -172,6 +171,59 @@
                             "paddingRight": "sm",
                             "paddingBottom": "sm",
                             "paddingLeft": "sm"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "article",
+                "label": "Article",
+                "description": "Readable line length, a larger first paragraph, quotes on a soft card.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "txWidth": "readable",
+                            "txFirst": "lead",
+                            "txQuote": "card"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "drop-cap",
+                "label": "Drop cap",
+                "description": "Starts with a large first letter; quotes large and centred.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "txFirst": "drop",
+                            "txQuote": "centred",
+                            "txWidth": "readable"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "two-columns",
+                "label": "Two columns",
+                "description": "Long text in two columns, one on phones; lists with dashes.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "txColumns": "2",
+                            "txLists": "dashes"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "ticks",
+                "label": "Tick list",
+                "description": "Lists with ticks, for features and what is included.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "txLists": "ticks"
                         }
                     }
                 }

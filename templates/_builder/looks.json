@@ -466,6 +466,68 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "card",
+                "label": "Soft card",
+                "description": "Centred on a soft card, the icon in a circle above, a large number.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ctBox": "soft",
+                            "ctSize": "lg",
+                            "ctLabel": "under",
+                            "ctIcon": "circle",
+                            "align": "center"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "bordered",
+                "label": "Bordered",
+                "description": "A bordered card, the icon beside the number and label.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ctBox": "bordered",
+                            "ctSize": "md",
+                            "ctLabel": "under",
+                            "ctIcon": "beside"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark",
+                "description": "A dark card with a very large number, for a stats band.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ctBox": "dark",
+                            "ctSize": "xl",
+                            "ctLabel": "under",
+                            "ctIcon": "top",
+                            "align": "center"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "line",
+                "label": "Accent line",
+                "description": "An accent line at the side, the label above the number.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ctBox": "line",
+                            "ctSize": "lg",
+                            "ctLabel": "above",
+                            "ctIcon": "top"
+                        }
+                    }
+                }
             }
         ],
         "elIconBox": [

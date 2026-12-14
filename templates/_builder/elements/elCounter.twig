@@ -1,18 +1,29 @@
 {#
-	A number that counts up when it comes into view (frontend js/components/builder.js;
-	the page shows the final number without it).
+	A number that counts up when it comes into view (frontend js/components/builder-counter.js;
+	the page shows the final number without it). Style (Element, builder.css .builder-ct-*): what it sits on
+	(nothing, a soft card, a border, dark, an accent line at the side), the number's size, the label above or
+	under, counting up or not, and its icon (Content) above or beside.
 #}
+{% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
 {% set n = el.counterNumber %}
 {% if n is not null and n is not same as('') %}
-	<div class="flex flex-col gap-1">
-		<span class="builder-counter text-5xl font-semibold leading-none tabular-nums text-strong">
-			{%- if el.prefix ?? null %}<span{{ ps.field(el, 'prefix') }}>{{ el.prefix }}</span>{% endif -%}
-			<span data-builder-count="{{ n }}"{{ ps.field(el, 'counterNumber') }}>{{ n|number_format(0) }}</span>
-			{%- if el.suffix ?? null %}<span{{ ps.field(el, 'suffix') }}>{{ el.suffix }}</span>{% endif -%}
-		</span>
-		{% if el.label ?? null %}
-			<span class="text-sm text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
-		{% endif %}
+	{% set box = style.get('desktop', 'ctBox') ?: 'none' %}
+	{% set icon = b.icon(el.iconClass ?? '')|trim %}
+	{% set iconAt = style.get('desktop', 'ctIcon') ?: 'top' %}
+	{% set count = style.get('desktop', 'ctCount') != 'off' %}
+	{% set above = style.get('desktop', 'ctLabel') == 'above' %}
+	{% set label %}{% if el.label ?? null %}<span class="builder-ct-label text-sm text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>{% endif %}{% endset %}
+	<div class="builder-ct builder-ct-{{ box }} builder-ct-size-{{ style.get('desktop', 'ctSize') ?: 'lg' }}{{ icon ? ' builder-ct-icon-' ~ iconAt }}"{% if box == 'dark' %} data-theme="dark"{% elseif box in ['soft', 'bordered'] %} data-theme="light"{% endif %}>
+		{% if icon %}<span class="builder-ct-icon" aria-hidden="true"><i class="{{ icon }}"></i></span>{% endif %}
+		<div class="builder-ct-text flex flex-col gap-1">
+			{% if above %}{{ label }}{% endif %}
+			<span class="builder-counter builder-ct-num font-semibold leading-none tabular-nums text-strong">
+				{%- if el.prefix ?? null %}<span{{ ps.field(el, 'prefix') }}>{{ el.prefix }}</span>{% endif -%}
+				<span{% if count %} data-builder-count="{{ n }}"{% endif %}{{ ps.field(el, 'counterNumber') }}>{{ n|number_format(0) }}</span>
+				{%- if el.suffix ?? null %}<span{{ ps.field(el, 'suffix') }}>{{ el.suffix }}</span>{% endif -%}
+			</span>
+			{% if not above %}{{ label }}{% endif %}
+		</div>
 	</div>
 {% endif %}

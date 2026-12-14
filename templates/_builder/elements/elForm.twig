@@ -1,7 +1,24 @@
-{# One of the site's forms (Wheelform), as the Form block shows it. Its row isn't cached (builderLive). #}
+{#
+	One of the site's forms (Wheelform, _forms/contact), with its own ids so two forms on a page keep theirs apart.
+	Content: the form, its button text and thank-you heading. Style (Element, builder.css .builder-frm-*): what it
+	sits on (a card, a border, a soft or dark panel, nothing), how the fields look (the site's, rounded boxes, a line
+	under, filled), labels above or inside the fields, one or two columns, and where the button goes.
+	Its row isn't cached (builderLive): the form carries a CSRF token.
+#}
 {% set form = el.selectForm ?? null %}
 {% if form and form.id ?? null %}
-	<div class="tw-card relative flex flex-col p-6 lg:p-8">
-		{% include '_forms/contact' with { form_id: form.id } %}
+	{% set box = style.get('desktop', 'frmBox') ?: 'card' %}
+	{% set fields = style.get('desktop', 'frmFields') ?: 'site' %}
+	{% set labels = style.get('desktop', 'frmLabels') ?: 'above' %}
+	<div class="builder-frm builder-frm-box-{{ box }} builder-frm-fields-{{ fields }}{{ box == 'card' ? ' tw-card' }} relative flex flex-col"{% if box == 'dark' %} data-theme="dark"{% endif %}>
+		{% include '_forms/contact' with {
+			form_id: form.id,
+			formKey: 'form-' ~ (el.canonicalId ?? el.id),
+			buttonLabel: el.buttonText ?? '',
+			thanksTitle: el.heading ?? '',
+			oneColumn: style.get('desktop', 'frmColumns') == 'one',
+			labelsHidden: labels == 'inside',
+			buttonAlign: style.get('desktop', 'frmButton') ?: 'full',
+		} %}
 	</div>
 {% endif %}

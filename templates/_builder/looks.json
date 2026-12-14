@@ -1578,6 +1578,104 @@
                     }
                 }
             }
+        ],
+        "elForm": [
+            {
+                "key": "card",
+                "label": "Card",
+                "description": "On a card, the site’s round fields, labels above, name and email side by side, a full-width button.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "frmBox": "card",
+                            "frmFields": "site",
+                            "frmLabels": "above",
+                            "frmColumns": "two",
+                            "frmButton": "full"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "lines",
+                "label": "Lines",
+                "description": "No box: each field a line under it, one under another, the button on the left.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "frmBox": "none",
+                            "frmFields": "line",
+                            "frmLabels": "above",
+                            "frmColumns": "one",
+                            "frmButton": "left"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "soft-boxes",
+                "label": "Soft boxes",
+                "description": "A soft panel with boxed fields, the button on the left.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "frmBox": "soft",
+                            "frmFields": "boxed",
+                            "frmLabels": "above",
+                            "frmColumns": "two",
+                            "frmButton": "left"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark panel",
+                "description": "Light words on a dark panel, filled fields, a full-width button.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "frmBox": "dark",
+                            "frmFields": "filled",
+                            "frmLabels": "above",
+                            "frmColumns": "two",
+                            "frmButton": "full"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "compact",
+                "label": "Compact",
+                "description": "A bordered box, labels inside the fields, one under another: for a narrow column.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "frmBox": "bordered",
+                            "frmFields": "boxed",
+                            "frmLabels": "inside",
+                            "frmColumns": "one",
+                            "frmButton": "full"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "centred",
+                "label": "Centred and filled",
+                "description": "No box, filled fields with the labels inside, the button centred.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "frmBox": "none",
+                            "frmFields": "filled",
+                            "frmLabels": "inside",
+                            "frmColumns": "two",
+                            "frmButton": "center"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

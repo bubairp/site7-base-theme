@@ -10,9 +10,24 @@
 	{% endmacro %}
 	{% from _self import errorList %}
 
+	{# Options (the builder's Form element passes them; the Form and Contact blocks don't):
+	   formKey: the form's own ids, so two forms on a page keep theirs apart (default: the contact form's);
+	   buttonLabel, thanksTitle: its words; oneColumn: every field full width; labelsHidden: the labels
+	   only for screen readers, each field's placeholder (or label) in the box; buttonAlign: full / left /
+	   center / right #}
+	{% set formKey = formKey ?? null %}
+	{% set ids = formKey ? {
+		form: formKey, wrapper: formKey ~ '-response', title: formKey ~ '-response-title', message: formKey ~ '-response-message', field: formKey ~ '-field-',
+	} : {
+		form: 'contact-form', wrapper: 'form-response-wrapper', title: 'form-response-title', message: 'form-response-message', field: 'wf-field-',
+	} %}
+	{% set labelsHidden = labelsHidden ?? false %}
+	{% set buttonAlign = buttonAlign ?? 'full' %}
+
 	{# Dynamic Button Labels #}
-	{% set submitButtonLabel = "Send Message" %}
+	{% set submitButtonLabel = (buttonLabel ?? '')|trim ?: "Send Message" %}
 	{% set submitButtonLoadingLabel = "Sending..." %}
+	{% set buttonWrap = { 'left': 'text-left', 'right': 'text-right' }[buttonAlign] ?? 'text-center' %}
 
 	{% set form = wheelform.form({
         id: form_id,
@@ -20,7 +35,7 @@
         submitButton: {
             "type": "button",
             "label": "Submit",
-            "html": "<div class=\"col-span-1 md:col-span-2 text-center pt-4\"><button class=\"tw-btn tw-btn-primary w-full wf-submit-btn\"><span class=\"button-text\">" ~ submitButtonLabel ~ "</span><span class=\"tw-spinner-border hidden ms-2\" role=\"status\" aria-hidden=\"true\"></span></button></div>", 
+            "html": "<div class=\"col-span-1 md:col-span-2 " ~ buttonWrap ~ " pt-4\"><button class=\"tw-btn tw-btn-primary" ~ (buttonAlign == 'full' ? ' w-full' : '') ~ " wf-submit-btn\"><span class=\"button-text\">" ~ submitButtonLabel|e ~ "</span><span class=\"tw-spinner-border hidden ms-2\" role=\"status\" aria-hidden=\"true\"></span></button></div>", 
         }
     }) %}
 	{% set allFieldErrors = [] %}
@@ -32,6 +47,9 @@
 		'phone': 'col-span-1 md:col-span-2',
 		'message': 'col-span-1 md:col-span-2'
 	} %}
+	{% if oneColumn ?? false %}
+		{% set columnMapping = {} %}
+	{% endif %}
 
 	{% css %}
 		/* Hide the honeypot field */
@@ -41,14 +59,14 @@
 		}
 	{% endcss %}
 
-	<div id="form-response-wrapper" class="hidden text-center py-12">
+	<div id="{{ ids.wrapper }}" class="hidden text-center py-12">
 		<div class="mb-6">
 			<i class="text-success">
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-circle-check w-16 h-16 mx-auto"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"/></svg>
 			</i>
 		</div>
-		<h3 id="form-response-title" class="text-xl font-semibold mb-4">Thank You!</h3>
-		<p id="form-response-message" class="text-gray-500 mb-0"></p>
+		<h3 id="{{ ids.title }}" class="text-xl font-semibold mb-4">{{ (thanksTitle ?? '')|trim ?: 'Thank You!' }}</h3>
+		<p id="{{ ids.message }}" class="text-gray-500 mb-0"></p>
 		<div class="mt-6">
 			<button class="tw-btn tw-btn-primary" onclick="location.reload()">Send another message</button>
 		</div>
@@ -56,10 +74,11 @@
 
 	{{ form.open("", {
         'novalidate': 'novalidate',
-        'id':'contact-form',
+        'id': ids.form,
         'class': 'needs-validation',
         'data-ajax': 'true',
-        'data-success-wrapper': 'form-response-wrapper',
+        'data-success-wrapper': ids.wrapper,
+        'data-success-message-id': ids.message,
         'data-loading-text': submitButtonLoadingLabel,
         'data-recaptcha-key': getenv('RECAPTCHA_SITE_KEY'),
     }, "POST") }}
@@ -67,7 +86,8 @@
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 		{% for field in form.fields %}
 			{% set isRequired = field.required ?? false %}
-			{% set fieldId = "wf-field-" ~ field.name %}
+			{% set fieldId = ids.field ~ field.name %}
+			{% set placeholder = labelsHidden ? (field.placeholder ?: field.label) ~ (isRequired ? ' *') : field.placeholder %}
 
 			{# Use mapping or default to col-12 #}
 			{% set columnClass = columnMapping[field.name] ?? 'col-span-1 md:col-span-2' %}
@@ -128,7 +148,7 @@
 							{% endif %}
 
 						{% case "select" %}
-							<label for="{{ fieldId }}" class="tw-form-label">{{field.label}}
+							<label for="{{ fieldId }}" class="tw-form-label{{ labelsHidden ? ' sr-only' }}">{{field.label}}
 								{% if isRequired %}
 									<span class="text-danger">*</span>
 								{% endif %}
@@ -145,7 +165,7 @@
 							{% endif %}
 
 						{% case "file" %}
-							<label for="{{ fieldId }}" class="tw-form-label">{{field.label}}
+							<label for="{{ fieldId }}" class="tw-form-label{{ labelsHidden ? ' sr-only' }}">{{field.label}}
 								{% if isRequired %}
 									<span class="text-danger">*</span>
 								{% endif %}
@@ -157,19 +177,19 @@
 							{% endif %}
 
 						{% case "textarea" %}
-							<label for="{{ fieldId }}" class="tw-form-label">{{field.label}}
+							<label for="{{ fieldId }}" class="tw-form-label{{ labelsHidden ? ' sr-only' }}">{{field.label}}
 								{% if isRequired %}
 									<span class="text-danger">*</span>
 								{% endif %}
 							</label>
-							<textarea id="{{ fieldId }}" placeholder="{{field.placeholder}}" class="tw-form-control" rows="5" name="{{field.name}}" {{ isRequired ? 'required' : '' }}>{{ values[field.name] ?? '' }}</textarea>
+							<textarea id="{{ fieldId }}" placeholder="{{ placeholder }}" class="tw-form-control" rows="5" name="{{field.name}}" {{ isRequired ? 'required' : '' }}>{{ values[field.name] ?? '' }}</textarea>
 							<div class="tw-form-error wf-error" data-field="{{ field.name }}"></div>
 							{% if isRequired %}
 								<div class="tw-form-error">This field is required.</div>
 							{% endif %}
 
 						{% case "list" %}
-							<label for="{{ fieldId }}" class="tw-form-label">{{field.label}}
+							<label for="{{ fieldId }}" class="tw-form-label{{ labelsHidden ? ' sr-only' }}">{{field.label}}
 								{% if isRequired %}
 									<span class="text-danger">*</span>
 								{% endif %}
@@ -181,12 +201,12 @@
 							{% endif %}
 
 						{% default %}
-							<label for="{{ fieldId }}" class="tw-form-label">{{field.label}}
+							<label for="{{ fieldId }}" class="tw-form-label{{ labelsHidden ? ' sr-only' }}">{{field.label}}
 								{% if isRequired %}
 									<span class="text-danger">*</span>
 								{% endif %}
 							</label>
-							<input class="tw-form-control {{field.fieldClass}}" id="{{ fieldId }}" placeholder="{{field.placeholder}}" type="{{field.type}}" value="{{ values[field.name] ?? '' }}" name="{{field.name}}" {{ isRequired ? 'required' : '' }}/>
+							<input class="tw-form-control {{field.fieldClass}}" id="{{ fieldId }}" placeholder="{{ placeholder }}" type="{{field.type}}" value="{{ values[field.name] ?? '' }}" name="{{field.name}}" {{ isRequired ? 'required' : '' }}/>
 							<div class="tw-form-error wf-error" data-field="{{ field.name }}"></div>
 							{% if isRequired %}
 								<div class="tw-form-error">This field is required.</div>

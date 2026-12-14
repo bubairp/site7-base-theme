@@ -1,12 +1,36 @@
-{# A labelled bar; the browser's own <progress>, styled in components/builder.css #}
+{#
+	A labelled bar (the browser's own <progress>, styled in components/builder.css) or a ring (an SVG circle, its
+	percent in the middle). Style (Element, builder.css .builder-pr-*): bar or ring, where the number goes, round or
+	square ends, the track (soft, an outline, none), stripes, and filling when it comes into view
+	(js/components/builder-counter.js; without it, or with reduced motion, it is simply full to its percent).
+	Bar colour and height are their own options (barColor, barHeight).
+#}
 {% import '_macros/pagestudio' as ps %}
 {% set p = max(0, min(100, el.percent ?? 0)) %}
-<div class="flex flex-col gap-2">
-	{% if el.label ?? null %}
-		<div class="flex items-baseline justify-between gap-4 text-sm">
-			<span class="font-medium text-strong"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
-			<span class="tabular-nums text-muted">{{ p|round }}%</span>
+{% set shape = style.get('desktop', 'prShape') ?: 'bar' %}
+{% set num = style.get('desktop', 'prNumber') ?: 'label' %}
+{% set fill = style.get('desktop', 'prFill') == 'grow' %}
+{% set name = el.label ?: 'Progress'|t %}
+<div class="builder-pr builder-pr-{{ shape }} builder-pr-track-{{ style.get('desktop', 'prTrack') ?: 'soft' }} builder-pr-ends-{{ style.get('desktop', 'prEnds') ?: 'round' }}{{ style.get('desktop', 'prStripes') == 'on' ? ' builder-pr-stripes' }} flex flex-col gap-2">
+	{% if shape == 'ring' %}
+		<div class="builder-pr-ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p|round }}" aria-label="{{ name }}">
+			<svg viewBox="0 0 36 36" aria-hidden="true">
+				<circle class="builder-pr-ring-track" cx="18" cy="18" r="15.5" pathLength="100"/>
+				<circle class="builder-pr-ring-value" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{{ 100 - p }}"{% if fill %} data-builder-fill="{{ p }}"{% endif %}/>
+			</svg>
+			{% if num != 'none' %}<span class="builder-pr-ring-num tabular-nums" aria-hidden="true">{{ p|round }}%</span>{% endif %}
+		</div>
+		{% if el.label ?? null %}<span class="builder-pr-label font-medium text-strong"{{ ps.field(el, 'label') }}>{{ el.label }}</span>{% endif %}
+	{% else %}
+		{% if el.label ?? null %}
+			<div class="flex items-baseline justify-between gap-4 text-sm">
+				<span class="font-medium text-strong"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
+				{% if num == 'label' %}<span class="tabular-nums text-muted">{{ p|round }}%</span>{% endif %}
+			</div>
+		{% endif %}
+		<div class="builder-pr-row flex items-center gap-3">
+			<progress class="builder-progress" value="{{ p }}" max="100" aria-label="{{ name }}"{% if fill %} data-builder-fill="{{ p }}"{% endif %}>{{ p|round }}%</progress>
+			{% if num == 'after' %}<span class="builder-pr-after shrink-0 text-sm tabular-nums text-muted" aria-hidden="true">{{ p|round }}%</span>{% endif %}
 		</div>
 	{% endif %}
-	<progress class="builder-progress" value="{{ p }}" max="100" aria-label="{{ el.label ?: 'Progress'|t }}">{{ p|round }}%</progress>
 </div>

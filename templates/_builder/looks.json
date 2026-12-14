@@ -928,6 +928,91 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "skill",
+                "label": "Skill bar",
+                "description": "A thin bar that fills when it comes into view, the number beside the label.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prShape": "bar",
+                            "prNumber": "label",
+                            "prEnds": "round",
+                            "prTrack": "soft",
+                            "prFill": "grow",
+                            "barHeight": "thin"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "striped",
+                "label": "Striped",
+                "description": "A thick square-ended bar with stripes, the number after it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prShape": "bar",
+                            "prNumber": "after",
+                            "prEnds": "square",
+                            "prTrack": "soft",
+                            "prStripes": "on",
+                            "barHeight": "thick"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "outline",
+                "label": "Outline track",
+                "description": "A bar in an outlined track that fills up.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prShape": "bar",
+                            "prNumber": "label",
+                            "prEnds": "round",
+                            "prTrack": "outline",
+                            "prFill": "grow",
+                            "barHeight": "medium"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "ring",
+                "label": "Ring",
+                "description": "A ring with the percent in the middle and the label under it; it fills up.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prShape": "ring",
+                            "prNumber": "label",
+                            "prEnds": "round",
+                            "prTrack": "soft",
+                            "prFill": "grow",
+                            "align": "center"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "ring-thin",
+                "label": "Thin ring",
+                "description": "A thin ring on no track, centred.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prShape": "ring",
+                            "prNumber": "label",
+                            "prEnds": "round",
+                            "prTrack": "none",
+                            "barHeight": "thin",
+                            "align": "center"
+                        }
+                    }
+                }
             }
         ],
         "elSocialIcons": [

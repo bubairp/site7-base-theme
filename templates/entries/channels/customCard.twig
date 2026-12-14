@@ -15,7 +15,7 @@
 		<div class="container mx-auto px-4 py-12">
 			<p class="text-sm text-muted">{{ 'Custom card'|t }}</p>
 			<h1 class="mb-2 text-3xl font-semibold text-strong">{{ entry.title }}</h1>
-			<p class="mb-8 max-w-prose text-body">{{ 'Shown here with real items. A part set to "Fill from the card" shows that part of each item; one an item does not have is hidden.'|t }}</p>
+			<p class="mb-8 max-w-prose text-body">{{ 'Shown here with real items. A part set to "Fill from the card" shows that part of each item; one an item does not have is hidden (a picture shows a placeholder).'|t }}</p>
 			{% if editing %}
 				<div class="max-w-sm">
 					{% include '_builder/card' with { card: entry, item: samples|filter(i => i.image)|first ?: (samples|first ?: null), editing: true } only %}

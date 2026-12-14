@@ -47,4 +47,10 @@
 			<figcaption class="builder-img-cap mt-2 text-sm text-muted"{{ ps.field(el, 'caption') }}>{{ el.caption }}</figcaption>
 		{% endif %}
 	</figure>
+{% elseif fill and fill.key == 'picture' %}
+	{# In a Custom Card, an item with no picture: a placeholder of the same shape (4:3 unless one is set) #}
+	{% set shape = style.get('desktop', 'imgShape') %}
+	{% set shape = shape in ['wide', 'portrait'] ? shape : (el.aspectRatio.value ?? 'default') %}
+	{% set box = {'square': 'aspect-square', 'sixteenNine': 'aspect-video', 'wide': 'aspect-[2.511/1]', 'portrait': 'aspect-[3/4]'}[shape] ?? 'aspect-[4/3]' %}
+	<div class="builder-img-placeholder builder-cl-placeholder w-full {{ box }} {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }}" aria-hidden="true"><i class="ti ti-photo"></i></div>
 {% endif %}

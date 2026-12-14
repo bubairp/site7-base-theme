@@ -998,7 +998,7 @@
 .builder-cl-overlay .builder-cl-noimg { --cl-accent: var(--accent); }
 .builder-cl-gap-small { --cl-gap: 1rem; }
 .builder-cl-gap-large { --cl-gap: 2.5rem; }
-.builder-cl-items { gap: var(--cl-gap); }
+.builder-cl-items { gap: var(--cl-gap, 1.5rem); }
 .builder-cl-masonry .builder-cl-items { column-gap: var(--cl-gap); }
 .builder-cl-masonry .builder-cl-card { height: auto; margin-bottom: var(--cl-gap); break-inside: avoid; }
 .builder-cl-card { position: relative; height: 100%; min-width: 0; }
@@ -1011,6 +1011,10 @@
   background-color: color-mix(in srgb, var(--color-strong) 6%, transparent);
   color: color-mix(in srgb, var(--color-strong) 28%, transparent);
   font-size: 2.5rem;
+}
+[data-theme="dark"] .builder-cl-placeholder:not([data-theme="dark"] [data-theme="light"] *) {
+  background-color: color-mix(in srgb, var(--on-dark) 8%, transparent);
+  color: color-mix(in srgb, var(--on-dark) 35%, transparent);
 }
 .builder-cl-body { display: flex; flex: 1; flex-direction: column; gap: 0.5rem; padding-top: 1rem; }
 .builder-cl-meta { margin: 0; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; color: var(--color-body); }

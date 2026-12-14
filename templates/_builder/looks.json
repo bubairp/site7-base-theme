@@ -324,6 +324,84 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "circles",
+                "label": "Icons in circles",
+                "description": "Each icon in a soft circle, a little larger, for a list of benefits.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ilLayout": "list",
+                            "ilMarker": "circle",
+                            "ilLines": "off",
+                            "ilSize": "lg",
+                            "itemGap": "md"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "columns",
+                "label": "Two columns",
+                "description": "Ticks in two columns when there is room, for a long list of features.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ilLayout": "columns",
+                            "ilMarker": "icon",
+                            "ilLines": "off",
+                            "ilSize": "md",
+                            "itemGap": "md"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "steps",
+                "label": "Numbered steps",
+                "description": "Numbers in circles instead of icons, for how it works.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ilLayout": "list",
+                            "ilMarker": "number",
+                            "ilLines": "off",
+                            "ilSize": "md",
+                            "itemGap": "lg"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "lines",
+                "label": "With lines",
+                "description": "Icons with a thin line between items, like a spec sheet.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ilLayout": "list",
+                            "ilMarker": "icon",
+                            "ilLines": "on",
+                            "ilSize": "md"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "inline",
+                "label": "In a line",
+                "description": "Items side by side with a thin bar between, for under a heading or a button.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ilLayout": "inline",
+                            "ilMarker": "icon",
+                            "ilLines": "on",
+                            "ilSize": "sm"
+                        }
+                    }
+                }
             }
         ],
         "builderColumn": [

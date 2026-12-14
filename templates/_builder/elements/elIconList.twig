@@ -1,13 +1,32 @@
+{#
+	A list of short lines, each with an icon (and a link if it has one). Style (Element, builder.css .builder-il-*):
+	one column, two columns (when the element is wide enough, a container query) or in a line; each line marked
+	with its icon, its icon in a circle, a number (an ordered list, for steps) or nothing; lines between; S, M, L.
+	Icon colour and the space between are their own options (iconColor, itemGap). Unset, it is as it always was.
+#}
 {% import '_builder/macros' as b %}
 {% set rows = (el.builderIconList ?? [])|filter(r => (r.text ?? '')|trim) %}
 {% if rows|length %}
-	<ul class="m-0 flex list-none flex-col gap-2 p-0">
-		{% for row in rows %}
-			{% set icon = b.icon(row.icon ?: 'check')|trim %}
-			<li class="flex items-start gap-2">
-				<i class="builder-icon {{ icon }} mt-[0.2em] shrink-0 text-primary" aria-hidden="true"></i>
-				{% if row.url ?? null %}<a href="{{ row.url }}" class="text-inherit hover:underline">{{ row.text }}</a>{% else %}<span>{{ row.text }}</span>{% endif %}
-			</li>
-		{% endfor %}
-	</ul>
+	{% set layout = style.get('desktop', 'ilLayout') ?: 'list' %}
+	{% set mark = style.get('desktop', 'ilMarker') ?: 'icon' %}
+	{% set tag = mark == 'number' ? 'ol' : 'ul' %}
+	<div class="builder-il builder-il-{{ layout }} builder-il-mark-{{ mark }} builder-il-size-{{ style.get('desktop', 'ilSize') ?: 'md' }}{{ style.get('desktop', 'ilLines') == 'on' ? ' builder-il-lines' }}">
+		<{{ tag }} class="builder-il-items m-0 flex list-none flex-col gap-2 p-0">
+			{% for row in rows %}
+				<li class="flex items-start gap-2">
+					{% if mark == 'number' %}
+						<span class="builder-il-num" aria-hidden="true">{{ loop.index }}</span>
+					{% elseif mark != 'none' %}
+						{% set icon = b.icon(row.icon ?: 'check')|trim %}
+						{% if mark == 'circle' %}
+							<span class="builder-il-circle" aria-hidden="true"><i class="builder-icon {{ icon }} text-primary"></i></span>
+						{% else %}
+							<i class="builder-icon {{ icon }} mt-[0.2em] shrink-0 text-primary" aria-hidden="true"></i>
+						{% endif %}
+					{% endif %}
+					{% if row.url ?? null %}<a href="{{ row.url }}" class="text-inherit hover:underline">{{ row.text }}</a>{% else %}<span>{{ row.text }}</span>{% endif %}
+				</li>
+			{% endfor %}
+		</{{ tag }}>
+	</div>
 {% endif %}

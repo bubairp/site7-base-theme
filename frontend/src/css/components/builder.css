@@ -1133,6 +1133,19 @@
 .builder-card-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .builder-card-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .builder-card a:not(.builder-card-cover), .builder-card button { position: relative; z-index: 2; }
+/* A Custom card's "When pointed at" (cardHover): it lifts, its picture zooms, or an accent outline shows */
+.builder-card-hover-lift { transition: translate 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft); }
+.builder-card-hover-lift:is(:hover, :focus-within) { translate: 0 -4px; box-shadow: var(--shadow-float); }
+.builder-card-hover-zoom .builder-img-figure picture { display: block; overflow: hidden; }
+.builder-card-hover-zoom .builder-img-figure:not([class*="rounded-"]) picture { border-radius: var(--radius-card); }
+.builder-card-hover-zoom .builder-img-figure img { transition: scale 0.5s var(--ease-out-soft); }
+.builder-card-hover-zoom:is(:hover, :focus-within) .builder-img-figure img { scale: 1.05; }
+.builder-card-hover-accent { outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.2s var(--ease-out-soft); }
+.builder-card-hover-accent:is(:hover, :focus-within) { outline-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .builder-card-hover-lift:is(:hover, :focus-within) { translate: none; }
+  .builder-card-hover-zoom:is(:hover, :focus-within) .builder-img-figure img { scale: none; }
+}
 
 /* Content List: its category filter and search box (above), "Showing 6 of 24", no results, page numbers
    and "Load more" (below). Colours from the theme, so they follow a dark section. */

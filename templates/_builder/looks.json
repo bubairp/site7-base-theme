@@ -3473,6 +3473,189 @@
                     }
                 }
             }
+        ],
+        "customCard": [
+            {
+                "key": "raised",
+                "label": "Raised card",
+                "description": "A white card with soft corners and a shadow; it lifts when pointed at.",
+                "values": {
+                    "builderContainerStyle": {
+                        "desktop": {
+                            "background": "white",
+                            "tone": "",
+                            "headingColor": "",
+                            "borderWidth": "",
+                            "borderColor": "",
+                            "radius": "card",
+                            "shadow": "md",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md",
+                            "align": "",
+                            "cardHover": "lift"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                },
+                "default": true
+            },
+            {
+                "key": "outlined",
+                "label": "Outlined",
+                "description": "A thin line around it, no shadow; the line turns to the accent colour when pointed at.",
+                "values": {
+                    "builderContainerStyle": {
+                        "desktop": {
+                            "background": "",
+                            "tone": "",
+                            "headingColor": "",
+                            "borderWidth": "thin",
+                            "borderColor": "line",
+                            "radius": "card",
+                            "shadow": "",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md",
+                            "align": "",
+                            "cardHover": "accent"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "plain",
+                "label": "Plain",
+                "description": "No box: the picture and words on the page; the picture zooms when pointed at.",
+                "values": {
+                    "builderContainerStyle": {
+                        "desktop": {
+                            "background": "",
+                            "tone": "",
+                            "headingColor": "",
+                            "borderWidth": "",
+                            "borderColor": "",
+                            "radius": "",
+                            "shadow": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "align": "",
+                            "cardHover": "zoom"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "soft",
+                "label": "Soft tint",
+                "description": "A softly tinted card; it lifts and its picture zooms when pointed at.",
+                "values": {
+                    "builderContainerStyle": {
+                        "desktop": {
+                            "background": "surfaceAlt",
+                            "tone": "",
+                            "headingColor": "",
+                            "borderWidth": "",
+                            "borderColor": "",
+                            "radius": "card",
+                            "shadow": "",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md",
+                            "align": "",
+                            "cardHover": "both"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark",
+                "description": "A dark card with light words and a deep shadow; it lifts when pointed at.",
+                "values": {
+                    "builderContainerStyle": {
+                        "desktop": {
+                            "background": "surfaceDark",
+                            "tone": "dark",
+                            "headingColor": "",
+                            "borderWidth": "",
+                            "borderColor": "",
+                            "radius": "card",
+                            "shadow": "lg",
+                            "paddingTop": "lg",
+                            "paddingRight": "lg",
+                            "paddingBottom": "lg",
+                            "paddingLeft": "lg",
+                            "align": "",
+                            "cardHover": "lift"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "centred",
+                "label": "Centred, raised",
+                "description": "A raised white card with everything centred; it lifts when pointed at.",
+                "values": {
+                    "builderContainerStyle": {
+                        "desktop": {
+                            "background": "white",
+                            "tone": "",
+                            "headingColor": "",
+                            "borderWidth": "",
+                            "borderColor": "",
+                            "radius": "card",
+                            "shadow": "md",
+                            "paddingTop": "lg",
+                            "paddingRight": "lg",
+                            "paddingBottom": "lg",
+                            "paddingLeft": "lg",
+                            "align": "center",
+                            "cardHover": "lift"
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            }
         ]
     }
 }

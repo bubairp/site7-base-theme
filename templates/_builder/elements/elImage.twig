@@ -47,7 +47,7 @@
 			<figcaption class="builder-img-cap mt-2 text-sm text-muted"{{ ps.field(el, 'caption') }}>{{ el.caption }}</figcaption>
 		{% endif %}
 	</figure>
-{% elseif fill and fill.key == 'picture' %}
+{% elseif fill %}
 	{# In a Custom Card, an item with no picture: a placeholder of the same shape (4:3 unless one is set) #}
 	{% set shape = style.get('desktop', 'imgShape') %}
 	{% set shape = shape in ['wide', 'portrait'] ? shape : (el.aspectRatio.value ?? 'default') %}

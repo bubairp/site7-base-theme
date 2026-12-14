@@ -1907,6 +1907,44 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "titled",
+                "label": "Title in the corner",
+                "description": "The play button in the corner beside the title and length; opens in a popup.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "vidPlay": "popup",
+                            "vidAuto": "click",
+                            "vidButton": "medium",
+                            "vidButtonLook": "primary",
+                            "vidCover": "both",
+                            "radius": "card",
+                            "vidPlace": "corner",
+                            "vidShadow": "soft"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "pulse",
+                "label": "Pulsing play",
+                "description": "A large play button with a ring pulsing round it, a soft shadow.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "vidPlay": "inline",
+                            "vidAuto": "click",
+                            "vidButton": "large",
+                            "vidButtonLook": "light",
+                            "vidCover": "shade",
+                            "radius": "card",
+                            "vidPulse": "pulse",
+                            "vidShadow": "soft"
+                        }
+                    }
+                }
             }
         ],
         "elLogos": [

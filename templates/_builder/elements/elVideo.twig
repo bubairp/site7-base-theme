@@ -4,7 +4,9 @@
 	with a play button; the player (and an embed's scripts) load only on a click. Style (Element,
 	builder.css .builder-vid-*): play in place or in a popup (_components/video-modal, moved to
 	<body> so a column's transform or overflow can't trap it), or start at once muted and looping;
-	the play button's size and look, and the cover's zoom and shade on hover.
+	the play button's size and look, and the cover's zoom and shade on hover. A title and length (Content)
+	sit at the cover's foot; Style can put the button in the corner beside them, make it pulse, and add a
+	soft shadow. A video file playing in place has the same cover; its player starts on the click.
 #}
 {% import '_macros/images' as images %}
 {% set video = el.video.one() %}
@@ -17,7 +19,9 @@
 {% set isFile = video and video.kind != 'json' %}
 
 {% if embedded or isFile %}
-	{% set label = 'Play video'|t ~ ((embedded.title ?? null) ? ': ' ~ embedded.title : '') %}
+	{% set title = (el.heading ?? '')|trim %}
+	{% set note = (el.label ?? '')|trim %}
+	{% set label = 'Play video'|t ~ (title ? ': ' ~ title : ((embedded.title ?? null) ? ': ' ~ embedded.title : '')) ~ (note ? ' (' ~ note ~ ')' : '') %}
 	{# The cover: the picture (or a plain dark box) and the play button #}
 	{% set cover %}
 		{% if poster %}
@@ -28,6 +32,13 @@
 		<span class="builder-vid-btn tw-btn tw-btn-primary absolute left-1/2 top-1/2 z-[1] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-0 text-2xl transition-transform group-hover:scale-110 motion-reduce:transform-none">
 			<i class="ti ti-player-play" aria-hidden="true"></i>
 		</span>
+		{# Title and length on the cover (Content), at its foot #}
+		{% if title or note %}
+			<span class="builder-vid-text" aria-hidden="true">
+				{% if title %}<span class="builder-vid-title">{{ title }}</span>{% endif %}
+				{% if note %}<span class="builder-vid-note"><i class="ti ti-clock" aria-hidden="true"></i>{{ note }}</span>{% endif %}
+			</span>
+		{% endif %}
 	{% endset %}
 	{% set box = 'builder-vid relative overflow-hidden bg-surface-dark ' ~ shape ~ ' ' ~ radius %}
 	{% set fill = '[&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0' %}
@@ -60,8 +71,14 @@
 			</template>
 		</div>
 	{% else %}
-		<video class="builder-vid block w-full bg-surface-dark {{ shape }} {{ radius }} object-cover" controls preload="none" playsinline{% if poster %} poster="{{ poster.getUrl({ width: 1200 }) }}"{% endif %}>
-			<source src="{{ video.url }}" type="{{ video.mimeType }}">
-		</video>
+		{# A video file: the same cover; the browser's player starts on the click #}
+		<div class="{{ box }}" x-data="{ on: false }">
+			<button type="button" class="builder-vid-cover group absolute inset-0 w-full cursor-pointer border-0 bg-transparent p-0" x-show="!on" @click="on = true" aria-label="{{ label }}">{{ cover }}</button>
+			<template x-if="on">
+				<video class="absolute inset-0 block h-full w-full object-cover" controls autoplay playsinline>
+					<source src="{{ video.url }}" type="{{ video.mimeType }}">
+				</video>
+			</template>
+		</div>
 	{% endif %}
 {% endif %}

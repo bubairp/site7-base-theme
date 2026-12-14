@@ -1769,3 +1769,18 @@
 /* The Image corners (Style: Corners) reach the picture through its <picture> wrapper */
 .builder-img-figure picture { border-radius: inherit; }
 [data-theme="dark"] .builder-im-offset:not([data-theme="dark"] [data-theme="light"] *) .builder-im-box { box-shadow: 1rem 1rem 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+
+/* Before/After (elBeforeAfter): up and down (before on top; the range turns upright, so pointer, touch and
+   keys still work), light or accent labels, a soft shadow (Style) */
+.builder-ba-down .ba-slider__img--before { clip-path: inset(0 0 calc(100% - var(--ba-position, 50%)) 0); }
+.builder-ba-down .ba-slider__range { writing-mode: vertical-lr; cursor: ns-resize; touch-action: pan-x; }
+.builder-ba-down .ba-slider__range::-webkit-slider-thumb { width: 100vw; height: 1px; }
+.builder-ba-down .ba-slider__range::-moz-range-thumb { width: 100vw; height: 1px; }
+.builder-ba-down .builder-ba-bar { top: var(--ba-position, 50%); bottom: auto; left: 0; right: 0; width: auto; height: 2px; translate: 0 -50%; }
+.builder-ba-down .builder-ba-knob i { rotate: 90deg; }
+.builder-ba-down.builder-ba-line .builder-ba-knob { width: 3rem; height: 0.25rem; }
+.builder-ba-down .ba-slider__label--after { top: auto; bottom: 1rem; left: 1rem; right: auto; }
+.builder-ba-down.builder-ba-labels-bottom .ba-slider__label--before { top: 1rem; bottom: auto; }
+.builder-ba-lbl-light .builder-ba-label { background-color: color-mix(in srgb, var(--on-dark) 90%, transparent); color: var(--surface-dark); }
+.builder-ba-lbl-accent .builder-ba-label { background-color: var(--primary); color: var(--on-primary); }
+.builder-ba-shadow .ba-slider { box-shadow: var(--shadow-float); }

@@ -1803,6 +1803,40 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "up-down",
+                "label": "Up and down",
+                "description": "Before on top, after below; slide the line up and down.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "baLabels": "top",
+                            "baKnob": "round",
+                            "baHandle": "",
+                            "radius": "card",
+                            "baDirection": "down",
+                            "baShadow": "soft"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "light-labels",
+                "label": "Light labels, shadow",
+                "description": "Light labels at the bottom, a slim line and a soft shadow.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "baLabels": "bottom",
+                            "baKnob": "line",
+                            "baHandle": "",
+                            "radius": "card",
+                            "baLabelLook": "light",
+                            "baShadow": "soft"
+                        }
+                    }
+                }
             }
         ],
         "elVideo": [

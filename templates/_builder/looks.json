@@ -466,6 +466,80 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "photo",
+                "label": "Photo border",
+                "description": "A light border and soft shadow, like a printed photo.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "width": "full",
+                            "radius": "card",
+                            "imgShape": "none",
+                            "imgFit": "cover",
+                            "imgClick": "link",
+                            "imgCaption": "below",
+                            "imFrame": "photo"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "offset",
+                "label": "Accent block behind",
+                "description": "An accent block peeks out behind the picture.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "width": "full",
+                            "radius": "card",
+                            "imgShape": "none",
+                            "imgFit": "cover",
+                            "imgClick": "link",
+                            "imgCaption": "below",
+                            "imFrame": "offset"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "duotone",
+                "label": "Brand colour",
+                "description": "The picture in the primary colour; zooms in slowly on hover.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "width": "full",
+                            "radius": "card",
+                            "imgShape": "none",
+                            "imgFit": "cover",
+                            "imgClick": "link",
+                            "imgCaption": "below",
+                            "imTint": "duotone",
+                            "imZoom": "zoom"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "hover-zoom",
+                "label": "Shadow and zoom",
+                "description": "A soft shadow; the picture zooms in slowly on hover.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "width": "full",
+                            "radius": "card",
+                            "imgShape": "none",
+                            "imgFit": "cover",
+                            "imgClick": "link",
+                            "imgCaption": "below",
+                            "imFrame": "shadow",
+                            "imZoom": "zoom"
+                        }
+                    }
+                }
             }
         ],
         "elIcon": [

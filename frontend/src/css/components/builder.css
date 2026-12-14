@@ -1747,3 +1747,25 @@
   .builder-bt-lift .tw-btn:hover, .builder-bt-grow .tw-btn:hover { transform: none; }
   .builder-bt-shine .tw-btn:hover::after { transition: none; }
 }
+
+/* Image (elImage): a soft shadow, a photo border or an accent block behind; grey, in the primary colour
+   (duotone) or a little darker; a slow zoom on hover (Style). The picture sits in .builder-im-box. */
+.builder-im-box > img { transition: transform 0.6s var(--ease-out-soft), filter 0.3s; }
+.builder-im-shadow .builder-im-box { box-shadow: var(--shadow-float); }
+.builder-im-photo .builder-im-box { padding: 0.625rem; background-color: var(--on-dark); box-shadow: var(--shadow-float); }
+.builder-im-photo .builder-im-box > img { border-radius: calc(var(--radius-card) * 0.6); }
+.builder-im-offset { margin: 0 1rem 1rem 0; }
+.builder-im-offset .builder-im-box { overflow: visible; box-shadow: 1rem 1rem 0 color-mix(in srgb, var(--accent) 28%, transparent); }
+.builder-im-offset.builder-im-zoom .builder-im-box { overflow: hidden; }
+.builder-im-grey .builder-im-box > img { filter: grayscale(1); }
+.builder-im-duotone .builder-im-box > img { filter: grayscale(1) contrast(1.1); }
+.builder-im-duotone .builder-im-box::after { content: ""; position: absolute; inset: 0; background-color: var(--primary); mix-blend-mode: color; pointer-events: none; }
+.builder-im-darker .builder-im-box::after { content: ""; position: absolute; inset: 0; background-color: color-mix(in srgb, var(--surface-dark) 30%, transparent); pointer-events: none; }
+.builder-im-zoom:hover .builder-im-box > img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .builder-im-box > img { transition: none; }
+  .builder-im-zoom:hover .builder-im-box > img { transform: none; }
+}
+/* The Image corners (Style: Corners) reach the picture through its <picture> wrapper */
+.builder-img-figure picture { border-radius: inherit; }
+[data-theme="dark"] .builder-im-offset:not([data-theme="dark"] [data-theme="light"] *) .builder-im-box { box-shadow: 1rem 1rem 0 color-mix(in srgb, var(--accent) 55%, transparent); }

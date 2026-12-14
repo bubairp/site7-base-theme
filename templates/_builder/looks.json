@@ -3052,6 +3052,89 @@
                     }
                 }
             }
+        ],
+        "elMap": [
+            {
+                "key": "plain",
+                "label": "Just the map",
+                "description": "The map alone, loading on a click.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "mapZoom": "area"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "card-over",
+                "label": "Card over the map",
+                "description": "A place card with directions sits on the map.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "mapZoom": "area",
+                            "mapCard": "over",
+                            "mapShape": "wide"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "card-side",
+                "label": "Card beside the map",
+                "description": "The map with the place card next to it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "mapZoom": "street",
+                            "mapCard": "side"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "grey-below",
+                "label": "Grey, card below",
+                "description": "A quiet grey map with the place details under it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "mapZoom": "area",
+                            "mapCard": "below",
+                            "mapTint": "grey"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark map",
+                "description": "A dark map with a card on it, for dark sections.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "mapZoom": "area",
+                            "mapCard": "over",
+                            "mapTint": "dark"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "square",
+                "label": "Square",
+                "description": "A square map, good for a narrow column.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "mapZoom": "street",
+                            "mapShape": "square",
+                            "mapCard": "below"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

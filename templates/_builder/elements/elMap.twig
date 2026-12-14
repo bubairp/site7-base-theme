@@ -2,7 +2,8 @@
 	Map: Google's map of an address, or of a pasted embed code (as the Map section: your own pins or a saved
 	map; only its https address is used, in this element's own iframe). By default it loads on a click, so
 	it costs nothing on page load; Style "Map loads" can load it with the page. How close and road or
-	satellite apply to an address.
+	satellite apply to an address. Style can also set its shape, a grey or dark map, and a place card (its
+	Place name, the address, a Note and a Get directions link) over, below or beside it.
 #}
 {% set address = (el.mapAddress ?? '')|trim %}
 {% set code = (el.shortDescription ?? '')|trim %}
@@ -23,7 +24,16 @@
 	{% set src = embed ?: 'https://www.google.com/maps?q=' ~ address|url_encode ~ extra ~ '&output=embed' %}
 	{% set title = address ?: 'Map'|t %}
 	{% set auto = style.get('desktop', 'mapLoad') == 'page' %}
-	<div class="relative overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }} {{ style.has('height') ? 'h-full' : 'aspect-[4/3] md:aspect-video' }} bg-surface-alt" x-data="{ on: {{ auto ? 'true' : 'false' }} }">
+	{# Shape (unless Style sets a height), a place card over, below or beside it, a grey or dark map #}
+	{% set fixed = style.has('height') %}
+	{% set shape = {'wide': 'aspect-video md:aspect-[21/9]', 'square': 'aspect-square', 'tall': 'aspect-[3/4]'}[style.get('desktop', 'mapShape')] ?? 'aspect-[4/3] md:aspect-video' %}
+	{% set card = style.get('desktop', 'mapCard') ?: 'none' %}
+	{% set name = (el.heading ?? '')|trim %}
+	{% set note = (el.label ?? '')|trim %}
+	{% set card = card != 'none' and (name or address or note) ? card : 'none' %}
+	{% set tint = style.get('desktop', 'mapTint') %}
+	<div class="builder-map builder-map-card-{{ card }}{{ tint and tint != 'none' ? ' builder-map-tint-' ~ tint }}{{ fixed ? ' builder-map-fixed' }}">
+	<div class="builder-map-frame relative overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }} {{ fixed ? 'h-full' : shape }} bg-surface-alt" data-theme="light" x-data="{ on: {{ auto ? 'true' : 'false' }} }">
 		{% if auto %}
 			<iframe src="{{ src }}" class="absolute inset-0 h-full w-full border-0" title="{{ title }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 		{% else %}
@@ -36,5 +46,21 @@
 				<iframe src="{{ src }}" class="absolute inset-0 h-full w-full border-0" title="{{ title }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 			</template>
 		{% endif %}
+	</div>
+	{% if card != 'none' %}
+		<div class="builder-map-card"{% if card == 'over' %} data-theme="light"{% endif %}>
+			<i class="ti ti-map-pin builder-map-card-pin" aria-hidden="true"></i>
+			<div class="min-w-0">
+				<p class="builder-map-name">{{ name ?: address ?: 'Find us'|t }}</p>
+				{% if name and address %}<p class="builder-map-address">{{ address }}</p>{% endif %}
+				{% if note %}<p class="builder-map-note">{{ note }}</p>{% endif %}
+				{% if address %}
+					<a class="tw-btn tw-btn-primary tw-btn-sm builder-map-go" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ address|url_encode }}" target="_blank" rel="noopener">
+						<i class="ti ti-route" aria-hidden="true"></i>{{ 'Get directions'|t }}<span class="sr-only"> ({{ 'opens in a new tab'|t }})</span>
+					</a>
+				{% endif %}
+			</div>
+		</div>
+	{% endif %}
 	</div>
 {% endif %}

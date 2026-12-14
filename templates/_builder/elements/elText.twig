@@ -1,13 +1,13 @@
 {#
 	Text: rich text. Style can set it in two or three columns (one on narrow places), make the first paragraph a
 	larger lead or start it with a drop cap, show quotes as a card or centred, lists with ticks or dashes, and
-	keep lines to a readable width.
+	keep lines to a readable width, and make it quieter in the theme's muted colour (light on a dark section).
 #}
 {% import '_macros/pagestudio' as ps %}
 {# In a Custom Card (fill): the item's part (its short text, date…) instead of its own text #}
 {% set fill = fill ?? null %}
 {% set tx = [] %}
-{% for key, skip in {'txColumns': '1', 'txFirst': 'none', 'txQuote': 'theme', 'txLists': 'theme', 'txWidth': 'full'} %}
+{% for key, skip in {'txColumns': '1', 'txFirst': 'none', 'txQuote': 'theme', 'txLists': 'theme', 'txWidth': 'full', 'txTone': 'normal'} %}
 	{% set v = style.get('desktop', key) %}
 	{% if v and v != skip %}{% set tx = tx|merge(['builder-tx-' ~ (key == 'txColumns' ? 'cols-' : '') ~ v]) %}{% endif %}
 {% endfor %}

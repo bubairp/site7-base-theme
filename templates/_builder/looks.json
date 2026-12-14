@@ -147,7 +147,7 @@
                     "builderStyle": {
                         "desktop": {
                             "textSize": "sm",
-                            "color": "muted"
+                            "txTone": "muted"
                         }
                     }
                 }

@@ -1798,3 +1798,5 @@
 .builder-vid-pulse .builder-vid-btn { animation: builder-vid-pulse 2s ease-out infinite; }
 .builder-vid-shadow .builder-vid { box-shadow: var(--shadow-float); }
 @media (prefers-reduced-motion: reduce) { .builder-vid-pulse .builder-vid-btn { animation: none; } }
+/* Text, Style "Tone: Quieter": the theme muted colour, which turns light on a dark section; links keep theirs */
+.builder-tx-muted { color: var(--color-muted); }

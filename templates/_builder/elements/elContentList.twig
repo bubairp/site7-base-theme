@@ -84,7 +84,7 @@
 
 {% set state = builderListState(el) %}
 {% set items = state.items %}
-{% set active = state.cat != '' or state.q != '' %}
+{% set active = state.cat != '' or (state.tag ?? '') != '' or state.q != '' %}
 {% if items|length or active %}
 	{% set layout = style.get('desktop', 'clLayout') ?: 'grid' %}
 	{% set per = (style.get('desktop', 'clPerRow') ?: '3') + 0 %}
@@ -107,9 +107,13 @@
 	} %}
 	{% set gap = style.get('desktop', 'clGap') ?: 'normal' %}
 
-	{# More pages, a category filter, a search box (Content), how they look (Style): links that work without the
-	   script (this element's own URL params); builder-list.js swaps or adds the cards in place #}
-	{% set filter = state.filter == 'category' and state.cats|length > 0 %}
+	{# More pages, a category and / or a tag filter, a search box (Content), how they look (Style): links that work
+	   without the script (this element's own URL params); builder-list.js swaps or adds the cards in place #}
+	{% set groups = [
+		{ key: 'cat', items: state.cats, label: 'Category'|t, nav: 'Filter by category'|t },
+		{ key: 'tag', items: state.tags ?? [], label: 'Tag'|t, nav: 'Filter by tag'|t },
+	]|filter(g => g.items|length > 0) %}
+	{% set filter = state.filter != 'none' and groups|length > 0 %}
 	{% set paging = layout == 'slider' and state.paging != 'numbers' ? 'none' : state.paging %}
 	{% set pager = {
 		look: style.get('desktop', 'clPagerLook') ?: 'boxed',
@@ -123,25 +127,33 @@
 			<div class="builder-cl-bar builder-cl-bar-{{ bar }}">
 				{% if filter %}
 					{% set look = style.get('desktop', 'clFilterLook') ?: 'pills' %}
+					{% set chosen = { cat: state.cat, tag: state.tag ?? '' } %}
 					{% if look == 'dropdown' %}
+						{# One form, a select for each: choosing one keeps the other (and the search) #}
 						<form class="builder-cl-select-form" method="get" data-cl-form>
-							<label class="sr-only" for="{{ name }}-cat">{{ 'Category'|t }}</label>
-							<select id="{{ name }}-cat" name="{{ name }}-cat" class="builder-cl-select" data-cl-select>
-								<option value="">{{ 'All'|t }}</option>
-								{% for slug, title in state.cats %}
-									<option value="{{ slug }}"{% if slug == state.cat %} selected{% endif %}>{{ title }}</option>
-								{% endfor %}
-							</select>
+							{% for g in groups %}
+								<label class="sr-only" for="{{ name }}-{{ g.key }}">{{ g.label }}</label>
+								<select id="{{ name }}-{{ g.key }}" name="{{ name }}-{{ g.key }}" class="builder-cl-select" data-cl-select>
+									<option value="">{{ groups|length > 1 ? 'All {label}'|t('site', { label: g.label|lower }) : 'All'|t }}</option>
+									{% for slug, title in g.items %}
+										<option value="{{ slug }}"{% if slug == chosen[g.key] %} selected{% endif %}>{{ title }}</option>
+									{% endfor %}
+								</select>
+							{% endfor %}
 							{% if state.q %}<input type="hidden" name="{{ name }}-q" value="{{ state.q }}">{% endif %}
 							<noscript><button type="submit" class="tw-btn tw-btn-outline-primary tw-btn-sm">{{ 'Show'|t }}</button></noscript>
 						</form>
 					{% else %}
-						<nav class="builder-cl-filter builder-cl-filter-{{ look }}" aria-label="{{ 'Filter by category'|t }}">
-							<a href="{{ builderListLink(state, { cat: '', page: 1 }) }}" class="builder-cl-chip" data-cl-nav{% if state.cat == '' %} aria-current="true"{% endif %}>{{ 'All'|t }}</a>
-							{% for slug, title in state.cats %}
-								<a href="{{ builderListLink(state, { cat: slug, page: 1 }) }}" class="builder-cl-chip" data-cl-nav{% if slug == state.cat %} aria-current="true"{% endif %}>{{ title }}</a>
+						<div class="builder-cl-filters">
+							{% for g in groups %}
+								<nav class="builder-cl-filter builder-cl-filter-{{ look }}{{ g.key == 'tag' ? ' builder-cl-filter-tags' }}" aria-label="{{ g.nav }}">
+									<a href="{{ builderListLink(state, { (g.key): '', page: 1 }) }}" class="builder-cl-chip" data-cl-nav{% if chosen[g.key] == '' %} aria-current="true"{% endif %}>{{ groups|length > 1 and g.key == 'tag' ? 'All tags'|t : 'All'|t }}</a>
+									{% for slug, title in g.items %}
+										<a href="{{ builderListLink(state, { (g.key): slug, page: 1 }) }}" class="builder-cl-chip" data-cl-nav{% if slug == chosen[g.key] %} aria-current="true"{% endif %}>{% if g.key == 'tag' %}<span aria-hidden="true">#</span>{% endif %}{{ title }}</a>
+									{% endfor %}
+								</nav>
 							{% endfor %}
-						</nav>
+						</div>
 					{% endif %}
 				{% endif %}
 				{% if state.search %}
@@ -149,6 +161,7 @@
 						<label class="sr-only" for="{{ name }}-q">{{ 'Search'|t }}</label>
 						<input type="search" id="{{ name }}-q" name="{{ name }}-q" value="{{ state.q }}" placeholder="{{ 'Search…'|t }}" class="builder-cl-search-input" maxlength="80">
 						{% if state.cat %}<input type="hidden" name="{{ name }}-cat" value="{{ state.cat }}">{% endif %}
+						{% if state.tag ?? '' %}<input type="hidden" name="{{ name }}-tag" value="{{ state.tag }}">{% endif %}
 						<button type="submit" class="builder-cl-search-btn" aria-label="{{ 'Search'|t }}"><i class="ti ti-search" aria-hidden="true"></i></button>
 					</form>
 				{% endif %}
@@ -167,8 +180,8 @@
 		{% endif %}
 		{% if not items|length %}
 			<div class="builder-cl-empty">
-				<p>{% if state.q %}{{ 'Nothing found for “{q}”.'|t('site', { q: state.q }) }}{% elseif state.cat %}{{ 'Nothing in this category yet.'|t }}{% else %}{{ 'Nothing here yet.'|t }}{% endif %}</p>
-				<a href="{{ builderListLink(state, { cat: '', q: '', page: 1 }) }}" class="builder-cl-clear" data-cl-nav>{{ 'Show all'|t }}</a>
+				<p>{% if state.q %}{{ 'Nothing found for “{q}”.'|t('site', { q: state.q }) }}{% elseif state.cat or state.tag ?? '' %}{{ 'Nothing here with this choice yet.'|t }}{% else %}{{ 'Nothing here yet.'|t }}{% endif %}</p>
+				<a href="{{ builderListLink(state, { cat: '', tag: '', q: '', page: 1 }) }}" class="builder-cl-clear" data-cl-nav>{{ 'Show all'|t }}</a>
 			</div>
 		{% elseif layout == 'slider' and items|length > 1 %}
 			{% set id = 'builder-cl-' ~ el.id %}

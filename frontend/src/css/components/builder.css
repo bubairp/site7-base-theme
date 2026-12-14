@@ -2003,3 +2003,9 @@
 .builder-ci-social { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .builder-ci-social a { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-line); border-radius: 9999px; font-size: 1.25rem; color: var(--color-body); text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
 .builder-ci-social a:hover { background-color: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+
+/* Content List: a category and a tag filter together, the tags on their own line, a little smaller */
+.builder-cl-filters { display: flex; flex-direction: column; gap: 0.625rem; }
+.builder-cl-filter-tags .builder-cl-chip { font-size: 0.8125rem; }
+.builder-cl-filter-tags .builder-cl-chip span { opacity: 0.55; }
+.builder-cl-select-form { flex-wrap: wrap; }

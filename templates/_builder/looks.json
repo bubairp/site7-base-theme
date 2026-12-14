@@ -503,6 +503,87 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "beside",
+                "label": "Icon beside",
+                "description": "A rounded-square icon on the left of the words, no box, a “Learn more” link.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bxPosition": "left",
+                            "bxIconShape": "rounded",
+                            "bxIconSize": "md",
+                            "bxLink": "more"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "bordered",
+                "label": "Bordered, lifts",
+                "description": "A thin border, the whole box opens the link and lifts when pointed at.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "borderWidth": "thin",
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md",
+                            "bxIconShape": "circle",
+                            "bxLink": "card",
+                            "hover": "lift"
+                        },
+                        "mobile": {
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "big-icon",
+                "label": "Big icon, centred",
+                "description": "A large plain icon above centred words and a button.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "align": "center",
+                            "bxIconShape": "plain",
+                            "bxIconSize": "lg",
+                            "bxLink": "button"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark card",
+                "description": "Light words on a dark box with a round icon.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "surfaceDark",
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md",
+                            "bxIconShape": "circle",
+                            "bxLink": "more"
+                        },
+                        "mobile": {
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
+                        }
+                    }
+                }
             }
         ],
         "elImageBox": [
@@ -531,6 +612,67 @@
                     "builderStyle": {
                         "desktop": {
                             "align": "center"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "overlay",
+                "label": "Words on the picture",
+                "description": "The picture fills the box, the words over it at the bottom; the whole box opens the link.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bxPosition": "behind",
+                            "bxLink": "card"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "beside",
+                "label": "Picture beside",
+                "description": "A square picture on the left of the words, a “Learn more” link.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bxPosition": "left",
+                            "bxRatio": "square",
+                            "bxLink": "more"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "round",
+                "label": "Round picture, centred",
+                "description": "A round picture (a person, a product) above centred words.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "align": "center",
+                            "bxRatio": "round",
+                            "bxLink": "title"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "bordered",
+                "label": "Bordered with a button",
+                "description": "A wide picture in a bordered box, a button under the words, lifts when pointed at.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "borderWidth": "thin",
+                            "radius": "card",
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm",
+                            "bxRatio": "wide",
+                            "bxLink": "button",
+                            "hover": "lift"
                         }
                     }
                 }

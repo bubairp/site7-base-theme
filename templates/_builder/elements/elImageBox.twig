@@ -1,23 +1,28 @@
+{#
+	A picture with a heading, text and a link. Style (Element, builder.css .builder-bx-*): where the picture
+	goes (above, left, right, or behind the words), its shape (or round), and how the link shows
+	(_builder/parts/box-text). Beside the words only when the box is wide enough.
+#}
 {% import '_macros/images' as images %}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
 {% set image = el.image.one() %}
 {% set link = el.linkUrl ?? null %}
 {% set linked = link and link.url %}
-<div class="flex flex-col gap-3">
-	{% if image %}
-		<figure class="m-0 overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }}"{{ ps.field(el, 'image') }}>
-			{% if linked %}<a {{ b.linkAttrs(link) }} class="block" tabindex="-1" aria-hidden="true">{% endif %}
-			{{ images.singleImg(image, 800, { ratio: 4 / 3 }, 'block h-auto w-full object-cover') }}
-			{% if linked %}</a>{% endif %}
-		</figure>
-	{% endif %}
-	{% if el.heading ?? null %}
-		<h3 class="m-0 text-xl"{{ ps.field(el, 'heading') }}>
-			{%- if linked %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ el.heading }}</a>{% else %}{{ el.heading }}{% endif -%}
-		</h3>
-	{% endif %}
-	{% if el.editorFull|length %}
-		<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"{{ ps.field(el, 'editorFull') }}>{{ el.editorFull|raw }}</div>
-	{% endif %}
+{% set pos = style.get('desktop', 'bxPosition') ?: 'top' %}
+{% set mode = style.get('desktop', 'bxLink') ?: 'title' %}
+{% set shape = style.get('desktop', 'bxRatio') ?: 'landscape' %}
+{% set ratio = { 'wide': 16 / 9, 'square': 1, 'round': 1, 'portrait': 3 / 4 }[shape] ?? (4 / 3) %}
+{% set behind = pos == 'behind' and image %}
+<div class="builder-bx builder-bx-pos-{{ behind ? 'behind' : (pos in ['left', 'right'] ? pos : 'top') }} builder-bx-link-{{ mode }} builder-bx-shape-{{ shape }}"{% if behind %} data-theme="dark"{% endif %}>
+	<div class="builder-bx-inner flex flex-col gap-4">
+		{% if image %}
+			<figure class="builder-bx-media m-0 overflow-hidden {{ style.has('radius') ? 'rounded-[inherit]' : 'rounded-[var(--radius-card)]' }}"{{ ps.field(el, 'image') }}>
+				{% if linked and mode == 'title' and not behind %}<a {{ b.linkAttrs(link) }} class="block" tabindex="-1" aria-hidden="true">{% endif %}
+				{{ images.singleImg(image, behind ? 1000 : 800, behind ? {} : { ratio: ratio }, 'block h-auto w-full object-cover') }}
+				{% if linked and mode == 'title' and not behind %}</a>{% endif %}
+			</figure>
+		{% endif %}
+		{% include '_builder/parts/box-text' with { el: el, mode: mode } only %}
+	</div>
 </div>

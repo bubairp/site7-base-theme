@@ -1,0 +1,26 @@
+{#
+	Icon Box and Image Box: their heading, text and link, the link shown as Style → Link says
+	(bxLink: on the heading, a "Learn more" link, a button, or the whole box; the heading's link
+	covers the box then, so all of it opens it).
+	el: the element; mode: the link's look.
+#}
+{% import '_builder/macros' as b %}
+{% import '_macros/pagestudio' as ps %}
+{% set link = el.linkUrl ?? null %}
+{% set linked = link and link.url %}
+{% set label = linked ? ((link.getLabel(true) ?? '')|trim ?: 'Learn more'|t) : '' %}
+<div class="builder-bx-text flex min-w-0 flex-col gap-3">
+	{% if el.heading ?? null %}
+		<h3 class="m-0 text-xl"{{ ps.field(el, 'heading') }}>
+			{%- if linked and mode in ['title', 'card'] %}<a {{ b.linkAttrs(link) }} class="builder-bx-title-link text-inherit no-underline{{ mode == 'title' ? ' hover:underline' }}">{{ el.heading }}</a>{% else %}{{ el.heading }}{% endif -%}
+		</h3>
+	{% endif %}
+	{% if el.editorFull|length %}
+		<div class="tw-rich-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"{{ ps.field(el, 'editorFull') }}>{{ el.editorFull|raw }}</div>
+	{% endif %}
+	{% if linked and mode == 'more' %}
+		<p class="m-0"><a {{ b.linkAttrs(link) }} class="builder-bx-more">{{ label }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
+	{% elseif linked and mode == 'button' %}
+		<p class="m-0 pt-1"><a {{ b.linkAttrs(link) }} class="tw-btn tw-btn-primary tw-btn-sm">{{ label }}</a></p>
+	{% endif %}
+</div>

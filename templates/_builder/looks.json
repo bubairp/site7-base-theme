@@ -2327,6 +2327,104 @@
                     }
                 }
             }
+        ],
+        "elRating": [
+            {
+                "key": "stars",
+                "label": "Stars",
+                "description": "Stars in a line with the label beside them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rtLayout": "inline",
+                            "rtNumber": "none",
+                            "rtSize": "md",
+                            "rtEmpty": "outline",
+                            "rtLabel": "beside"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "number",
+                "label": "Stars and number",
+                "description": "The number first, then the stars, the label beside.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rtLayout": "inline",
+                            "rtNumber": "value",
+                            "rtSize": "md",
+                            "rtEmpty": "faded",
+                            "rtLabel": "beside"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "score",
+                "label": "Score",
+                "description": "A large 4.8/5 over the stars and the label under, for a reviews summary.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rtLayout": "score",
+                            "rtNumber": "outof",
+                            "rtSize": "md",
+                            "rtEmpty": "faded",
+                            "rtLabel": "under"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "badge",
+                "label": "Badge",
+                "description": "A small pill with the number, the stars and the label, for a hero or a card.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rtLayout": "badge",
+                            "rtNumber": "value",
+                            "rtSize": "sm",
+                            "rtEmpty": "faded",
+                            "rtLabel": "beside"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "large",
+                "label": "Large stars",
+                "description": "Large stars with the label under them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rtLayout": "inline",
+                            "rtNumber": "none",
+                            "rtSize": "xl",
+                            "rtEmpty": "faded",
+                            "rtLabel": "under"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "small",
+                "label": "Small",
+                "description": "Small stars and number in a line, for under a heading.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rtLayout": "inline",
+                            "rtNumber": "outof",
+                            "rtSize": "sm",
+                            "rtEmpty": "outline",
+                            "rtLabel": "beside"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

@@ -1420,3 +1420,28 @@
   .builder-tb-small-stack tbody tr > :first-child::before { content: none; }
   .builder-tb-small-stack tbody tr:nth-child(even) { background: none; }
 }
+
+/* Star Rating (elRating): in a line, a score (a large number over the stars) or a badge (a pill); the number;
+   empty stars as an outline or faded; the label beside or under (Style). */
+.builder-rt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.text-center .builder-rt, .builder-rt.text-center { justify-content: center; }
+.text-right .builder-rt { justify-content: flex-end; }
+.builder-rt-num { font-weight: 700; line-height: 1; color: var(--color-strong); font-variant-numeric: tabular-nums; }
+.builder-rt-of { font-weight: 500; opacity: 0.55; font-size: 0.6em; margin-left: 0.1em; }
+.builder-rt-inline .builder-rt-num { font-size: 1.25rem; }
+.builder-rt-inline.builder-rt-size-sm .builder-rt-num { font-size: 1rem; }
+.builder-rt-inline:is(.builder-rt-size-lg, .builder-rt-size-xl) .builder-rt-num { font-size: 1.75rem; }
+.builder-rt-label-under:not(.builder-rt-score) .builder-rt-label { flex-basis: 100%; }
+/* A score: the number, the stars and the label one under another */
+.builder-rt-score { flex-direction: column; align-items: flex-start; gap: 0.375rem; }
+.text-center .builder-rt-score { align-items: center; }
+.text-right .builder-rt-score { align-items: flex-end; }
+.builder-rt-score .builder-rt-num { font-size: 3rem; letter-spacing: -0.02em; }
+.builder-rt-score.builder-rt-size-sm .builder-rt-num { font-size: 2.25rem; }
+.builder-rt-score:is(.builder-rt-size-lg, .builder-rt-size-xl) .builder-rt-num { font-size: 4rem; }
+/* A badge */
+.builder-rt-badge { display: inline-flex; gap: 0.375rem; padding: 0.375rem 0.875rem; border-radius: 999px; background: color-mix(in srgb, var(--color-strong) 7%, transparent); }
+.builder-rt-badge .builder-rt-num { font-size: 1rem; }
+.builder-rt-badge .builder-rt-label { flex-basis: auto !important; }
+/* Empty stars */
+.builder-rt-empty-faded .builder-icon svg[fill="none"] { fill: currentColor; stroke: none; opacity: 0.22; }

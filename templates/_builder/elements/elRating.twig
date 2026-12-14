@@ -1,8 +1,22 @@
+{#
+	Stars for a rating out of 5 (halves too) and a label. Style (Element, builder.css .builder-rt-*): in a line, as a
+	score (a large number over the stars) or as a badge (a pill); the number (none, 4.5, 4.5/5); the stars' size;
+	empty stars as an outline or faded; the label beside or under.
+#}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
-<div class="flex flex-wrap items-center gap-2">
-	{{ b.stars(el.rating, style.has('textSize') ? '' : 'text-2xl') }}
+{% set r = max(0, min(5, el.rating ?? 0)) %}
+{% set layout = style.get('desktop', 'rtLayout') ?: 'inline' %}
+{% set number = style.get('desktop', 'rtNumber') ?: (layout == 'inline' ? 'none' : 'value') %}
+{% set size = style.get('desktop', 'rtSize') ?: 'md' %}
+{% set sizes = {sm: 'text-base', md: 'text-2xl', lg: 'text-3xl', xl: 'text-4xl'} %}
+{% set shown = r|number_format(1) %}
+<div class="builder-rt builder-rt-{{ layout }} builder-rt-empty-{{ style.get('desktop', 'rtEmpty') ?: 'outline' }} builder-rt-label-{{ style.get('desktop', 'rtLabel') ?: 'beside' }} builder-rt-size-{{ size }}">
+	{% if number != 'none' %}
+		<span class="builder-rt-num" aria-hidden="true">{{ shown }}{% if number == 'outof' %}<span class="builder-rt-of">/5</span>{% endif %}</span>
+	{% endif %}
+	{{ b.stars(r, style.has('textSize') ? '' : (layout == 'badge' ? 'text-base' : sizes[size] ?? 'text-2xl')) }}
 	{% if el.label ?? null %}
-		<span class="text-sm text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
+		<span class="builder-rt-label text-sm text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>
 	{% endif %}
 </div>

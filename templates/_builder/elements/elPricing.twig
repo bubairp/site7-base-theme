@@ -1,31 +1,50 @@
+{#
+	A price card: plan, ribbon, price (an old price struck through), per, a short description, features (one with
+	the icon "x" is not included: dimmed and struck through) and a button. Style (Element, builder.css .builder-prc-*):
+	the card (bordered, soft, dark, raised, nothing), text left or centred, the price's size, how features are
+	marked, the button's width, the ribbon (a pill on top, a corner tag, a bar), and how a highlighted plan stands
+	out (accent border, filled with the accent, a little larger). With no card it takes the section's light or dark.
+#}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
 {% set hl = el.builderHighlight ?? false %}
 {% set link = el.linkUrl ?? null %}
 {% set features = (el.builderIconList ?? [])|filter(r => (r.text ?? '')|trim) %}
-<div class="relative flex h-full flex-col gap-5 rounded-[var(--radius-card)] border-2 border-solid bg-surface p-6 lg:p-8 {{ hl ? 'border-primary shadow-[var(--shadow-float)]' : 'border-line' }}" data-theme="light">
+{% set look = style.get('desktop', 'prcLook') ?: 'bordered' %}
+{% set mark = style.get('desktop', 'prcFeatures') ?: 'check' %}
+{% set ribbon = style.get('desktop', 'prcRibbon') ?: 'pill' %}
+{% set lift = hl ? (style.get('desktop', 'prcHighlight') ?: 'border') : '' %}
+{% set dark = look == 'dark' or lift == 'filled' %}
+{% set off = ['x', 'ti-x', 'ti ti-x', 'xmark', 'close'] %}
+<div class="builder-prc builder-prc-{{ look }} builder-prc-marks-{{ mark }} builder-prc-ribbon-{{ ribbon }}{{ hl ? ' builder-prc-hl builder-prc-hl-' ~ lift }}{{ style.get('desktop', 'prcAlign') == 'center' ? ' builder-prc-center' }} builder-prc-price-{{ style.get('desktop', 'prcPriceSize') ?: 'md' }} relative flex h-full flex-col gap-5"{% if dark or look != 'none' %} data-theme="{{ dark ? 'dark' : 'light' }}"{% endif %}>
 	{% if el.badgeText ?? null %}
-		<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider text-on-primary"{{ ps.field(el, 'badgeText') }}>{{ el.badgeText }}</span>
+		<span class="builder-prc-ribbon"{{ ps.field(el, 'badgeText') }}>{{ el.badgeText }}</span>
 	{% endif %}
-	<div class="flex flex-col gap-2">
+	<div class="builder-prc-head flex flex-col gap-2">
 		<h3 class="m-0 text-xl"{{ ps.field(el, 'heading') }}>{{ el.heading }}</h3>
-		<div class="flex items-baseline gap-1">
-			<span class="builder-counter text-4xl font-semibold leading-none text-strong"{{ ps.field(el, 'price') }}>{{ el.price }}</span>
+		<div class="builder-prc-amount flex flex-wrap items-baseline gap-x-2 gap-y-1">
+			{% if el.oldPrice ?? null %}<s class="builder-prc-old"{{ ps.field(el, 'oldPrice') }}><span class="sr-only">{{ 'Was'|t }} </span>{{ el.oldPrice }}</s>{% endif %}
+			<span class="builder-prc-price builder-counter font-semibold leading-none text-strong"{{ ps.field(el, 'price') }}>{% if el.oldPrice ?? null %}<span class="sr-only">{{ 'Now'|t }} </span>{% endif %}{{ el.price }}</span>
 			{% if el.pricePeriod ?? null %}<span class="text-muted"{{ ps.field(el, 'pricePeriod') }}>{{ el.pricePeriod }}</span>{% endif %}
 		</div>
 		{% if el.priceNote ?? null %}<p class="m-0 text-sm text-muted"{{ ps.field(el, 'priceNote') }}>{{ b.lines(el.priceNote) }}</p>{% endif %}
 	</div>
 	{% if features|length %}
-		<ul class="m-0 flex list-none flex-col gap-2 p-0">
+		<ul class="builder-prc-features m-0 flex list-none flex-col gap-2 p-0">
 			{% for row in features %}
-				<li class="flex items-start gap-2">
-					<i class="builder-icon {{ b.icon(row.icon ?: 'check')|trim }} mt-[0.2em] shrink-0 text-primary" aria-hidden="true"></i>
-					<span>{{ row.text }}</span>
+				{% set no = (row.icon ?? '')|trim|lower in off %}
+				<li class="flex items-start gap-2{{ no ? ' builder-prc-no' }}">
+					{% if mark == 'check' %}
+						<i class="builder-icon {{ b.icon(no ? 'x' : (row.icon ?: 'check'))|trim }} mt-[0.2em] shrink-0 text-primary" aria-hidden="true"></i>
+					{% elseif mark == 'dot' %}
+						<span class="builder-prc-dot" aria-hidden="true"></span>
+					{% endif %}
+					<span>{% if no %}<span class="sr-only">{{ 'Not included:'|t }} </span>{% endif %}{{ row.text }}</span>
 				</li>
 			{% endfor %}
 		</ul>
 	{% endif %}
 	{% if link and link.url %}
-		<a {{ b.linkAttrs(link) }} class="tw-btn {{ hl ? 'tw-btn-primary' : 'tw-btn-outline' }} mt-auto w-full justify-center"><span{{ ps.field(el, 'linkUrl') }}>{{ link.label ?: link.url }}</span></a>
+		<a {{ b.linkAttrs(link) }} class="tw-btn {{ hl ? 'tw-btn-primary' : 'tw-btn-outline' }} mt-auto justify-center{{ style.get('desktop', 'prcButton') != 'auto' ? ' w-full' : (style.get('desktop', 'prcAlign') == 'center' ? ' self-center' : ' self-start') }}"><span{{ ps.field(el, 'linkUrl') }}>{{ link.label ?: link.url }}</span></a>
 	{% endif %}
 </div>

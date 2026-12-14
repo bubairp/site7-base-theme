@@ -1923,6 +1923,116 @@
                     }
                 }
             }
+        ],
+        "elPricing": [
+            {
+                "key": "bordered",
+                "label": "Bordered",
+                "description": "A card with a border, ticks before the features; a highlighted plan gets an accent border.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "bordered",
+                            "prcFeatures": "check",
+                            "prcRibbon": "pill",
+                            "prcHighlight": "border"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "centred",
+                "label": "Centred",
+                "description": "Everything centred on a soft panel, a large price, lines between the features.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "center",
+                            "prcPriceSize": "lg",
+                            "prcButton": "full",
+                            "prcLook": "soft",
+                            "prcFeatures": "lines",
+                            "prcRibbon": "pill",
+                            "prcHighlight": "border"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "filled",
+                "label": "Filled highlight",
+                "description": "Cards with a shadow; the highlighted plan is filled with the accent colour.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "raised",
+                            "prcFeatures": "check",
+                            "prcRibbon": "corner",
+                            "prcHighlight": "filled"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "larger",
+                "label": "Larger highlight",
+                "description": "Bordered cards; the highlighted plan is a little larger with a bar across its top.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "center",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "bordered",
+                            "prcFeatures": "check",
+                            "prcRibbon": "bar",
+                            "prcHighlight": "larger"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark",
+                "description": "A dark panel, dots before the features, a tag in the corner.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "dark",
+                            "prcFeatures": "dot",
+                            "prcRibbon": "corner",
+                            "prcHighlight": "border"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "minimal",
+                "label": "Minimal",
+                "description": "No card, a smaller price, lines between the features and a button of its own width.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "sm",
+                            "prcButton": "auto",
+                            "prcLook": "none",
+                            "prcFeatures": "lines",
+                            "prcRibbon": "corner",
+                            "prcHighlight": "border"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

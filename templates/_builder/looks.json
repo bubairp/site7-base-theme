@@ -2607,6 +2607,92 @@
                     }
                 }
             }
+        ],
+        "elAudio": [
+            {
+                "key": "card",
+                "label": "Track card",
+                "description": "A soft card: the cover beside the title, the artist and the site’s player.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "auBox": "soft",
+                            "auCover": "beside",
+                            "auPlayer": "own"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "bordered",
+                "label": "Bordered",
+                "description": "A bordered card with the cover beside.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "auBox": "bordered",
+                            "auCover": "beside",
+                            "auPlayer": "own"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark",
+                "description": "A dark card, for a podcast or a music section.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "auBox": "dark",
+                            "auCover": "beside",
+                            "auPlayer": "own"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "cover",
+                "label": "Large cover",
+                "description": "The cover large on top, the player under it, like an album.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "auBox": "soft",
+                            "auCover": "top",
+                            "auPlayer": "own"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "plain",
+                "label": "Just the player",
+                "description": "No card and no cover: the title and the site’s player.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "auBox": "none",
+                            "auCover": "none",
+                            "auPlayer": "own"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "browser",
+                "label": "Browser player",
+                "description": "A soft card with the browser’s own player.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "auBox": "soft",
+                            "auCover": "beside",
+                            "auPlayer": "browser"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

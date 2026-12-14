@@ -1818,6 +1818,111 @@
                     }
                 }
             }
+        ],
+        "elGallery": [
+            {
+                "key": "grid",
+                "label": "Grid",
+                "description": "Pictures of one shape in a grid, rounded, zoom when pointed at; click to see them large.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "galLayout": "grid",
+                            "galGap": "md",
+                            "galCorners": "rounded",
+                            "galHover": "zoom",
+                            "galCaption": "none",
+                            "galClick": "lightbox"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "masonry",
+                "label": "Masonry",
+                "description": "Each picture its own height, in columns, a shade and a magnifier when pointed at.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "galLayout": "masonry",
+                            "galGap": "md",
+                            "galCorners": "rounded",
+                            "galHover": "shade",
+                            "galCaption": "none",
+                            "galClick": "lightbox"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "collage",
+                "label": "Collage",
+                "description": "A large picture and four small ones, the large one alternating sides.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "galLayout": "collage",
+                            "galGap": "md",
+                            "galCorners": "rounded",
+                            "galHover": "shade",
+                            "galCaption": "none",
+                            "galClick": "lightbox"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "tight",
+                "label": "Tight grid",
+                "description": "No space between and square corners, like one mosaic.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "galLayout": "grid",
+                            "galGap": "none",
+                            "galCorners": "square",
+                            "galHover": "zoom",
+                            "galCaption": "none",
+                            "galClick": "lightbox"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "captions",
+                "label": "With captions",
+                "description": "A caption under each picture (its alt text or title), thumbnails in the large view.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "galLayout": "grid",
+                            "galGap": "lg",
+                            "galCorners": "rounded",
+                            "galHover": "zoom",
+                            "galCaption": "below",
+                            "galClick": "lightbox",
+                            "galThumbs": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "mono",
+                "label": "Grey until pointed at",
+                "description": "Grey pictures that turn to colour when pointed at, the caption over them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "galLayout": "grid",
+                            "galGap": "sm",
+                            "galCorners": "rounded",
+                            "galHover": "colour",
+                            "galCaption": "over",
+                            "galClick": "lightbox"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

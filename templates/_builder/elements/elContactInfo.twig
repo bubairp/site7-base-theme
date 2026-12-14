@@ -1,9 +1,11 @@
 {#
-	Contact Info: the address, phone, email and opening hours from Settings → General (the General entry), as the
-	Contact section shows them, so every page says the same. Content hides any of them. Style (Element, builder.css
+	Contact Info: the address, phone, email, opening hours and social links from Settings → General (the General
+	entry), as the Contact section shows them, so every page says the same. Content hides any of them (the social
+	links show only when switched on). Style (Element, builder.css
 	.builder-ci-*): in boxes side by side (how many in a row), in a list or on one line; each box (a soft panel, a
 	border, a shadow, nothing); the icons beside the title, in a circle or none.
 #}
+{% import '_macros/utils' as utils %}
 {% set general = craft.entries().section('general').type('general').one() %}
 {% if general %}
 	{% set layout = style.get('desktop', 'ciLayout') ?: 'boxes' %}
@@ -26,6 +28,10 @@
 	{% endif %}
 	{% if not (el.hideTiming ?? false) and timing|length %}
 		{% set parts = parts|merge([{ key: 'timing', icon: 'clock', title: 'Opening hours'|t }]) %}
+	{% endif %}
+	{% set social = (el.showSocial ?? false) and (general.socialMedia ?? null) ? general.socialMedia.all() : [] %}
+	{% if social|length %}
+		{% set parts = parts|merge([{ key: 'social', icon: 'share', title: 'Follow us'|t }]) %}
 	{% endif %}
 	{% if parts|length %}
 		{% set cols = {
@@ -58,6 +64,12 @@
 											{% endfor %}
 										</tbody>
 									</table>
+								{% case 'social' %}
+									<span class="builder-ci-social">
+										{% for link in social %}
+											<a href="{{ utils.externalUrl(link.linkUrl) }}" {{ utils.newTabAttrs(link.linkUrl, 'noopener') }} aria-label="{{ link.title }}" title="{{ link.title }}"><i class="{{ ('ti ti-brand-' ~ link.title|lower)|icon }}" aria-hidden="true"></i></a>
+										{% endfor %}
+									</span>
 							{% endswitch %}
 						</div>
 					</div>

@@ -1,0 +1,79 @@
+{#
+	The payment form a Pricing Table's btn-payment buttons open ($store.modal 'paymentModal'), as the Pricing and
+	compare block has it: the plan and amount, the buyer's name, email and phone, the payment method, and the
+	button payments.js handles (#confirmPaymentBtn). Once per page: elPricingTable registers it with a key.
+#}
+{% set gateways = craft.app.plugins.getPlugin('payment-gateway') ? craft.app.plugins.getPlugin('payment-gateway').registry.getEnabled() : [] %}
+<div x-data="smoothModal('paymentModal')" @keydown.escape.window="$store.modal.close()" x-show="$store.modal.active === 'paymentModal'" x-cloak class="tw-modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentModalLabel">
+	<div x-data="{
+		get planName() { return $store.modal.data.plan || 'Custom Plan'; },
+		get amount() { return parseFloat(($store.modal.data.amount || '').toString().replace(/[^0-9.]/g, '') || 0); },
+		get isFree() { return this.amount === 0; },
+		get amountStr() {
+			const symbols = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
+			const code = $store.modal.data.currency || 'INR';
+			return this.isFree ? 'Free' : ((symbols[code] || code) + ' ' + this.amount.toFixed(2));
+		}
+	}" x-effect="if ($store.modal.active === 'paymentModal') { $dispatch('payment-modal-hydrated', { amount: amount, plan: $store.modal.data.plan, currency: $store.modal.data.currency }) }" class="contents">
+		<div x-show="$store.modal.active === 'paymentModal'" x-transition.opacity.duration.300ms class="tw-modal__backdrop" aria-hidden="true"></div>
+		<div class="tw-modal__scroll-container">
+			<div class="tw-modal__dialog-wrapper">
+				<div class="tw-modal__dialog max-w-xl" @click.away="$store.modal.close()" x-show="$store.modal.active === 'paymentModal'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95 translate-y-4" x-transition:enter-end="opacity-100 scale-100 translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100 translate-y-0" x-transition:leave-end="opacity-0 scale-95 translate-y-4">
+					<div class="tw-modal__content overflow-hidden rounded-2xl border-0 bg-surface shadow-lg">
+						<div class="tw-modal__header border-0 pb-0">
+							<h5 class="tw-modal__title text-2xl font-bold" id="paymentModalLabel">{{ 'Complete Your Purchase'|t }}</h5>
+							<button @click="$store.modal.close()" type="button" class="tw-modal__close" aria-label="{{ 'Close'|t }}"><i class="ti ti-x text-xl" aria-hidden="true"></i></button>
+						</div>
+						<div class="tw-modal__body">
+							<div class="mb-6 flex items-end">
+								<div class="w-1/2">
+									<div class="mb-1 text-sm font-bold uppercase tracking-wider text-muted">{{ 'Selected Plan'|t }}</div>
+									<div class="text-2xl font-bold" x-text="planName"></div>
+								</div>
+								<div class="w-1/2 text-right">
+									<div class="mb-1 text-sm font-bold uppercase tracking-wider text-muted">{{ 'Total Amount'|t }}</div>
+									<div class="text-2xl font-bold text-accent" x-text="amountStr"></div>
+								</div>
+							</div>
+							<div class="mb-6">
+								<div class="mb-4 font-bold">{{ 'Your Details'|t }}</div>
+								{# The error under each field shows only once payments.js marks it .is-invalid #}
+								<div class="mb-4">
+									<label for="checkoutName" class="tw-form-label">{{ 'Full Name'|t }} <span class="text-danger" aria-hidden="true">*</span></label>
+									<input type="text" class="tw-form-control" id="checkoutName" name="checkoutName" required autocomplete="name" aria-describedby="checkoutNameError" placeholder="John Doe">
+									<div class="tw-form-error" id="checkoutNameError">{{ 'Please enter your full name.'|t }}</div>
+								</div>
+								<div class="mb-4">
+									<label for="checkoutEmail" class="tw-form-label">{{ 'Email Address'|t }} <span class="text-danger" aria-hidden="true">*</span></label>
+									<input type="email" class="tw-form-control" id="checkoutEmail" name="checkoutEmail" required autocomplete="email" aria-describedby="checkoutEmailError" placeholder="john@example.com">
+									<div class="tw-form-error" id="checkoutEmailError">{{ 'Please enter a valid email address.'|t }}</div>
+								</div>
+								<div class="mb-4">
+									<label for="checkoutPhone" class="tw-form-label">{{ 'Phone Number'|t }} <span class="text-danger" aria-hidden="true">*</span></label>
+									<input type="tel" class="tw-form-control" id="checkoutPhone" name="checkoutPhone" required autocomplete="tel" aria-describedby="checkoutPhoneError" placeholder="+91 98765 43210">
+									<div class="tw-form-error" id="checkoutPhoneError">{{ 'Please enter your phone number.'|t }}</div>
+								</div>
+							</div>
+							<div id="paymentGatewaySection" x-show="!isFree">
+								<div class="mb-4 font-bold">{{ 'Select Payment Method'|t }}</div>
+								<div class="payment-gateways-list grid gap-2">
+									{% for gateway in gateways %}
+										<label class="flex cursor-pointer items-center gap-3 rounded-[var(--radius-base)] border border-line bg-surface px-4 py-3 font-medium transition-colors has-checked:border-accent has-checked:bg-accent/5" for="gateway_{{ gateway.getHandle() }}">
+											<input class="tw-form-radio mt-0 shrink-0" type="radio" name="paymentGateway" id="gateway_{{ gateway.getHandle() }}" value="{{ gateway.getHandle() }}" {{ loop.first ? 'checked' }}>
+											<span>{{ gateway.getName() }}</span>
+										</label>
+									{% endfor %}
+								</div>
+								<p class="tw-form-error wf-error px-0" id="paymentGatewayError" role="alert"></p>
+							</div>
+							<div class="tw-modal__footer flex flex-col-reverse gap-3 border-0 bg-transparent pt-6 sm:flex-row sm:justify-end">
+								<button @click="$store.modal.close()" type="button" class="tw-btn tw-btn-secondary w-full sm:w-auto">{{ 'Cancel'|t }}</button>
+								<button type="button" class="tw-btn tw-btn-primary w-full sm:w-auto" id="confirmPaymentBtn" x-text="isFree ? '{{ 'Activate Free Plan'|t|e('js') }}' : '{{ 'Proceed to Pay'|t|e('js') }}'"></button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

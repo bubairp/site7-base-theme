@@ -51,6 +51,25 @@
 			{% if o.text and item.text %}
 				<p class="builder-cl-text"{% if item.entry %}{{ ps.field(item.entry, 'cardText') }}{% endif %}>{{ item.text }}</p>
 			{% endif %}
+			{# A section's own extras (modules\theme\ContentList): a case study's skills, a blog post's author, a
+			   product's price (struck through before a sale) and its rating #}
+			{% set parts = item.parts ?? {} %}
+			{% if o.meta and parts.tags ?? [] %}
+				<ul class="builder-cl-tags" aria-label="{{ 'Skills'|t }}">
+					{% for tag in parts.tags %}<li>{{ tag }}</li>{% endfor %}
+				</ul>
+			{% endif %}
+			{% if (o.meta and parts.author ?? '') or parts.price ?? '' or parts.rating ?? null %}
+				<p class="builder-cl-foot">
+					{% if o.meta and parts.author ?? '' %}<span>{{ 'By'|t }} {{ parts.author }}</span>{% endif %}
+					{% if parts.price ?? '' %}
+						<span class="builder-cl-price">{{ parts.price }}{% if parts.was ?? '' %} <s class="builder-cl-was"><span class="sr-only">{{ 'Was'|t }} </span>{{ parts.was }}</s>{% endif %}</span>
+					{% endif %}
+					{% if parts.rating ?? null %}
+						<span class="builder-cl-rating"><svg class="builder-cl-star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/></svg><span><span class="sr-only">{{ 'Rated'|t }} </span>{{ parts.rating.average }}</span><span class="builder-cl-reviews">({{ parts.rating.count }})</span></span>
+					{% endif %}
+				</p>
+			{% endif %}
 			{% if item.url and item.button and o.button != 'hidden' %}
 				{# The title's link opens it (the whole card); this only shows where #}
 				<span class="builder-cl-more{{ o.button == 'button' ? ' tw-btn tw-btn-primary tw-btn-sm' : '' }}" aria-hidden="true">

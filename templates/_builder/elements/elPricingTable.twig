@@ -109,20 +109,31 @@
 		{% endif %}
 
 		{% if show != 'cards' %}
-			{# Every feature of every package, by its group, in the groups' order #}
+			{# Every feature of every package, by its group, in the groups' order, with the feature's own words under it #}
 			{% set groups = {} %}
 			{% for package in packages %}
 				{% for feature in (package.packageFeaturesEntry ?? null) ? package.packageFeaturesEntry.all() : [] %}
-					{% set name = feature.selectFeature.one().title ?? '' %}
+					{% set def = feature.selectFeature.one() %}
+					{% set name = def.title ?? '' %}
 					{% if name %}
 						{% set group = feature.selectFeatureGroup.one().title ?? '' %}
 						{% set rows = groups[group] ?? {} %}
 						{% set cells = rows[name] ?? {} %}
-						{% set groups = groups|merge({ (group): rows|merge({ (name): cells|merge({ ('p' ~ package.id): p.value(feature)|trim }) }) }) %}
+						{% set groups = groups|merge({ (group): rows|merge({ (name): cells|merge({ ('p' ~ package.id): p.value(feature)|trim, _d: cells._d ?? (def.editorFull ?? '')|striptags|trim }) }) }) %}
 					{% endif %}
 				{% endfor %}
 			{% endfor %}
-			<div class="builder-pt-table-wrap{{ show == 'compare' ? ' builder-pt-after' }}">
+			{# After the cards, a button folds the table away (open at first), as in the Pricing section #}
+			{% if show == 'compare' %}
+				<div x-data="{ compare: true }">
+				<div class="builder-pt-fold">
+					<button type="button" class="tw-btn tw-btn-ghost" aria-controls="{{ 'pt' ~ el.id }}" :aria-expanded="compare.toString()" @click="compare = !compare">
+						<span x-text="compare ? '{{ 'Hide plan comparison'|t|e('js') }}' : '{{ 'Compare plans'|t|e('js') }}'">{{ 'Hide plan comparison'|t }}</span>
+						<i class="ti ti-chevron-down transition-transform duration-300" :class="{ '-rotate-180': compare }" aria-hidden="true"></i>
+					</button>
+				</div>
+			{% endif %}
+			<div id="{{ 'pt' ~ el.id }}" class="builder-pt-table-wrap{{ show == 'compare' ? ' builder-pt-after' }}"{% if show == 'compare' %} x-show="compare" x-collapse{% endif %}>
 				<table class="builder-pt-table">
 					<thead>
 						<tr>
@@ -143,7 +154,7 @@
 							{% endif %}
 							{% for name, cells in rows %}
 								<tr>
-									<th scope="row">{{ name }}</th>
+									<th scope="row">{{ name }}{% if cells._d ?? '' %}<span class="builder-pt-desc">{{ cells._d }}</span>{% endif %}</th>
 									{% for package in packages %}
 										{% set v = cells['p' ~ package.id] ?? '' %}
 										<td{% if package.switchOff ?? false %} class="builder-pt-hl"{% endif %}>
@@ -158,6 +169,9 @@
 					</tbody>
 				</table>
 			</div>
+			{% if show == 'compare' %}</div>{% endif %}
 		{% endif %}
 	</div>
+	{# The payment form its btn-payment buttons open: once on the page, at the end of the body #}
+	{% do view.registerHtml(include('_builder/parts/payment-modal'), constant('yii\\web\\View::POS_END'), 'site7-payment-modal') %}
 {% endif %}

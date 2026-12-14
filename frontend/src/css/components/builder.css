@@ -1825,7 +1825,7 @@
 /* Buttons one after another in a column sit side by side and wrap (as the Buttons section has them); the other
    elements keep a line of their own. The column's alignment moves the row; low specificity, so an element's own
    Width still wins */
-.builder-column:has(> .builder-elButton + .builder-elButton) { flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: center; }
+.builder-column:has(> .builder-elButton + .builder-elButton) { flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: center; justify-content: flex-start; }
 :where(.builder-column:has(> .builder-elButton + .builder-elButton)) > :where(:not(.builder-elButton)) { width: 100%; }
 .builder-column:has(> .builder-elButton + .builder-elButton) > .builder-elButton { flex: 0 0 auto; width: auto; }
 .builder-column.items-center:has(> .builder-elButton + .builder-elButton) { justify-content: center; }
@@ -1979,3 +1979,27 @@
   .builder-cl-list .builder-cl-body:has(> .builder-cl-num) > :not(.builder-cl-num) { grid-column: 2; }
   .builder-cl-list .builder-cl-body > .builder-cl-num { grid-row: 1 / span 6; grid-column: 1; font-size: 2rem; line-height: 1.1; }
 }
+/* Icon cards on a section or column with its own background colour: light cards, so they stand out */
+.bg-\[var\(--bs-bg\)\] .builder-cl-icon .builder-cl-card { background-color: var(--parchment); }
+
+/* Content List: a section's own extras at the card's foot (a case study's skills, a blog post's author, a
+   product's price, its price before a sale, its rating) */
+.builder-cl-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+.builder-cl-tags li { padding: 0.1875rem 0.625rem; border: 1px solid var(--color-line); border-radius: 9999px; font-size: 0.75rem; color: var(--color-body); }
+.builder-cl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.875rem; margin: 0; font-size: 0.875rem; color: var(--color-body); }
+.builder-cl-price { font-weight: 600; color: var(--color-strong); }
+.builder-cl-was { margin-left: 0.25rem; font-weight: 400; color: var(--color-muted); }
+.builder-cl-rating { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 600; }
+.builder-cl-star { width: 0.875rem; height: 0.875rem; flex-shrink: 0; color: var(--color-warning); }
+.builder-cl-reviews { font-weight: 400; color: var(--color-muted); }
+.builder-cl-overlay .builder-cl-card:not(.builder-cl-noimg) :is(.builder-cl-foot, .builder-cl-price, .builder-cl-tags li) { color: var(--on-dark); }
+
+/* Pricing Table: the button that folds the compare table away, and a feature's own words under its name */
+.builder-pt-fold { display: flex; justify-content: center; margin-top: 2.5rem; }
+.builder-pt-fold + .builder-pt-after { margin-top: 1.5rem; }
+.builder-pt-desc { display: block; margin-top: 0.25rem; font-size: 0.75rem; font-weight: 400; line-height: 1.35; color: var(--color-muted); white-space: normal; }
+
+/* Contact Info: the social links, round icons */
+.builder-ci-social { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.builder-ci-social a { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-line); border-radius: 9999px; font-size: 1.25rem; color: var(--color-body); text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.builder-ci-social a:hover { background-color: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }

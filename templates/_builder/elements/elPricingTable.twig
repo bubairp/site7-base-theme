@@ -1,0 +1,163 @@
+{#
+	Pricing Table: Packages entries, as the Pricing section has them. Each package as a price card (its name, a
+	"Recommended" ribbon when it is marked so, its monthly or yearly price, its text, its features with their
+	values, its buttons: a button with the class btn-payment opens the payment form, as in the section), with a
+	Monthly / Yearly switch (Content), and a compare table of every feature by group (Style: Show). The cards look
+	as the Price Card's Style says (builder.css .builder-prc-*); the table is .builder-pt-table.
+#}
+{% import '_components/ctaButton' as buttons %}
+{# A price as the section writes it: the symbol, a whole number with thousands marked, or the text as typed #}
+{% macro price(value, symbol) %}{{ value matches '/^[0-9]+$/' ? symbol ~ value|number_format(0) : (value matches '/^[0-9.,]+$/' ? symbol ~ value : value) }}{% endmacro %}
+{# A feature's value: shown (true / false for a yes-no one), and the text for the others #}
+{% macro value(feature) %}
+	{%- set type = feature.selectValueType.value ?? feature.selectValueType ?? 'text' -%}
+	{%- if type == 'boolean' -%}{{ (feature.switchOffBoolean ?? false) ? 'yes' : 'no' }}
+	{%- elseif type == 'numeric' -%}{{ feature.number ?? '' }}
+	{%- else -%}{{ feature.plainText ?? '' }}{%- endif -%}
+{% endmacro %}
+{% import _self as p %}
+{% set packages = (el.selectPackage ?? null) ? el.selectPackage.all() : [] %}
+{% if packages|length %}
+	{% set show = style.get('desktop', 'ptLayout') ?: 'cards' %}
+	{% set currency = {
+		dollar: { symbol: '$', code: 'USD' },
+		euro: { symbol: '€', code: 'EUR' },
+		rupee: { symbol: '₹', code: 'INR' },
+		pound: { symbol: '£', code: 'GBP' },
+	}[el.currencySymbol.value ?? 'dollar'] ?? { symbol: '$', code: 'USD' } %}
+	{% set yearly = el.showYearlyPricing ?? false %}
+	{% set look = style.get('desktop', 'prcLook') ?: 'bordered' %}
+	{% set mark = style.get('desktop', 'prcFeatures') ?: 'check' %}
+	{% set ribbon = style.get('desktop', 'prcRibbon') ?: 'pill' %}
+	{% set lift = style.get('desktop', 'prcHighlight') ?: 'border' %}
+	{% set center = style.get('desktop', 'prcAlign') == 'center' %}
+	{% set size = style.get('desktop', 'prcPriceSize') ?: 'md' %}
+
+
+	<div class="builder-pt @container" x-data="{ yearly: false }">
+		{% if yearly %}
+			<div class="builder-pt-switch">
+				<span :class="{ 'is-on': !yearly }" class="is-on">{{ 'Monthly'|t }}</span>
+				<button type="button" class="builder-pt-toggle" role="switch" aria-checked="false" :aria-checked="yearly.toString()" @click="yearly = !yearly">
+					<span class="sr-only">{{ 'Yearly prices'|t }}</span>
+				</button>
+				<span :class="{ 'is-on': yearly }">{{ 'Yearly'|t }}{% if el.yearlyDiscountText ?? null %} <em class="builder-pt-save">{{ el.yearlyDiscountText }}</em>{% endif %}</span>
+			</div>
+		{% endif %}
+
+		{% if show != 'table' %}
+			{% set cols = {
+				1: '', 2: '@2xl:grid-cols-2', 3: '@2xl:grid-cols-2 @4xl:grid-cols-3', 4: '@2xl:grid-cols-2 @5xl:grid-cols-4',
+			}[min(packages|length, 4)] %}
+			<div class="builder-pt-cards grid {{ cols }}">
+				{% for package in packages %}
+					{% set hl = package.switchOff ?? false %}
+					{% set dark = look == 'dark' or (hl and lift == 'filled') %}
+					{% set features = (package.packageFeaturesEntry ?? null) ? package.packageFeaturesEntry.all() : [] %}
+					<div class="builder-prc builder-prc-{{ look }} builder-prc-marks-{{ mark }} builder-prc-ribbon-{{ ribbon }}{{ hl ? ' builder-prc-hl builder-prc-hl-' ~ lift }}{{ center ? ' builder-prc-center' }} builder-prc-price-{{ size }} relative flex h-full flex-col gap-5"{% if dark or look != 'none' %} data-theme="{{ dark ? 'dark' : 'light' }}"{% endif %}>
+						{% if hl %}<span class="builder-prc-ribbon">{{ 'Recommended'|t }}</span>{% endif %}
+						<div class="builder-prc-head flex flex-col gap-2">
+							<h3 class="m-0 text-xl">{{ package.title }}</h3>
+							{% if (package.editorFull ?? '')|striptags|trim %}
+								<div class="builder-pt-note text-sm text-muted">{{ package.editorFull }}</div>
+							{% endif %}
+							<div class="builder-prc-amount flex flex-wrap items-baseline gap-x-2 gap-y-1"{% if yearly %} x-show="!yearly"{% endif %}>
+								<span class="builder-prc-price font-semibold leading-none text-strong">{{ p.price(package.monthlyPrice ?? '', currency.symbol) }}</span>
+								{% if package.monthlyPriceLabel ?? null %}<span class="text-muted">{{ package.monthlyPriceLabel }}</span>{% endif %}
+							</div>
+							{% if yearly %}
+								<div class="builder-prc-amount flex flex-wrap items-baseline gap-x-2 gap-y-1" x-show="yearly" x-cloak>
+									<span class="builder-prc-price font-semibold leading-none text-strong">{{ p.price(package.yearlyPrice ?? '', currency.symbol) }}</span>
+									{% if package.yearlyPriceLabel ?? null %}<span class="text-muted">{{ package.yearlyPriceLabel }}</span>{% endif %}
+								</div>
+							{% endif %}
+						</div>
+						{% if (package.button ?? null) and package.button.exists() %}
+							<div class="builder-pt-buttons flex flex-col gap-3{{ style.get('desktop', 'prcButton') == 'auto' ? ' items-start' : ' [&_.tw-btn]:w-full [&_.tw-btn]:justify-center' }}">
+								{{ buttons.renderButton(package.button, {}, '', {
+									'@click': "if ($el.classList.contains('btn-payment')) { $event.preventDefault(); $store.modal.open('paymentModal', { amount: $el.dataset.paymentAmount, plan: $el.dataset.paymentPlan, currency: $el.dataset.paymentCurrency }) }",
+									'data-payment-amount': package.monthlyPrice,
+									':data-payment-amount': "yearly ? '" ~ (package.yearlyPrice|e('js')) ~ "' : '" ~ (package.monthlyPrice|e('js')) ~ "'",
+									'data-payment-monthly': package.monthlyPrice,
+									'data-payment-yearly': package.yearlyPrice,
+									'data-payment-plan': package.title,
+									'data-payment-currency': currency.code
+								}) }}
+							</div>
+						{% endif %}
+						{% if show == 'cards' and features|length %}
+							<ul class="builder-prc-features builder-pt-features m-0 flex list-none flex-col gap-2 p-0">
+								{% for feature in features %}
+									{% set title = feature.selectFeature.one().title ?? '' %}
+									{% set v = p.value(feature)|trim %}
+									{% set no = v in ['no', ''] %}
+									<li class="flex items-start gap-2{{ no ? ' builder-prc-no' }}">
+										{% if mark == 'check' %}
+											<i class="builder-icon ti {{ no ? 'ti-x' : 'ti-check' }} mt-[0.2em] shrink-0 text-primary" aria-hidden="true"></i>
+										{% elseif mark == 'dot' %}
+											<span class="builder-prc-dot" aria-hidden="true"></span>
+										{% endif %}
+										<span class="flex-1">{% if no %}<span class="sr-only">{{ 'Not included:'|t }} </span>{% endif %}{{ title }}</span>
+										{% if v not in ['yes', 'no', ''] %}<span class="builder-pt-value">{{ v }}</span>{% endif %}
+									</li>
+								{% endfor %}
+							</ul>
+						{% endif %}
+					</div>
+				{% endfor %}
+			</div>
+		{% endif %}
+
+		{% if show != 'cards' %}
+			{# Every feature of every package, by its group, in the groups' order #}
+			{% set groups = {} %}
+			{% for package in packages %}
+				{% for feature in (package.packageFeaturesEntry ?? null) ? package.packageFeaturesEntry.all() : [] %}
+					{% set name = feature.selectFeature.one().title ?? '' %}
+					{% if name %}
+						{% set group = feature.selectFeatureGroup.one().title ?? '' %}
+						{% set rows = groups[group] ?? {} %}
+						{% set cells = rows[name] ?? {} %}
+						{% set groups = groups|merge({ (group): rows|merge({ (name): cells|merge({ ('p' ~ package.id): p.value(feature)|trim }) }) }) %}
+					{% endif %}
+				{% endfor %}
+			{% endfor %}
+			<div class="builder-pt-table-wrap{{ show == 'compare' ? ' builder-pt-after' }}">
+				<table class="builder-pt-table">
+					<thead>
+						<tr>
+							<th scope="col"><span class="sr-only">{{ 'Feature'|t }}</span></th>
+							{% for package in packages %}
+								<th scope="col"{% if package.switchOff ?? false %} class="builder-pt-hl"{% endif %}>
+									<span class="builder-pt-name">{{ package.title }}</span>
+									<span class="builder-pt-price"{% if yearly %} x-show="!yearly"{% endif %}>{{ p.price(package.monthlyPrice ?? '', currency.symbol) }}</span>
+									{% if yearly %}<span class="builder-pt-price" x-show="yearly" x-cloak>{{ p.price(package.yearlyPrice ?? '', currency.symbol) }}</span>{% endif %}
+								</th>
+							{% endfor %}
+						</tr>
+					</thead>
+					<tbody>
+						{% for group, rows in groups %}
+							{% if group %}
+								<tr class="builder-pt-group"><th scope="rowgroup" colspan="{{ packages|length + 1 }}">{{ group }}</th></tr>
+							{% endif %}
+							{% for name, cells in rows %}
+								<tr>
+									<th scope="row">{{ name }}</th>
+									{% for package in packages %}
+										{% set v = cells['p' ~ package.id] ?? '' %}
+										<td{% if package.switchOff ?? false %} class="builder-pt-hl"{% endif %}>
+											{%- if v == 'yes' -%}<i class="ti ti-check builder-pt-yes" aria-hidden="true"></i><span class="sr-only">{{ 'Included'|t }}</span>
+											{%- elseif v in ['no', ''] -%}<i class="ti ti-minus builder-pt-no" aria-hidden="true"></i><span class="sr-only">{{ 'Not included'|t }}</span>
+											{%- else -%}{{ v }}{%- endif -%}
+										</td>
+									{% endfor %}
+								</tr>
+							{% endfor %}
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		{% endif %}
+	</div>
+{% endif %}

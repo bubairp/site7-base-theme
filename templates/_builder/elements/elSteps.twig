@@ -1,0 +1,58 @@
+{#
+	Steps: a process, as the Our Process section has it. Each step (Steps, the section's Process Items): its name,
+	a short text, how long it takes and an icon (an SVG takes the theme's colour). Style (Element, builder.css
+	.builder-st-*): how they sit (cards in a row, a timeline with the markers on a line, one under another with a
+	line on the left, a zigzag around a line in the middle), steps in a row, the marker (the icon with the number on
+	its corner, or the number), each step's card, centred or left text, and whether the time shows.
+#}
+{% import '_macros/images' as images %}
+{% import '_macros/pagestudio' as ps %}
+{% set items = (el.processItems ?? null) ? el.processItems.all() : [] %}
+{% set items = items|filter(i => (i.plainText ?? '')|trim or ((i.Description ?? '') ~ '')|striptags|trim) %}
+{% if items|length %}
+	{% set layout = style.get('desktop', 'stLayout') ?: 'cards' %}
+	{% set per = style.get('desktop', 'stPerRow') ?: '4' %}
+	{% set marker = style.get('desktop', 'stMarker') ?: 'icon' %}
+	{% set card = style.get('desktop', 'stCard') ?: 'bordered' %}
+	{% set align = style.get('desktop', 'stAlign') ?: (layout in ['vertical', 'zigzag'] ? 'left' : 'center') %}
+	{% set duration = style.get('desktop', 'stDuration') != 'hidden' %}
+	{% set row = layout in ['cards', 'timeline'] %}
+	{# Written out whole, so Tailwind finds each class #}
+	{% set cols = {
+		'2': 'grid @xl:grid-cols-2',
+		'3': 'grid @xl:grid-cols-2 @4xl:grid-cols-3',
+		'4': 'grid @xl:grid-cols-2 @4xl:grid-cols-4',
+	}[per] ?? 'grid @xl:grid-cols-2 @4xl:grid-cols-4' %}
+	<div class="builder-st builder-st-{{ layout }} builder-st-card-{{ card }} builder-st-{{ align }} @container">
+		<ol class="builder-st-list{{ row ? ' ' ~ cols }}">
+			{% for item in items %}
+				{% set icon = marker == 'icon' and (item.image ?? null) ? item.image.one() : null %}
+				<li class="builder-st-item"{{ ps.entry(item) }}>
+					<div class="builder-st-marker" aria-hidden="true">
+						{% if icon %}
+							<span class="builder-st-icon" {{ images.iconMask(icon) }}>{{ images.singleImg(icon, 80, { ratio: 1 }, 'h-full w-full object-contain') }}</span>
+							<span class="builder-st-badge">{{ loop.index }}</span>
+						{% else %}
+							<span class="builder-st-number">{{ loop.index }}</span>
+						{% endif %}
+					</div>
+					<div class="builder-st-body">
+						{% if duration and (item.duration ?? '')|trim and not row %}
+							<span class="builder-st-time"{{ ps.field(item, 'duration') }}>{{ item.duration }}</span>
+						{% endif %}
+						<h3 class="builder-st-title">
+							{%- if not row %}<span class="builder-st-no">{{ '%02d'|format(loop.index) }}.</span> {% endif -%}
+							<span{{ ps.field(item, 'plainText') }}>{{ item.plainText }}</span>
+						</h3>
+						{% if ((item.Description ?? '') ~ '')|striptags|trim %}
+							<div class="builder-st-text"{{ ps.field(item, 'Description') }}>{{ item.Description }}</div>
+						{% endif %}
+						{% if duration and (item.duration ?? '')|trim and row %}
+							<span class="builder-st-time"{{ ps.field(item, 'duration') }}>{{ item.duration }}</span>
+						{% endif %}
+					</div>
+				</li>
+			{% endfor %}
+		</ol>
+	</div>
+{% endif %}

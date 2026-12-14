@@ -736,7 +736,7 @@
                 "values": {
                     "builderColumnStyle": {
                         "desktop": {
-                            "background": "surface",
+                            "background": "surfaceAlt",
                             "radius": "card",
                             "paddingTop": "md",
                             "paddingRight": "md",
@@ -797,7 +797,7 @@
                 "values": {
                     "builderColumnStyle": {
                         "desktop": {
-                            "background": "surface",
+                            "background": "surfaceAlt",
                             "radius": "card",
                             "paddingTop": "md",
                             "paddingRight": "md",
@@ -940,7 +940,7 @@
                 "values": {
                     "builderStyle": {
                         "desktop": {
-                            "background": "surface",
+                            "background": "surfaceAlt",
                             "radius": "card",
                             "paddingTop": "md",
                             "paddingRight": "md",
@@ -1058,7 +1058,7 @@
                 "values": {
                     "builderStyle": {
                         "desktop": {
-                            "background": "surface",
+                            "background": "surfaceAlt",
                             "radius": "card",
                             "paddingTop": "sm",
                             "paddingRight": "sm",
@@ -1150,7 +1150,7 @@
                 "values": {
                     "builderStyle": {
                         "desktop": {
-                            "background": "surface",
+                            "background": "surfaceAlt",
                             "radius": "card",
                             "paddingTop": "md",
                             "paddingRight": "md",
@@ -2161,7 +2161,9 @@
                             "clButton": "link",
                             "clAlign": "left",
                             "clHover": "lift",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
@@ -2196,7 +2198,9 @@
                             "clButton": "link",
                             "clAlign": "left",
                             "clHover": "zoom",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
@@ -2231,7 +2235,9 @@
                             "clButton": "button",
                             "clAlign": "center",
                             "clHover": "lift",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
@@ -2266,7 +2272,9 @@
                             "clButton": "link",
                             "clAlign": "left",
                             "clHover": "none",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
@@ -2301,7 +2309,9 @@
                             "clButton": "link",
                             "clAlign": "left",
                             "clHover": "lift",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
@@ -2336,7 +2346,9 @@
                             "clButton": "hidden",
                             "clAlign": "left",
                             "clHover": "zoom",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
@@ -2371,7 +2383,9 @@
                             "clButton": "link",
                             "clAlign": "left",
                             "clHover": "zoom",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
@@ -2406,13 +2420,139 @@
                             "clButton": "link",
                             "clAlign": "left",
                             "clHover": "none",
-                            "clGap": "normal"
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
                         },
                         "mobile": {
                             "paddingTop": "",
                             "paddingRight": "",
                             "paddingBottom": "",
                             "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "icons",
+                "label": "Icon cards",
+                "description": "Three in a row on a soft background: the item’s icon in a circle, its title, a short text and “Learn more”, as the Services cards.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "3",
+                            "clCard": "icon",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "hidden",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "lift",
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "numbered",
+                "label": "Numbered list",
+                "description": "One under another, 01, 02… before each title, a line between, no pictures.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "list",
+                            "clPerRow": "1",
+                            "clCard": "minimal",
+                            "clImage": "hidden",
+                            "clRatio": "landscape",
+                            "clMeta": "hidden",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "none",
+                            "clGap": "normal",
+                            "clPlace": "",
+                            "clNumber": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "picture-right",
+                "label": "Picture on the right",
+                "description": "Two in a row, the picture on the right of the words, on a soft background.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "2",
+                            "clCard": "boxed",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "lift",
+                            "clGap": "normal",
+                            "clPlace": "right",
+                            "clNumber": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "picture-below",
+                "label": "Picture below",
+                "description": "Three in a row, the words first and the picture under them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": "",
+                            "clLayout": "grid",
+                            "clPerRow": "3",
+                            "clCard": "simple",
+                            "clImage": "shown",
+                            "clRatio": "landscape",
+                            "clMeta": "shown",
+                            "clText": "shown",
+                            "clLines": "3",
+                            "clButton": "link",
+                            "clAlign": "left",
+                            "clHover": "lift",
+                            "clGap": "normal",
+                            "clPlace": "bottom",
+                            "clNumber": ""
                         }
                     }
                 }
@@ -3652,6 +3792,310 @@
                             "paddingRight": "",
                             "paddingBottom": "",
                             "paddingLeft": ""
+                        }
+                    }
+                }
+            }
+        ],
+        "elSteps": [
+            {
+                "key": "cards",
+                "label": "Cards in a row",
+                "description": "Four bordered cards: the step’s icon with its number on the corner, its name, a short text and how long it takes.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "stLayout": "cards",
+                            "stPerRow": "4",
+                            "stMarker": "icon",
+                            "stCard": "bordered",
+                            "stAlign": "center",
+                            "stDuration": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "timeline",
+                "label": "Timeline",
+                "description": "The markers on a line across, the words under each, no cards.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "stLayout": "timeline",
+                            "stPerRow": "4",
+                            "stMarker": "icon",
+                            "stCard": "none",
+                            "stAlign": "center",
+                            "stDuration": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "vertical",
+                "label": "Vertical steps",
+                "description": "One under another: the marker on a line on the left, the words in a card with the time in its corner.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "stLayout": "vertical",
+                            "stPerRow": "",
+                            "stMarker": "icon",
+                            "stCard": "bordered",
+                            "stAlign": "left",
+                            "stDuration": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "zigzag",
+                "label": "Zigzag",
+                "description": "A line in the middle, the steps’ cards left and right of it in turn.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "stLayout": "zigzag",
+                            "stPerRow": "",
+                            "stMarker": "icon",
+                            "stCard": "bordered",
+                            "stAlign": "left",
+                            "stDuration": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "numbers",
+                "label": "Numbered soft cards",
+                "description": "Three in a row on soft panels, a number instead of the icon, the text on the left.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "stLayout": "cards",
+                            "stPerRow": "3",
+                            "stMarker": "number",
+                            "stCard": "soft",
+                            "stAlign": "left",
+                            "stDuration": "shown"
+                        }
+                    }
+                }
+            }
+        ],
+        "elPricingTable": [
+            {
+                "key": "cards",
+                "label": "Cards with features",
+                "description": "Each package as a bordered card with its features; the recommended one with an accent border.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "bordered",
+                            "prcFeatures": "check",
+                            "prcRibbon": "pill",
+                            "prcHighlight": "border",
+                            "ptLayout": "cards"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "highlighted",
+                "label": "Recommended filled",
+                "description": "Soft cards; the recommended package filled with the accent and a little larger.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "soft",
+                            "prcFeatures": "check",
+                            "prcRibbon": "pill",
+                            "prcHighlight": "filled",
+                            "ptLayout": "cards"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "compare",
+                "label": "Cards and a compare table",
+                "description": "The price cards, then every feature in a table by group, a tick or the value per package.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "bordered",
+                            "prcFeatures": "check",
+                            "prcRibbon": "pill",
+                            "prcHighlight": "border",
+                            "ptLayout": "compare"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "table",
+                "label": "Compare table only",
+                "description": "Just the table: the packages across the top with their prices, the features by group down the side.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "left",
+                            "prcPriceSize": "md",
+                            "prcButton": "full",
+                            "prcLook": "bordered",
+                            "prcFeatures": "check",
+                            "prcRibbon": "pill",
+                            "prcHighlight": "border",
+                            "ptLayout": "table"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "centred",
+                "label": "Centred, lines between",
+                "description": "Everything centred on soft panels, a large price, lines between the features.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "prcAlign": "center",
+                            "prcPriceSize": "lg",
+                            "prcButton": "full",
+                            "prcLook": "soft",
+                            "prcFeatures": "lines",
+                            "prcRibbon": "pill",
+                            "prcHighlight": "border",
+                            "ptLayout": "cards"
+                        }
+                    }
+                }
+            }
+        ],
+        "elContactInfo": [
+            {
+                "key": "boxes",
+                "label": "Boxes in a row",
+                "description": "Address, phone, email and hours in four soft boxes side by side, an icon beside each title.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ciLayout": "boxes",
+                            "ciPerRow": "4",
+                            "ciBox": "soft",
+                            "ciIcon": "plain"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "bordered",
+                "label": "Two by two, bordered",
+                "description": "Two boxes in a row with a border, the icons in circles.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ciLayout": "boxes",
+                            "ciPerRow": "2",
+                            "ciBox": "bordered",
+                            "ciIcon": "circle"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "list",
+                "label": "List",
+                "description": "One under another, the title on the left and the detail beside it, a line between.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ciLayout": "list",
+                            "ciPerRow": "",
+                            "ciBox": "none",
+                            "ciIcon": "plain"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "inline",
+                "label": "One line",
+                "description": "Each detail with its icon, side by side on one line (a footer or a banner).",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "ciLayout": "inline",
+                            "ciPerRow": "",
+                            "ciBox": "none",
+                            "ciIcon": "plain"
+                        }
+                    }
+                }
+            }
+        ],
+        "elReviews": [
+            {
+                "key": "slider",
+                "label": "Slider",
+                "description": "Three at a time in a slider, each on a soft panel.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rvLayout": "slider",
+                            "rvPerRow": "3",
+                            "rvCard": "soft"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "grid",
+                "label": "Grid",
+                "description": "Three in a row on soft panels.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rvLayout": "grid",
+                            "rvPerRow": "3",
+                            "rvCard": "soft"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "masonry",
+                "label": "Masonry",
+                "description": "Three columns, each review its own height, with a border.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rvLayout": "masonry",
+                            "rvPerRow": "3",
+                            "rvCard": "bordered"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "list",
+                "label": "List",
+                "description": "One under another, the reviewer on the left.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "rvLayout": "list",
+                            "rvPerRow": "1",
+                            "rvCard": "soft"
                         }
                     }
                 }

@@ -1,0 +1,88 @@
+{#
+	Reviews: the business's real reviews, read from Google, Trustpilot or Facebook (or all connected ones, newest
+	first) by Site7 Studio with the site's own keys (craft.site7Reviews), as the Reviews section shows them (its
+	card, stars and platform marks: _blocks/reviews macros). Content: the platform, how many, the lowest stars, each
+	platform's overall rating. Style (Element, builder.css .builder-rv-*): a slider, a grid, a masonry or a list, how
+	many in a row, each review's card. Not connected, or nothing to show: visitors see nothing, admins see what is
+	missing (and, in Page Studio, the element's name).
+#}
+{% import '_blocks/reviews' as r %}
+{% import '_macros/utils' as utils %}
+{% set names = { google: 'Google', trustpilot: 'Trustpilot', facebook: 'Facebook' } %}
+{% set platform = el.reviewPlatform.value ?? 'all' %}
+{% set limit = (el.reviewLimit ?? null) is same as(null) ? 6 : el.reviewLimit %}
+{# A Site7 Studio from before the Reviews block has no craft.site7Reviews (asked with has(): "??" and
+   "is defined" make Craft's variable call it and throw) #}
+{% set api = craft.has('site7Reviews') ? craft.site7Reviews : null %}
+{% set data = api ? api.get(platform, limit, el.minimumRating ?: null) : null %}
+{% set reviews = data.reviews ?? [] %}
+{% set badges = (el.showSummary ?? false) ? (data.places ?? [])|filter(p => p.rating is not null or p.count) : [] %}
+
+{% if not (reviews or badges) %}
+	{% if currentUser and currentUser.admin %}
+		<p class="builder-rv-missing">
+			{% if not api %}
+				{{ 'These reviews are hidden from visitors: they need a newer Site7 Studio (composer update site7/studio).'|t }}
+			{% elseif not api.configured(platform) %}
+				{{ 'These reviews are hidden from visitors: {platform} isn\'t connected. Add to .env: {names}.'|t('site', {
+					platform: platform == 'all' ? 'no review platform'|t : names[platform],
+					names: api.envNames(platform)|join(', ')
+				}) }}
+			{% else %}
+				{{ 'These reviews are hidden from visitors: the platform returned nothing to show (no reviews at this rating, or it couldn\'t be reached; see storage/logs).'|t }}
+			{% endif %}
+		</p>
+	{% endif %}
+{% else %}
+	{% set layout = style.get('desktop', 'rvLayout') ?: 'slider' %}
+	{% set per = style.get('desktop', 'rvPerRow') ?: '3' %}
+	{% set view = { slider: 'sliderView', grid: 'gridView', masonry: 'masonryView', list: 'listView' }[layout] ?? 'sliderView' %}
+	<div class="builder-rv builder-rv-card-{{ style.get('desktop', 'rvCard') ?: 'soft' }} @container">
+		{% if badges %}
+			<div class="builder-rv-badges">
+				{% for place in badges %}
+					{% set tag = place.url ? 'a' : 'div' %}
+					<{{ tag }} {% if place.url %}href="{{ place.url }}" target="_blank" rel="noopener"{% endif %} class="builder-rv-badge">
+						{{ r.mark(place.platform, 32) }}
+						<span class="flex flex-col gap-1">
+							<span class="text-xs text-muted">{{ '{platform} Rating'|t('site', { platform: names[place.platform] }) }}</span>
+							{% if place.rating is not null %}
+								<span class="flex items-center gap-2">
+									<span class="text-xl leading-none font-medium text-strong">{{ place.rating|number_format(1) }}</span>
+									{{ r.stars(place.rating, 16) }}
+								</span>
+							{% endif %}
+							{% if place.count %}<span class="text-xs text-muted">{{ '{count} reviews'|t('site', { count: place.count|number }) }}</span>{% endif %}
+						</span>
+					</{{ tag }}>
+				{% endfor %}
+			</div>
+		{% endif %}
+		{% if reviews %}
+			{% if layout == 'slider' %}
+				<div class="swiper" data-swiper-options='{{ utils.swiperConfig(per, 24) }}'>
+					<div class="swiper-wrapper pb-4">
+						{% for review in reviews %}
+							<div class="swiper-slide !flex !h-auto">{{ r.card(review, view, names) }}</div>
+						{% endfor %}
+					</div>
+					<div class="swiper-pagination relative bottom-0 mt-2 pt-4"></div>
+				</div>
+			{% elseif layout == 'masonry' %}
+				<div class="builder-rv-masonry {{ { '1': '', '2': '@xl:columns-2', '4': '@xl:columns-2 @5xl:columns-4' }[per] ?? '@xl:columns-2 @4xl:columns-3' }}">
+					{% for review in reviews %}
+						<div class="mb-6 break-inside-avoid">{{ r.card(review, view, names) }}</div>
+					{% endfor %}
+				</div>
+			{% elseif layout == 'list' %}
+				<div class="flex flex-col gap-4">
+					{% for review in reviews %}{{ r.card(review, view, names) }}{% endfor %}
+				</div>
+			{% else %}
+				<div class="grid gap-6 {{ { '1': '', '2': '@xl:grid-cols-2', '4': '@xl:grid-cols-2 @5xl:grid-cols-4' }[per] ?? '@xl:grid-cols-2 @4xl:grid-cols-3' }}">
+					{% for review in reviews %}{{ r.card(review, view, names) }}{% endfor %}
+				</div>
+			{% endif %}
+		{% endif %}
+	</div>
+{% endif %}

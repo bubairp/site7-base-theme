@@ -10,7 +10,7 @@
 {% import '_macros/images' as images %}
 {% import '_macros/pagestudio' as ps %}
 
-{% macro card(item, o) %}
+{% macro card(item, o, n) %}
 	{% import '_macros/images' as images %}
 	{% import '_macros/pagestudio' as ps %}
 	{% if o.custom %}
@@ -19,17 +19,27 @@
 			{% include '_builder/card' with { card: o.custom, item: item } only %}
 		</article>
 	{% else %}
-	{% set image = o.image ? item.image : null %}
-	<article class="builder-cl-card flex flex-col{{ image ? '' : ' builder-cl-noimg' }}{{ o.list ? ' @xl:flex-row' }}"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
+	{# Icon on top: the picture small, in a circle (an SVG takes the theme's colour); otherwise the picture above,
+	   below or beside the words (Picture sits) #}
+	{% set image = o.image and not o.icon ? item.image : null %}
+	{% set side = o.place in ['left', 'right'] %}
+	{% set sideMedia = side ? ' @xl:w-2/5 @xl:shrink-0' : '' %}
+	<article class="builder-cl-card flex {{ o.place == 'bottom' ? 'flex-col-reverse justify-end' : 'flex-col' }}{{ image ? '' : ' builder-cl-noimg' }}{{ side ? (o.place == 'right' ? ' @xl:flex-row-reverse' : ' @xl:flex-row') }}"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
 		{% if image %}
-			<div class="builder-cl-media{{ o.list ? ' @xl:w-2/5 @xl:shrink-0' }}">
+			<div class="builder-cl-media{{ sideMedia }}">
 				{{ images.singleImg(image, o.width, o.masonry ? {} : { ratio: o.ratio }, 'builder-cl-img block h-auto w-full object-cover') }}
 			</div>
 		{% elseif o.placeholder %}
 			{# Others have a picture: the same shape, empty, so the row lines up #}
-			<div class="builder-cl-media builder-cl-placeholder {{ o.shape }}{{ o.list ? ' @xl:w-2/5 @xl:shrink-0' }}" aria-hidden="true"><i class="ti ti-photo"></i></div>
+			<div class="builder-cl-media builder-cl-placeholder {{ o.shape }}{{ sideMedia }}" aria-hidden="true"><i class="ti ti-photo"></i></div>
 		{% endif %}
 		<div class="builder-cl-body">
+			{% if o.icon and item.image %}
+				<span class="builder-cl-iconpic" {{ images.iconMask(item.image) }}>{{ images.singleImg(item.image, 64, { ratio: 1 }, 'h-full w-full object-contain') }}</span>
+			{% endif %}
+			{% if o.number %}
+				<span class="builder-cl-num" aria-hidden="true">{{ '%02d'|format(n) }}</span>
+			{% endif %}
 			{% if o.meta and item.meta|length %}
 				<p class="builder-cl-meta">{{ item.meta|join(' · ') }}</p>
 			{% endif %}
@@ -68,10 +78,13 @@
 		text: style.get('desktop', 'clText') != 'hidden',
 		button: style.get('desktop', 'clButton') ?: 'link',
 		list: layout == 'list',
+		icon: design == 'icon',
+		place: style.get('desktop', 'clPlace') ?: (layout == 'list' ? 'left' : 'top'),
+		number: style.get('desktop', 'clNumber') == 'shown',
 		masonry: layout == 'masonry',
 		width: per == 1 and layout != 'list' ? 1200 : (layout == 'list' ? 640 : 720),
 		shape: { 'wide': 'aspect-video', 'square': 'aspect-square', 'portrait': 'aspect-[3/4]' }[style.get('desktop', 'clRatio')] ?? 'aspect-[4/3]',
-		placeholder: style.get('desktop', 'clImage') != 'hidden' and design not in ['minimal', 'overlay'] and layout != 'masonry' and items|filter(i => i.image)|length > 0,
+		placeholder: style.get('desktop', 'clImage') != 'hidden' and design not in ['minimal', 'overlay', 'icon'] and layout != 'masonry' and items|filter(i => i.image)|length > 0,
 	} %}
 	{% set gap = style.get('desktop', 'clGap') ?: 'normal' %}
 
@@ -153,7 +166,7 @@
 			<div class="swiper" id="{{ id }}" data-swiper-options="{{ config|json_encode }}">
 				<div class="swiper-wrapper">
 					{% for item in items %}
-						<div class="swiper-slide">{{ t.card(item, o) }}</div>
+						<div class="swiper-slide">{{ t.card(item, o, loop.index) }}</div>
 					{% endfor %}
 				</div>
 			</div>
@@ -171,7 +184,7 @@
 				{% set cols = 'grid ' ~ ({ 1: '', 2: '@xl:grid-cols-2', 3: '@xl:grid-cols-2 @4xl:grid-cols-3', 4: '@lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4' }[per] ?? '') %}
 			{% endif %}
 			<div class="builder-cl-items {{ cols }}" data-cl-items>
-				{% for item in items %}{{ t.card(item, o) }}{% endfor %}
+				{% for item in items %}{{ t.card(item, o, (state.page - 1) * state.limit + loop.index) }}{% endfor %}
 			</div>
 		{% endif %}
 		{% if state.pages > 1 and paging == 'numbers' %}

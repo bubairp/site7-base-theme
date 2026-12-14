@@ -1,0 +1,68 @@
+{#
+	Contact Info: the address, phone, email and opening hours from Settings → General (the General entry), as the
+	Contact section shows them, so every page says the same. Content hides any of them. Style (Element, builder.css
+	.builder-ci-*): in boxes side by side (how many in a row), in a list or on one line; each box (a soft panel, a
+	border, a shadow, nothing); the icons beside the title, in a circle or none.
+#}
+{% set general = craft.entries().section('general').type('general').one() %}
+{% if general %}
+	{% set layout = style.get('desktop', 'ciLayout') ?: 'boxes' %}
+	{% set per = style.get('desktop', 'ciPerRow') ?: '4' %}
+	{% set box = style.get('desktop', 'ciBox') ?: 'soft' %}
+	{% set icons = style.get('desktop', 'ciIcon') ?: 'plain' %}
+	{% set address = (general.Description ?? '') ~ '' %}
+	{% set phone = (general.phoneNumber ?? '')|trim %}
+	{% set email = (general.email ?? '')|trim %}
+	{% set timing = (general.timing ?? [])|filter(r => (r.day ?? '')|trim) %}
+	{% set parts = [] %}
+	{% if not (el.hideAddress ?? false) and address|striptags|trim %}
+		{% set parts = parts|merge([{ key: 'address', icon: 'map-pin', title: 'Address'|t }]) %}
+	{% endif %}
+	{% if not (el.hidePhone ?? false) and phone %}
+		{% set parts = parts|merge([{ key: 'phone', icon: 'phone', title: 'Phone'|t }]) %}
+	{% endif %}
+	{% if not (el.hideEmail ?? false) and email %}
+		{% set parts = parts|merge([{ key: 'email', icon: 'mail', title: 'Email'|t }]) %}
+	{% endif %}
+	{% if not (el.hideTiming ?? false) and timing|length %}
+		{% set parts = parts|merge([{ key: 'timing', icon: 'clock', title: 'Opening hours'|t }]) %}
+	{% endif %}
+	{% if parts|length %}
+		{% set cols = {
+			'1': '', '2': '@xl:grid-cols-2', '3': '@xl:grid-cols-2 @4xl:grid-cols-3', '4': '@xl:grid-cols-2 @4xl:grid-cols-4',
+		}[min(per + 0, parts|length) ~ ''] ?? '' %}
+		<div class="builder-ci builder-ci-{{ layout }} builder-ci-box-{{ box }} builder-ci-icon-{{ icons }} @container">
+			<div class="builder-ci-items{{ layout == 'boxes' ? ' grid ' ~ cols }}">
+				{% for part in parts %}
+					<div class="builder-ci-item builder-ci-{{ part.key }}">
+						<p class="builder-ci-title">
+							{% if icons != 'none' %}<i class="builder-ci-i ti ti-{{ part.icon }}" aria-hidden="true"></i>{% endif %}
+							<span{{ layout == 'inline' ? ' class="sr-only"' }}>{{ part.title }}</span>
+						</p>
+						<div class="builder-ci-value">
+							{% switch part.key %}
+								{% case 'address' %}
+									<address class="not-italic">{{ general.Description }}</address>
+								{% case 'phone' %}
+									<a href="tel:{{ phone|replace('/[^0-9+]/', '') }}">{{ phone }}</a>
+								{% case 'email' %}
+									<a href="mailto:{{ email }}">{{ email }}</a>
+								{% case 'timing' %}
+									<table class="builder-ci-hours">
+										<tbody>
+											{% for r in timing %}
+												<tr>
+													<th scope="row">{{ r.day|trim(':') }}</th>
+													<td>{% if r.startTime ?? null %}{{ r.startTime|date('g:i A') }}{% endif %}{% if r.endTime ?? null %} – {{ r.endTime|date('g:i A') }}{% endif %}</td>
+												</tr>
+											{% endfor %}
+										</tbody>
+									</table>
+							{% endswitch %}
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		</div>
+	{% endif %}
+{% endif %}

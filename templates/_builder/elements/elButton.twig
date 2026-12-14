@@ -13,6 +13,8 @@
 {% if url %}
 	{% set label = fill ? ((link.label ?? '')|trim ?: fill.text) : (link.label ?: link.url) %}
 	{% set look = el.builderButtonStyle.value ?? null ?: 'primary' %}
+	{# The theme's outlined button is tw-btn-outline-primary (button.css has no tw-btn-outline) #}
+	{% set look = look == 'outline' ? 'outline-primary' : look %}
 	{% set size = el.builderButtonSize.value ?? null ?: 'md' %}
 	{% set icon = b.icon(el.iconClass ?? '')|trim %}
 	{% set place = icon ? (style.get('desktop', 'buttonIcon') ?: 'before') : 'before' %}

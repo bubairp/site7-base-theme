@@ -1,20 +1,32 @@
 {#
 	Days, hours, minutes and seconds to a date (Alpine, already on every page). The page is
 	cached, so the numbers come from the browser's clock; without script it shows the date.
+	Style (Element, builder.css .builder-cd-*): each number's box (soft, bordered, dark, accent, nothing), size,
+	unit names (full, short, none), a colon between, and whether seconds show.
 #}
 {% import '_macros/pagestudio' as ps %}
 {% set end = el.dateAndTime ?? null %}
 {% if end %}
 	{% set done = (el.doneText ?? '')|trim ?: 'This has ended.'|t %}
-	<div class="flex flex-col gap-3" x-data="{ end: {{ end|date('U') }}000, left: ['–', '–', '–', '–'], done: false,
+	{% set box = style.get('desktop', 'cdBox') ?: 'soft' %}
+	{% set names = style.get('desktop', 'cdUnits') ?: 'full' %}
+	{% set colon = style.get('desktop', 'cdSeparator') == 'colon' %}
+	{% set units = [['Days'|t, 'd'|t], ['Hours'|t, 'h'|t], ['Minutes'|t, 'm'|t], ['Seconds'|t, 's'|t]] %}
+	{% if style.get('desktop', 'cdSeconds') == 'hidden' %}{% set units = units|slice(0, 3) %}{% endif %}
+	<div class="builder-cd builder-cd-box-{{ box }} builder-cd-size-{{ style.get('desktop', 'cdSize') ?: 'md' }} builder-cd-units-{{ names }} flex flex-col gap-3" x-data="{ end: {{ end|date('U') }}000, left: ['–', '–', '–', '–'], done: false,
 		tick() { const s = Math.max(0, Math.floor((this.end - Date.now()) / 1000)); this.done = s === 0; this.left = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60].map((n, i) => i ? String(n).padStart(2, '0') : String(n)) },
 		init() { this.tick(); if (!this.done) { const t = setInterval(() => { this.tick(); if (this.done) clearInterval(t) }, 1000) } } }">
-		{% if el.label ?? null %}<span class="text-sm font-medium text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>{% endif %}
-		<div class="flex flex-wrap gap-3" x-show="!done" role="timer" aria-label="{{ 'Ends {date}'|t('site', { date: end|date('long') }) }}">
-			{% for unit in ['Days'|t, 'Hours'|t, 'Minutes'|t, 'Seconds'|t] %}
-				<span class="flex min-w-[4.5rem] flex-col items-center rounded-[var(--radius-card)] bg-surface-alt px-3 py-2" data-theme="light">
-					<span class="builder-counter text-3xl font-semibold leading-tight tabular-nums text-strong" x-text="left[{{ loop.index0 }}]">–</span>
-					<span class="text-xs uppercase tracking-wider text-muted">{{ unit }}</span>
+		{% if el.label ?? null %}<span class="builder-cd-label text-sm font-medium text-muted"{{ ps.field(el, 'label') }}>{{ el.label }}</span>{% endif %}
+		<div class="builder-cd-row flex flex-wrap items-start" x-show="!done" role="timer" aria-label="{{ 'Ends {date}'|t('site', { date: end|date('long') }) }}">
+			{% for unit in units %}
+				{% if colon and not loop.first %}<span class="builder-cd-colon" aria-hidden="true">:</span>{% endif %}
+				<span class="builder-cd-unit flex flex-col items-center"{% if box in ['soft', 'bordered'] %} data-theme="light"{% elseif box in ['dark', 'accent'] %} data-theme="dark"{% endif %}>
+					<span class="builder-cd-num builder-counter font-semibold leading-tight tabular-nums" x-text="left[{{ loop.index0 }}]">–</span>
+					{% if names != 'none' %}
+						<span class="builder-cd-name text-xs uppercase tracking-wider">{% if names == 'short' %}<span aria-hidden="true">{{ unit[1] }}</span><span class="sr-only">{{ unit[0] }}</span>{% else %}{{ unit[0] }}{% endif %}</span>
+					{% else %}
+						<span class="sr-only">{{ unit[0] }}</span>
+					{% endif %}
 				</span>
 			{% endfor %}
 		</div>

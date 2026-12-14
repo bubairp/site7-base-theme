@@ -2033,6 +2033,104 @@
                     }
                 }
             }
+        ],
+        "elCountdown": [
+            {
+                "key": "boxes",
+                "label": "Soft boxes",
+                "description": "Each number in a soft box with its unit name under it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "cdBox": "soft",
+                            "cdSize": "md",
+                            "cdUnits": "full",
+                            "cdSeparator": "none",
+                            "cdSeconds": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "bordered",
+                "label": "Bordered",
+                "description": "Large numbers in bordered boxes, short unit names.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "cdBox": "bordered",
+                            "cdSize": "lg",
+                            "cdUnits": "short",
+                            "cdSeparator": "none",
+                            "cdSeconds": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark tiles",
+                "description": "Numbers on dark tiles with a colon between, like a clock.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "cdBox": "dark",
+                            "cdSize": "lg",
+                            "cdUnits": "full",
+                            "cdSeparator": "colon",
+                            "cdSeconds": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "accent",
+                "label": "Accent tiles",
+                "description": "Numbers on the accent colour, for a sale or a launch.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "cdBox": "accent",
+                            "cdSize": "md",
+                            "cdUnits": "full",
+                            "cdSeparator": "none",
+                            "cdSeconds": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "big",
+                "label": "Big numbers",
+                "description": "Very large numbers with no boxes and a colon between.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "cdBox": "none",
+                            "cdSize": "xl",
+                            "cdUnits": "full",
+                            "cdSeparator": "colon",
+                            "cdSeconds": "shown"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "inline",
+                "label": "Small and quiet",
+                "description": "Small numbers with short names and no seconds, for a line in a banner.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "cdBox": "none",
+                            "cdSize": "sm",
+                            "cdUnits": "short",
+                            "cdSeparator": "none",
+                            "cdSeconds": "hidden"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

@@ -1105,6 +1105,82 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "outline",
+                "label": "Outline",
+                "description": "Round outlined icons that fill with the accent on hover.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "soStyle": "outline",
+                            "soSize": "md",
+                            "soLabel": "icon",
+                            "soHover": "fill"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "solid",
+                "label": "Solid",
+                "description": "Icons on the primary colour that lift on hover.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "soStyle": "solid",
+                            "soSize": "md",
+                            "soLabel": "icon",
+                            "soHover": "lift"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "plain",
+                "label": "Just the icons",
+                "description": "Larger bare icons in a row, for a footer.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "soStyle": "plain",
+                            "soSize": "lg",
+                            "soLabel": "icon",
+                            "soHover": "fill"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "named",
+                "label": "With names",
+                "description": "Pills with the icon and the network’s name, for a contact page.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "soStyle": "outline",
+                            "soSize": "md",
+                            "soLabel": "name",
+                            "soHover": "fill"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "square",
+                "label": "Small squares",
+                "description": "Small soft icons with rounded square corners.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "soStyle": "soft",
+                            "soSize": "sm",
+                            "soLabel": "icon",
+                            "soHover": "fill",
+                            "iconShape": "rounded"
+                        }
+                    }
+                }
             }
         ],
         "elAccordion": [

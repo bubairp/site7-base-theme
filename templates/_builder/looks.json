@@ -51,6 +51,76 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "accent-line",
+                "label": "With a line under it",
+                "description": "A large title with a short accent line under it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "3xl",
+                            "hdMark": "line"
+                        },
+                        "mobile": {
+                            "textSize": "2xl"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "marker",
+                "label": "Marked words, centred",
+                "description": "Centred, balanced lines; words in <em> get a marker behind them; the eyebrow in a pill.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "4xl",
+                            "align": "center",
+                            "hdHighlight": "marker",
+                            "hdWidth": "narrow",
+                            "hdEyebrow": "pill"
+                        },
+                        "mobile": {
+                            "textSize": "3xl"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "gradient",
+                "label": "Gradient display",
+                "description": "Very large gradient text; smaller on phones.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "5xl",
+                            "hdFill": "gradient",
+                            "hdWidth": "narrow"
+                        },
+                        "tablet": {
+                            "textSize": "4xl"
+                        },
+                        "mobile": {
+                            "textSize": "3xl"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "side-line",
+                "label": "Line beside it",
+                "description": "A title with an accent line on its left; the eyebrow after a short line.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "2xl",
+                            "hdMark": "side",
+                            "hdEyebrow": "line",
+                            "hdHighlight": "colour"
+                        }
+                    }
+                }
             }
         ],
         "elText": [

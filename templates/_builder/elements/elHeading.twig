@@ -1,7 +1,9 @@
 {#
 	Heading, as the sections' heading (header-content-block): an eyebrow above it, the heading (its tag, a
 	link; simple markup such as <span> or <em> for a highlight) and a lead paragraph under it, all optional
-	but the heading. Alone it is the bare heading, as before.
+	but the heading. Alone it is the bare heading, as before. Style can add a line under or beside it, make
+	highlighted words stand out (colour, marker, underline), give it gradient text or a narrower width, and
+	show the eyebrow as a pill or after a short line.
 #}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
@@ -12,15 +14,22 @@
 {% set eyebrow = (el.badgeText ?? '')|trim %}
 {% set lead = ((el.Description ?? '') ~ '')|striptags|trim|length ? el.Description : null %}
 {% set text = fill ? fill.text|e : (el.heading ?? '')|purify %}
+{# Style: a line under or beside it, how <em>/<span>/<mark> words stand out, gradient text, a narrower width #}
+{% set hd = [] %}
+{% for key in ['hdMark', 'hdHighlight', 'hdFill', 'hdWidth'] %}
+	{% set v = style.get('desktop', key) %}
+	{% if v and v not in ['none', 'solid', 'full'] %}{% set hd = hd|merge(['builder-hd-' ~ v]) %}{% endif %}
+{% endfor %}
+{% set eb = style.get('desktop', 'hdEyebrow') %}
 {% set heading %}
-	<{{ tag }} class="m-0"{% if not fill %}{{ ps.field(el, 'heading') }}{% endif %}>
+	<{{ tag }} class="m-0{{ hd ? ' ' ~ hd|join(' ') }}"{% if not fill %}{{ ps.field(el, 'heading') }}{% endif %}>
 		{%- if link and link.url %}<a {{ b.linkAttrs(link) }} class="text-inherit no-underline hover:underline">{{ text|raw }}</a>{% else %}{{ text|raw }}{% endif -%}
 	</{{ tag }}>
 {% endset %}
 {% if eyebrow or lead %}
 	<div class="builder-heading">
 		{% if eyebrow %}
-			<span class="section-eyebrow smallText-badge"{{ ps.field(el, 'badgeText') }}>{{ eyebrow }}</span>
+			<span class="section-eyebrow smallText-badge{{ eb and eb != 'theme' ? ' builder-hd-eb-' ~ eb }}"{{ ps.field(el, 'badgeText') }}>{{ eyebrow }}</span>
 		{% endif %}
 		{{ heading }}
 		{% if lead %}

@@ -2425,6 +2425,188 @@
                     }
                 }
             }
+        ],
+        "elBadge": [
+            {
+                "key": "solid",
+                "label": "Solid pill",
+                "description": "Filled with its colour, a pill, in capitals.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bdgStyle": "solid",
+                            "bdgShape": "pill",
+                            "bdgSize": "md",
+                            "letters": "upper"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "soft",
+                "label": "Soft",
+                "description": "A soft tint of its colour, the words in its colour.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bdgStyle": "soft",
+                            "bdgShape": "pill",
+                            "bdgSize": "md",
+                            "letters": "normal"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "outline",
+                "label": "Outline",
+                "description": "A thin outline in its colour.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bdgStyle": "outline",
+                            "bdgShape": "pill",
+                            "bdgSize": "md",
+                            "letters": "normal"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "status",
+                "label": "Status dot",
+                "description": "A coloured dot before the words, like “Open now” or “In stock”.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bdgStyle": "dot",
+                            "bdgShape": "pill",
+                            "bdgSize": "md",
+                            "letters": "normal"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "tag",
+                "label": "Square tag",
+                "description": "A small square tag in capitals, for a category.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bdgStyle": "solid",
+                            "bdgShape": "square",
+                            "bdgSize": "sm",
+                            "letters": "upper"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "large",
+                "label": "Large",
+                "description": "A larger soft badge with rounded corners, for a hero.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "bdgStyle": "soft",
+                            "bdgShape": "rounded",
+                            "bdgSize": "lg",
+                            "letters": "normal"
+                        }
+                    }
+                }
+            }
+        ],
+        "elDivider": [
+            {
+                "key": "plain",
+                "label": "Plain",
+                "description": "A thin line across.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "dvKind": "plain",
+                            "dvWidth": "full",
+                            "dvOrnament": "none",
+                            "lineWeight": "thin"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "fade",
+                "label": "Fading",
+                "description": "A line that fades out at both ends.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "dvKind": "fade",
+                            "dvWidth": "full",
+                            "dvOrnament": "none",
+                            "lineWeight": "thin"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "diamond",
+                "label": "With a diamond",
+                "description": "Fading lines with a small diamond in the middle (or its text).",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "dvKind": "fade",
+                            "dvWidth": "wide",
+                            "dvOrnament": "diamond",
+                            "lineWeight": "thin"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dots",
+                "label": "Three dots",
+                "description": "Short lines either side of three dots, between parts of a story.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "dvKind": "plain",
+                            "dvWidth": "half",
+                            "dvOrnament": "dots",
+                            "lineWeight": "thin"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "double",
+                "label": "Double",
+                "description": "A double line, three quarters wide.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "dvKind": "double",
+                            "dvWidth": "wide",
+                            "dvOrnament": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "wave",
+                "label": "Wave",
+                "description": "A short wavy line, playful.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "dvKind": "wave",
+                            "dvWidth": "short",
+                            "dvOrnament": "none"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

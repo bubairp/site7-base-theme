@@ -1,2 +1,30 @@
+{#
+	A line between things. Its line (solid, dashed, dotted) is the Line field; colour and thickness are Style
+	(lineColor, lineWeight on the hr). Style (Element, builder.css .builder-dv-*): plain, double, fading at the ends
+	or a wave; full, wide, half or short; and in the middle its own text or an ornament (a diamond, a star, dots).
+#}
+{% import '_macros/pagestudio' as ps %}
 {% set line = {'dashed': 'border-dashed', 'dotted': 'border-dotted'}[el.builderDividerStyle.value ?? 'solid'] ?? 'border-solid' %}
-<hr class="m-0 border-0 border-t border-line {{ line }}">
+{% set kind = style.get('desktop', 'dvKind') ?: 'plain' %}
+{% set width = style.get('desktop', 'dvWidth') ?: 'full' %}
+{% set text = (el.label ?? '')|trim %}
+{% set ornament = style.get('desktop', 'dvOrnament') ?: 'none' %}
+{% set mid = text or ornament != 'none' %}
+{% if kind == 'plain' and width == 'full' and not mid %}
+	<hr class="m-0 border-0 border-t border-line {{ line }}">
+{% else %}
+	{% set hr = 'm-0 border-0 border-t border-line ' ~ (kind == 'plain' ? line : '') %}
+	<div class="builder-dv builder-dv-{{ kind }} builder-dv-w-{{ width }}{{ mid ? ' builder-dv-mid' }}">
+		<hr class="{{ hr }}">
+		{% if mid %}
+			{% if text %}
+				<span class="builder-dv-text"{{ ps.field(el, 'label') }}>{{ text }}</span>
+			{% elseif ornament == 'dots' %}
+				<span class="builder-dv-orn builder-dv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+			{% else %}
+				<span class="builder-dv-orn" aria-hidden="true">{% if ornament == 'star' %}<svg class="builder-dv-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg>{% else %}<i class="builder-dv-diamond"></i>{% endif %}</span>
+			{% endif %}
+			<hr class="{{ hr }}">
+		{% endif %}
+	</div>
+{% endif %}

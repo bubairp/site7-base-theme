@@ -2,7 +2,8 @@
 	Button: its link, look, size and icon. The icon goes before or after the text, or alone (the text then
 	stays for screen readers), as the Buttons section's icon position (Style: Icon); it can nudge on hover.
 	In a Custom Card filled from the card's link (fill): the item's link, and its own text (Link's label) or
-	the Content List's button text.
+	the Content List's button text. An optional Second line shows small under the text. Style can also make it
+	lift, shine or grow on hover, give it a soft shadow and draw its icon in a circle.
 #}
 {% import '_builder/macros' as b %}
 {% import '_macros/pagestudio' as ps %}
@@ -18,7 +19,12 @@
 	{% set mark = icon ? '<i class="builder-btn-i ' ~ icon ~ '" aria-hidden="true"></i>' : '' %}
 	<a {% if fill %}href="{{ url }}"{% else %}{{ b.linkAttrs(link) }}{% endif %} class="tw-btn tw-btn-{{ look }}{{ size != 'md' ? ' tw-btn-' ~ size }}"{% if place == 'only' %} title="{{ label }}"{% endif %}>
 		{%- if place == 'before' %}{{ mark|raw }}{% endif -%}
-		<span class="{{ place == 'only' ? 'sr-only' }}"{{ ps.field(el, 'linkUrl') }}>{{ label }}</span>
+		{%- set sub = place != 'only' ? (el.label ?? '')|trim : '' -%}
+		{%- if sub -%}
+			<span class="builder-bt-lines"><span{{ ps.field(el, 'linkUrl') }}>{{ label }}</span><small class="builder-bt-sub"{{ ps.field(el, 'label') }}>{{ sub }}</small></span>
+		{%- else -%}
+			<span class="{{ place == 'only' ? 'sr-only' }}"{{ ps.field(el, 'linkUrl') }}>{{ label }}</span>
+		{%- endif -%}
 		{%- if place in ['after', 'only'] %}{{ mark|raw }}{% endif -%}
 	</a>
 {% endif %}

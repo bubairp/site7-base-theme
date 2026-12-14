@@ -322,6 +322,76 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "lift",
+                "label": "Lifts on hover",
+                "description": "A primary button that rises with a soft shadow on hover.",
+                "values": {
+                    "builderButtonStyle": "primary",
+                    "builderButtonSize": "md",
+                    "iconClass": "arrow-right",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "after",
+                            "buttonIconMove": "nudge",
+                            "btHover": "lift"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "shine",
+                "label": "Shine",
+                "description": "A large primary button with a shine that passes on hover.",
+                "values": {
+                    "builderButtonStyle": "primary",
+                    "builderButtonSize": "lg",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "before",
+                            "buttonIconMove": "none",
+                            "btHover": "shine",
+                            "btShadow": "soft"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "icon-circle",
+                "label": "Icon in a circle",
+                "description": "The arrow in a small circle at the end of the button.",
+                "values": {
+                    "builderButtonStyle": "primary",
+                    "builderButtonSize": "md",
+                    "iconClass": "arrow-up-right",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "after",
+                            "buttonIconMove": "nudge",
+                            "btIconChip": "circle",
+                            "btHover": "grow"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "call",
+                "label": "Call to book",
+                "description": "A phone icon in a circle and room for a second line, e.g. \"Free, 30 minutes\".",
+                "values": {
+                    "builderButtonStyle": "primary",
+                    "builderButtonSize": "lg",
+                    "iconClass": "phone",
+                    "builderStyle": {
+                        "desktop": {
+                            "buttonIcon": "before",
+                            "buttonIconMove": "none",
+                            "btIconChip": "circle",
+                            "btHover": "lift"
+                        }
+                    }
+                }
             }
         ],
         "elImage": [

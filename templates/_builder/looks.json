@@ -2131,6 +2131,92 @@
                     }
                 }
             }
+        ],
+        "elAlert": [
+            {
+                "key": "side",
+                "label": "Side line",
+                "description": "A coloured line at the side on a light tint, a small icon.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "alStyle": "side",
+                            "alIcon": "small",
+                            "alDismiss": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "soft",
+                "label": "Soft",
+                "description": "A soft tint of its colour and a large icon in a circle.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "alStyle": "soft",
+                            "alIcon": "large",
+                            "alDismiss": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "outline",
+                "label": "Outline",
+                "description": "A thin outline in its colour, a small icon.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "alStyle": "outline",
+                            "alIcon": "small",
+                            "alDismiss": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "solid",
+                "label": "Solid",
+                "description": "Filled with its colour, for a note that must be seen; can be closed.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "alStyle": "solid",
+                            "alIcon": "small",
+                            "alDismiss": "close"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "top",
+                "label": "Top line",
+                "description": "A coloured line on top, a large icon.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "alStyle": "top",
+                            "alIcon": "large",
+                            "alDismiss": "none"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "notice",
+                "label": "Closable notice",
+                "description": "A soft tint with no icon and a close button; stays closed in that browser.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "alStyle": "soft",
+                            "alIcon": "none",
+                            "alDismiss": "close"
+                        }
+                    }
+                }
+            }
         ]
     }
 }

@@ -14,7 +14,7 @@
 	   formKey: the form's own ids, so two forms on a page keep theirs apart (default: the contact form's);
 	   buttonLabel, thanksTitle: its words; oneColumn: every field full width; labelsHidden: the labels
 	   only for screen readers, each field's placeholder (or label) in the box; buttonAlign: full / left /
-	   center / right #}
+	   center / right; redirectUrl: a page to open once it is sent (empty: the thank-you shows in place) #}
 	{% set formKey = formKey ?? null %}
 	{% set ids = formKey ? {
 		form: formKey, wrapper: formKey ~ '-response', title: formKey ~ '-response-title', message: formKey ~ '-response-message', field: formKey ~ '-field-',
@@ -23,6 +23,7 @@
 	} %}
 	{% set labelsHidden = labelsHidden ?? false %}
 	{% set buttonAlign = buttonAlign ?? 'full' %}
+	{% set redirectUrl = redirectUrl ?? '' %}
 
 	{# Dynamic Button Labels #}
 	{% set submitButtonLabel = (buttonLabel ?? '')|trim ?: "Send Message" %}
@@ -31,7 +32,7 @@
 
 	{% set form = wheelform.form({
         id: form_id,
-        redirect: 'thanks',
+        redirect: redirectUrl ?: 'thanks',
         submitButton: {
             "type": "button",
             "label": "Submit",
@@ -82,6 +83,7 @@
         'data-success-wrapper': ids.wrapper,
         'data-success-message-id': ids.message,
         'data-loading-text': submitButtonLoadingLabel,
+        'data-redirect': redirectUrl ?: false,
         'data-recaptcha-key': getenv('RECAPTCHA_SITE_KEY') ?: parseEnv(craft.app.plugins.getPlugin('wheelform').settings.recaptcha_public ?? ''),
     }, "POST") }}
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">

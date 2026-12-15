@@ -142,6 +142,12 @@ export const initFormValidation = () => {
   }
 
   const handleSuccess = (form, data) => {
+    // The Form element's "After sending, go to" page
+    if (form.dataset.redirect) {
+      window.location.assign(form.dataset.redirect)
+      return
+    }
+
     const wrapperId = form.dataset.successWrapper
     const wrapper = wrapperId ? document.getElementById(wrapperId) : null
     const messageEl = document.getElementById(form.dataset.successMessageId || 'form-response-message')

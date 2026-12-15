@@ -1,6 +1,7 @@
 {#
 	One of the site's forms (Wheelform, _forms/contact), with its own ids so two forms on a page keep theirs apart.
-	Content: the form, its button text and thank-you heading. Style (Element, builder.css .builder-frm-*): what it
+	Content: the form, its button text and thank-you heading, and a page to open once it is sent (redirectLink;
+	empty: the thank-you shows in place of the form). Style (Element, builder.css .builder-frm-*): what it
 	sits on (a card, a border, a soft or dark panel, nothing), how the fields look (the site's, rounded boxes, a line
 	under, filled), labels above or inside the fields, one or two columns or all in one line with the button at the
 	end (a newsletter's email and button; fields wrap, and stack when the element is narrow), and where the button goes.
@@ -18,6 +19,7 @@
 			formKey: 'form-' ~ (el.canonicalId ?? el.id),
 			buttonLabel: el.buttonText ?? '',
 			thanksTitle: el.heading ?? '',
+			redirectUrl: el.redirectLink.url ?? '',
 			oneColumn: columns == 'one',
 			labelsHidden: labels == 'inside',
 			buttonAlign: style.get('desktop', 'frmButton') ?: 'full',

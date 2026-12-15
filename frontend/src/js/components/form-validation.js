@@ -3,6 +3,7 @@
  * Handles validation, AJAX submission, and reCAPTCHA v3.
  */
 import { showFormError, showFormNotice, clearFormMessage } from './form-message.js'
+import { recaptchaToken, warmRecaptcha } from '../utils/recaptcha.js'
 
 export const initFormValidation = () => {
   const initForms = () => {
@@ -10,6 +11,7 @@ export const initFormValidation = () => {
     const forms = document.getElementsByClassName(selector)
 
     Array.from(forms).forEach((form) => {
+      warmRecaptcha(form)
       form.addEventListener('submit', (e) => {
         // 1. Basic Bootstrap Validation
         if (!form.checkValidity()) {
@@ -83,13 +85,9 @@ export const initFormValidation = () => {
 
     setLoader(true)
 
-    // Handle reCAPTCHA if configured
-    if (typeof grecaptcha !== 'undefined' && siteKey) {
-      grecaptcha.ready(() => {
-        grecaptcha.execute(siteKey, { action: 'form_submission' }).then((token) => {
-          performFinalSubmit(token)
-        })
-      })
+    // Handle reCAPTCHA if configured (loads api.js once if not yet loaded)
+    if (siteKey) {
+      recaptchaToken(siteKey, 'form_submission').then(performFinalSubmit)
     } else {
       performFinalSubmit()
     }

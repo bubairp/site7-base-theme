@@ -19,15 +19,16 @@
 </div>
 
 {% if form %}
+	{# reCAPTCHA loads once, on first use (utils/recaptcha.js); Wheelform still pushes a callback #}
+	<script>window.WheelformRecaptcha = window.WheelformRecaptcha || { callbacks: [] };</script>
 	{{ form.open('', {
 		'class': 'needs-validation newsletter-form',
 		'data-ajax': 'true',
 		'data-success-wrapper': responseId,
 		'data-success-message-id': responseId ~ '-message',
 		'data-loading-text': 'Loading...'|t,
-		'data-recaptcha-key': getenv('RECAPTCHA_SITE_KEY')
+		'data-recaptcha-key': getenv('RECAPTCHA_SITE_KEY') ?: parseEnv(craft.app.plugins.getPlugin('wheelform').settings.recaptcha_public ?? '')
 	}, 'POST') }}
-		{{ wheelform.getRecaptchaV3() }}
 		{% if variant == 'outline' %}
 			<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 		{% else %}

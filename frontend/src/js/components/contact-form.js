@@ -3,6 +3,7 @@
  * Handles AJAX submission, reCAPTCHA v3, and loading states.
  */
 import { showFormError, clearFormMessage } from './form-message.js';
+import { recaptchaToken, warmRecaptcha } from '../utils/recaptcha.js';
 
 export const initContactForm = () => {
   const form = document.getElementById('contact-form');
@@ -10,6 +11,8 @@ export const initContactForm = () => {
   const responseMessage = document.getElementById('form-response-message');
   
   if (!form) return;
+
+  warmRecaptcha(form);
 
   const submitBtn = form.querySelector('.wf-submit-btn');
   const spinner = submitBtn?.querySelector('.spinner-border');
@@ -60,12 +63,8 @@ export const initContactForm = () => {
 
     setLoader(true);
 
-    if (typeof grecaptcha !== 'undefined' && siteKey) {
-      grecaptcha.ready(function () {
-        grecaptcha.execute(siteKey, { action: 'contact' }).then(function (token) {
-          submitFormData(token);
-        });
-      });
+    if (siteKey) {
+      recaptchaToken(siteKey, 'contact').then(submitFormData);
     } else {
       submitFormData();
     }

@@ -72,6 +72,8 @@
 		</div>
 	</div>
 
+	{# reCAPTCHA loads once, on first use (utils/recaptcha.js); Wheelform still pushes a callback #}
+	<script>window.WheelformRecaptcha = window.WheelformRecaptcha || { callbacks: [] };</script>
 	{{ form.open("", {
         'novalidate': 'novalidate',
         'id': ids.form,
@@ -80,9 +82,8 @@
         'data-success-wrapper': ids.wrapper,
         'data-success-message-id': ids.message,
         'data-loading-text': submitButtonLoadingLabel,
-        'data-recaptcha-key': getenv('RECAPTCHA_SITE_KEY'),
+        'data-recaptcha-key': getenv('RECAPTCHA_SITE_KEY') ?: parseEnv(craft.app.plugins.getPlugin('wheelform').settings.recaptcha_public ?? ''),
     }, "POST") }}
-	{{ wheelform.getRecaptchaV3() }}
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 		{% for field in form.fields %}
 			{% set isRequired = field.required ?? false %}

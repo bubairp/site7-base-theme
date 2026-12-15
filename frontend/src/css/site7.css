@@ -51,6 +51,7 @@
    ========================================= */
 @source '../../../templates/**/*.twig';
 @source '../js/**/*.js';
-/* The elements' own CSS (css/elements/, files of their own, loaded where an element is): so the theme
-   variables they use (--shadow-lg …) stay in this CSS, which keeps a theme variable only when it is used */
+/* The elements' and sections' own CSS (css/elements/, css/sections/: files of their own, loaded where they are
+   needed): so the theme variables they use (--shadow-lg …) stay in this CSS, which keeps one only when it is used */
 @source './elements/*.css';
+@source './sections/*.css';

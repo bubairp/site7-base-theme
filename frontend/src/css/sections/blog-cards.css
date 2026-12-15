@@ -1,0 +1,133 @@
+/* sections/blog-cards.css: loaded on a page whose HTML has one of the classes below (modules/theme SectionCss);
+   components/sections.css: the shared part */
+
+@layer components {
+  /* ── Blog post cards ─────────────────────────────────────────────── */
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .post-card-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--aged-paper);
+  }
+
+  .post-card-media :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+
+  .post-card:hover .post-card-media img,
+  .work-card:hover .work-card-media img,
+  .project-card:hover .project-card-media img,
+  .product-card:hover .product-card-media img {
+    transform: scale(1.03);
+  }
+
+  .post-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 22px;
+  }
+
+  .post-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.8125rem;
+    color: var(--graphite);
+  }
+
+  .post-card-tag,
+  .product-card-tag {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    border: 1px solid var(--warm-taupe);
+    background-color: var(--parchment);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .post-card-title {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .post-card-title a,
+  .work-card-title a,
+  .project-card-title a,
+  .product-card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .post-card-text {
+    margin-bottom: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--charcoal);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 0.8125rem;
+    color: var(--graphite);
+  }
+
+  .post-card-foot .post-card-link {
+    margin-top: 0;
+  }
+
+  /* List view: image beside the text, hairline between rows */
+  .post-list {
+    display: grid;
+    border-top: 1px solid var(--warm-taupe);
+  }
+
+  .post-list > * {
+    padding-block: 32px;
+    border-bottom: 1px solid var(--warm-taupe);
+  }
+
+  @media (min-width: 768px) {
+    .post-card--row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .post-card--row .post-card-body {
+      padding-top: 0;
+    }
+
+    .post-card--row .post-card-title {
+      font-size: clamp(1.625rem, 2.4vw, 2.125rem);
+    }
+  }
+}

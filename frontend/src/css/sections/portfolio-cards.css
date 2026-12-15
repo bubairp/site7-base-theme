@@ -1,0 +1,100 @@
+/* sections/portfolio-cards.css: loaded on a page whose HTML has one of the classes below (modules/theme SectionCss);
+   components/sections.css: the shared part */
+
+@layer components {
+  /* ── Portfolio project cards: image-led ──────────────────────────── */
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .project-card-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--aged-paper);
+  }
+
+  .project-card-media :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+
+  .project-card-arrow {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-size: 1.25rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s var(--ease-out-soft), transform 0.3s var(--ease-out-soft);
+  }
+
+  .project-card:hover .project-card-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-card-body {
+    padding-top: 18px;
+  }
+
+  .project-card-title {
+    margin-bottom: 4px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .project-card-meta {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--graphite);
+  }
+
+  /* Filter pills (portfolio, shop, gallery tabs) */
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 40px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .filter-pill {
+    display: inline-flex;
+    padding: 9px 18px;
+    border-radius: 9999px;
+    border: 1px solid var(--warm-taupe);
+    background-color: transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .filter-pill:hover {
+    background-color: var(--aged-paper);
+    color: var(--ink);
+  }
+
+  .filter-pill.active {
+    background-color: var(--surface-dark);
+    border-color: var(--ink);
+    color: var(--parchment);
+  }
+}

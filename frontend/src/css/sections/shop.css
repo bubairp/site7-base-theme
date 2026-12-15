@@ -1,0 +1,607 @@
+/* sections/shop.css: loaded on a page whose HTML has one of the classes below (modules/theme SectionCss);
+   components/sections.css: the shared part */
+
+/* =========================================
+   SHOP: product page and card price
+   ========================================= */
+@layer components {
+  .product-card-price {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-weight);
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-right: auto;
+  }
+
+  .product-card-foot {
+    gap: 14px;
+  }
+
+  /* Product hero */
+  .product-hero {
+    padding-block: 32px 72px;
+  }
+
+  @media (min-width: 1024px) {
+    .product-hero { padding-block: 40px 96px; }
+  }
+
+  .product-grid {
+    display: grid;
+    gap: 40px;
+    margin-top: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    .product-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 72px;
+      align-items: start;
+    }
+  }
+
+  .product-main {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--aged-paper);
+  }
+
+  .product-main .swiper-slide,
+  .product-zoom,
+  .product-zoom :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-zoom {
+    position: relative;
+    cursor: zoom-in;
+  }
+
+  .product-zoom img {
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+
+  .product-zoom:hover img {
+    transform: scale(1.03);
+  }
+
+  .product-zoom-icon {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background-color: var(--parchment);
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .product-zoom:hover .product-zoom-icon {
+    opacity: 1;
+  }
+
+  .product-nav.swiper-button-next,
+  .product-nav.swiper-button-prev {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--parchment);
+    color: var(--ink);
+    box-shadow: var(--shadow-float);
+  }
+
+  .product-nav::after {
+    font-size: 14px !important;
+    font-weight: 700;
+  }
+
+  .product-thumbs {
+    margin-top: 12px;
+  }
+
+  .product-thumb {
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+
+  .product-thumb.swiper-slide-thumb-active {
+    opacity: 1;
+    border-color: var(--accent);
+  }
+
+  .product-thumb :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Details column */
+  @media (min-width: 1024px) {
+    .product-info {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  .product-title {
+    margin: 16px 0 12px;
+    font-size: clamp(2.375rem, 4vw, 3.5rem);
+    line-height: 1.05;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--graphite);
+  }
+
+  .product-rating a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--warm-taupe);
+    text-underline-offset: 4px;
+  }
+
+  .product-stars,
+  .product-stars .text-warning {
+    color: var(--accent);
+  }
+
+  .product-price-row {
+    margin-top: 24px;
+  }
+
+  .product-price {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-weight);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  /* Sale price (_macros/price.twig): sale price, the old price struck in Graphite,
+     and a terracotta discount pill. Used by .product-price and .product-card-price. */
+  .product-price.is-sale,
+  .product-card-price.is-sale {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+
+  .price-was {
+    font-size: 0.6em;
+    color: var(--graphite);
+    text-decoration-thickness: 1px;
+  }
+
+  .price-badge {
+    align-self: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+    font-family: var(--body-font-family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .product-card-price.is-sale {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .product-lead {
+    margin-top: 20px;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--charcoal);
+  }
+
+  /* Book: author byline under the title */
+  .product-byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: var(--graphite);
+    text-decoration: none;
+  }
+
+  .product-byline strong {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--warm-taupe);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .product-byline:hover strong {
+    text-decoration-color: var(--accent);
+  }
+
+  .product-byline-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-dark);
+    color: var(--parchment);
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-weight);
+  }
+
+  .product-byline-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Book details: Aged Paper panel, icon + small label + value */
+  .book-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin: 28px 0 0;
+    padding: 22px 24px;
+    border-radius: var(--radius-base);
+    background-color: var(--aged-paper);
+  }
+
+  .book-detail {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-content: start;
+  }
+
+  @media (max-width: 639.98px) {
+    .book-details { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* An odd last item (usually ISBN) takes the full row */
+  .book-detail:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .book-detail .ti {
+    grid-row: span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background-color: var(--parchment);
+    color: var(--accent);
+    font-size: 1.125rem;
+  }
+
+  .book-detail dt {
+    align-self: end;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--graphite);
+  }
+
+  .book-detail dd {
+    margin: 0;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .product-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .product-actions .product-buy {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .product-share {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--warm-taupe);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .product-share:hover {
+    background-color: var(--aged-paper);
+    border-color: var(--ink);
+  }
+
+  .product-share-done {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: var(--surface-dark);
+    color: var(--parchment);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .product-share.is-copied .product-share-done {
+    opacity: 1;
+  }
+
+  .product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .product-tags li {
+    padding: 5px 12px;
+    border: 1px solid var(--warm-taupe);
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    color: var(--graphite);
+  }
+
+  .product-specs {
+    margin-top: 36px;
+    border-top: 1px solid var(--warm-taupe);
+  }
+
+  .product-specs-title {
+    margin: 0;
+    padding: 18px 0 6px;
+    font-family: var(--body-font-family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .product-specs dl {
+    margin: 0;
+  }
+
+  .product-specs dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--warm-taupe) 70%, transparent);
+    font-size: 0.9375rem;
+  }
+
+  .product-specs dt {
+    color: var(--graphite);
+  }
+
+  .product-specs dd {
+    margin: 0;
+    text-align: right;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Author card (books) */
+  .product-author-card {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px;
+    border-radius: var(--radius-card);
+    background-color: var(--aged-paper);
+  }
+
+  @media (min-width: 768px) {
+    .product-author-card { flex-direction: row; align-items: center; padding: 40px 48px; }
+  }
+
+  .product-author-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 9999px;
+    object-fit: cover;
+  }
+
+  .product-author-name {
+    margin-bottom: 8px;
+    font-size: 1.75rem;
+  }
+
+  .product-author-name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product-author-text {
+    color: var(--charcoal);
+  }
+
+  /* Highlight quote band */
+  .product-quote {
+    padding-block: 80px;
+    background-color: var(--surface-dark);
+    text-align: center;
+  }
+
+  @media (min-width: 1024px) {
+    .product-quote { padding-block: 112px; }
+  }
+
+  .product-quote figure {
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  .product-quote blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--heading-font-family);
+    font-weight: var(--quote-weight);
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.25;
+    color: var(--parchment);
+  }
+
+  .product-quote figcaption {
+    margin-top: 24px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--parchment) 70%, var(--accent));
+  }
+
+  .product-reviews {
+    border-top: 1px solid var(--warm-taupe);
+  }
+}
+
+@layer components {
+  .product-main {
+    --swiper-navigation-color: var(--ink);
+    --swiper-theme-color: var(--accent);
+  }
+}
+
+@layer components {
+  .product-card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Grid items default to min-width:auto, which lets the Swiper gallery grow without
+     limit on one-column (mobile) layouts. Pin the column and its children. */
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    .product-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  }
+
+  .product-grid > * {
+    min-width: 0;
+  }
+}
+
+@layer components {
+  /* Numbered feature cards in the product story */
+  .product-story .services-block .service-card-title {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+}
+
+@layer components {
+  /* Product category page */
+  .category-eyebrow {
+    display: block;
+    margin: 18px 0 0;
+  }
+
+  .category-eyebrow + .page-hero-title {
+    margin-top: 8px;
+  }
+
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  /* On a photo banner (layout 3) the pills turn light: Parchment outline and text,
+     the current category filled Parchment with Ink text */
+  .page-hero-slide.is-cover .filter-pill {
+    border-color: color-mix(in srgb, var(--parchment) 55%, transparent);
+    color: var(--parchment);
+    backdrop-filter: blur(6px);
+    background-color: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+
+  .page-hero-slide.is-cover .filter-pill:hover {
+    border-color: var(--parchment);
+    background-color: color-mix(in srgb, var(--parchment) 16%, transparent);
+    color: var(--parchment);
+  }
+
+  .page-hero-slide.is-cover .filter-pill.active {
+    border-color: var(--parchment);
+    background-color: var(--parchment);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* App store badges: the artwork is white, so it sits on an Ink pill */
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 8px 0 0;
+    padding: 9px 16px;
+    border-radius: 12px;
+    background-color: var(--surface-dark);
+    transition: background-color 0.2s;
+  }
+
+  .app-badge:hover {
+    background-color: var(--accent);
+  }
+
+  .app-badge :is(picture, img) {
+    display: block;
+    height: 26px;
+    width: auto;
+  }
+}

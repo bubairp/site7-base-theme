@@ -1,0 +1,79 @@
+/* sections/product-cards.css: loaded on a page whose HTML has one of the classes below (modules/theme SectionCss);
+   components/sections.css: the shared part */
+
+@layer components {
+  /* ── Product cards ───────────────────────────────────────────────── */
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .product-card-media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--aged-paper);
+  }
+
+  .product-card-media :is(a, picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-card-media img {
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+
+  .product-card-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+  }
+
+  .product-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 18px;
+  }
+
+  .product-card-title {
+    margin-bottom: 4px;
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  .product-card-text {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    color: var(--graphite);
+  }
+
+  .product-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .product-card-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    color: var(--graphite);
+  }
+
+  .product-card-rating .text-warning {
+    color: var(--accent);
+  }
+
+  .product-card-link {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,133 @@
+/* sections/portfolio-detail.css: loaded on a page whose HTML has one of the classes below (modules/theme SectionCss);
+   components/sections.css: the shared part */
+
+/* Portfolio detail (DESIGN.md §8): logo, title and tags; wide cover; lead beside the
+   project facts; then the page-builder story and the More work slider */
+@layer components {
+  .portfolio-head {
+    padding-block: 48px 32px;
+  }
+
+  @media (min-width: 1024px) {
+    .portfolio-head { padding-block: 72px 40px; }
+  }
+
+  .portfolio-logo {
+    margin-bottom: 20px;
+  }
+
+  .portfolio-logo img {
+    display: block;
+    height: 32px;
+    width: auto;
+  }
+
+  /* Title uses the global h1 size (typography.css) */
+  .portfolio-title {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .portfolio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-tags li {
+    padding: 6px 14px;
+    border: 1px solid var(--warm-taupe);
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .portfolio-cover {
+    aspect-ratio: 1.94;
+    margin-bottom: 16px;
+    border-radius: var(--radius-card);
+    object-fit: cover;
+    background-color: var(--aged-paper);
+  }
+
+  .portfolio-intro {
+    display: grid;
+    gap: 32px;
+    padding-block: 32px 40px;
+    border-bottom: 1px solid var(--warm-taupe);
+  }
+
+  @media (min-width: 1024px) {
+    .portfolio-intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 72px;
+      padding-block: 48px 56px;
+    }
+  }
+
+  .portfolio-lead {
+    margin: 0;
+    font-family: var(--heading-font-family);
+    font-weight: var(--quote-weight);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.3;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .portfolio-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    margin: 0;
+  }
+
+  .portfolio-facts > div {
+    padding-block: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--warm-taupe) 70%, transparent);
+  }
+
+  .portfolio-facts dt {
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .portfolio-facts dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .portfolio-fact-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .portfolio-date {
+    margin: 16px 0 0;
+    font-size: 0.875rem;
+    color: var(--graphite);
+  }
+
+  .portfolio-story {
+    padding-top: 24px;
+  }
+
+  .portfolio-more .project-card-media {
+    background-color: var(--parchment);
+  }
+}

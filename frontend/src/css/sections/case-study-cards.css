@@ -1,0 +1,337 @@
+/* sections/case-study-cards.css: loaded on a page whose HTML has one of the classes below (modules/theme SectionCss);
+   components/sections.css: the shared part */
+
+@layer components {
+  /* ── Case study cards ────────────────────────────────────────────── */
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--radius-card);
+    background-color: var(--aged-paper);
+    overflow: hidden;
+    transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft);
+  }
+
+  .work-card:hover {
+    box-shadow: var(--shadow-float);
+  }
+
+  .work-card-media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .work-card-media :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+
+  .work-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 28px 28px 30px;
+  }
+
+  .work-card-eyebrow,
+  .award-card-eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .work-card-title {
+    margin-bottom: 10px;
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+
+  .work-card-text {
+    margin-bottom: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--charcoal);
+  }
+
+  .work-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-card-tags li {
+    padding: 3px 10px;
+    border-radius: 9999px;
+    border: 1px solid var(--warm-taupe);
+    font-size: 0.75rem;
+    color: var(--graphite);
+  }
+
+  .work-card-link {
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  /* List view: matches the Blogs list. Each case study is a bordered Parchment card,
+     16:10 image beside the text, industry pill, skill pills and link in the foot row. */
+  .work-list {
+    display: grid;
+    gap: 20px;
+  }
+
+  .work-card--row {
+    height: auto;
+    padding: 20px;
+    border: 1px solid var(--warm-taupe);
+    background-color: var(--parchment);
+    transition: border-color 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft), transform 0.3s var(--ease-out-soft);
+  }
+
+  .work-card--row:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--warm-taupe));
+    box-shadow: var(--shadow-float);
+  }
+
+  .work-card--row .work-card-media {
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+  }
+
+  .work-card--row .work-card-body {
+    padding: 22px 0 0;
+  }
+
+  .work-card--row .work-card-eyebrow {
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    border: 1px solid var(--warm-taupe);
+    background-color: var(--parchment);
+    font-size: 0.6875rem;
+  }
+
+  .work-card--row .work-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-top: 6px;
+  }
+
+  .work-card--row .work-card-tags {
+    margin: 0;
+  }
+
+  .work-card--row .work-card-link {
+    margin: 0 0 0 auto;
+    padding-top: 0;
+  }
+
+  @media (min-width: 768px) {
+    .work-card--row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 40px;
+      align-items: center;
+      padding: 24px 32px 24px 24px;
+    }
+
+    .work-card--row .work-card-body {
+      padding: 0;
+    }
+
+    .work-card--row .work-card-title {
+      font-size: clamp(1.625rem, 2.4vw, 2.125rem);
+      line-height: 1.2;
+    }
+  }
+
+  /* Gallery album card (Image Gallery block): the case-study card surface, whole card
+     opens the lightbox. Title is a span inside the link, so set the heading voice here. */
+  .album-card-wrap {
+    height: 100%;
+  }
+
+  .album-card {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .album-card .work-card-eyebrow,
+  .album-card-title {
+    display: block;
+  }
+
+  .album-card-title {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-weight);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  /* .gallery-section rounds every gallery image; the card already clips its corners */
+  .album-card-wrap .album-card .work-card-media :is(picture, img) {
+    border-radius: 0;
+  }
+
+  .album-card:hover .work-card-media img {
+    transform: scale(1.03);
+  }
+
+  .album-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Gallery albums as a thumbs slider: wide cover with the album text over an Ink
+     gradient (as banner layout 3), and a strip of covers below to switch albums. */
+  .album-feature {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background-color: var(--aged-paper);
+    color: var(--parchment);
+    text-decoration: none;
+  }
+
+  @media (min-width: 768px) {
+    .album-feature { aspect-ratio: 16 / 9; }
+  }
+
+  .gallery-section .album-thumbs .album-feature :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+
+  .album-feature:hover img {
+    transform: scale(1.03);
+  }
+
+  .album-feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, color-mix(in srgb, var(--surface-dark) 78%, transparent) 0%, color-mix(in srgb, var(--surface-dark) 25%, transparent) 45%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .album-feature-body {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .album-feature-body { padding: 40px; }
+  }
+
+  .album-feature-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--parchment) 85%, transparent);
+  }
+
+  .album-feature-title {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-weight);
+    font-size: clamp(1.75rem, 3.2vw, 2.8125rem);
+    line-height: 1.1;
+    color: var(--parchment);
+  }
+
+  .album-feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-weight: 600;
+    color: var(--parchment);
+  }
+
+  .album-feature-link i {
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+
+  .album-feature:hover .album-feature-link i {
+    transform: translateX(4px);
+  }
+
+  .album-feature:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .album-thumb {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .album-thumb:hover,
+  .album-thumb.swiper-slide-thumb-active {
+    opacity: 1;
+  }
+
+  .album-thumb-media {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .album-thumb.swiper-slide-thumb-active .album-thumb-media {
+    border-color: var(--accent);
+  }
+
+  .gallery-section .album-thumbs .album-thumb-media :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .album-thumb-title {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .album-thumbs-nav {
+    top: 50%;
+  }
+
+  /* Masonry view: Shuffle floats the items, so cards keep their own height */
+  .work-masonry .work-card {
+    height: auto;
+  }
+}

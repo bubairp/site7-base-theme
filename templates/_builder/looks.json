@@ -2654,6 +2654,22 @@
                         }
                     }
                 }
+            },
+            {
+                "key": "one-line",
+                "label": "One line",
+                "description": "No box: the fields and the button in one line, labels inside: for a newsletter's email.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "frmBox": "none",
+                            "frmFields": "boxed",
+                            "frmLabels": "inside",
+                            "frmColumns": "inline",
+                            "frmButton": "left"
+                        }
+                    }
+                }
             }
         ],
         "elGallery": [

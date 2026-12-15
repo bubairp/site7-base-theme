@@ -1,0 +1,30 @@
+/* elements/form.css: loaded by the element templates that call builderCss('form') (components/builder.css: the shared part) */
+
+/* Form element (elForm): what it sits on and how its fields look (Style). The site's fields (form.css) stay
+   as they are unless another look is picked. */
+.builder-frm { padding: 1.5rem; }
+@media (min-width: 64rem) { .builder-frm { padding: 2rem; } }
+.builder-frm-box-none { padding: 0; }
+.builder-frm-box-bordered { border: 1px solid var(--color-line); border-radius: var(--radius-card); }
+.builder-frm-box-soft { background: color-mix(in srgb, var(--color-strong) 5%, transparent); border-radius: var(--radius-card); }
+.builder-frm-box-dark { background: var(--surface-dark); color: var(--on-dark); border-radius: var(--radius-card); }
+.builder-frm-fields-boxed :is(.tw-form-control, .tw-form-select) { border-radius: calc(var(--radius-card) / 2); }
+.builder-frm-fields-boxed textarea.tw-form-control { border-radius: calc(var(--radius-card) / 2); }
+.builder-frm-fields-line :is(.tw-form-control, .tw-form-select) { padding-left: 0; padding-right: 0; border-width: 0 0 1px; border-radius: 0; background-color: transparent; box-shadow: none; }
+.builder-frm-fields-line .tw-form-select { padding-right: 2rem; background-position: right 0.25rem center; }
+.builder-frm-fields-line :is(.tw-form-control, .tw-form-select):focus { box-shadow: 0 1px 0 0 var(--accent); }
+.builder-frm-fields-filled :is(.tw-form-control, .tw-form-select) { border-color: transparent; border-radius: calc(var(--radius-card) / 2); background-color: color-mix(in srgb, var(--color-strong) 7%, transparent); }
+.builder-frm-fields-filled :is(.tw-form-control, .tw-form-select):focus { border-color: var(--accent); }
+
+/* All in one line: the form is the row (its field grid steps aside), fields share it, the button sits at the end
+   on the fields' line; a message box or a choice list takes a line of its own; narrow, everything stacks */
+.builder-frm-inline { container-type: inline-size; }
+.builder-frm-inline form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; }
+.builder-frm-inline form > .grid { display: contents; }
+.builder-frm-inline form > .grid > * { flex: 1 1 12rem; min-width: 0; }
+.builder-frm-inline form > .grid > :has(textarea, .tw-form-checkbox, .tw-form-radio) { flex-basis: 100%; }
+.builder-frm-inline form > :has(> .wf-submit-btn) { flex: 0 0 auto; padding-top: 0; }
+@container (max-width: 22rem) {
+  .builder-frm-inline form > .grid > *, .builder-frm-inline form > :has(> .wf-submit-btn) { flex-basis: 100%; }
+  .builder-frm-inline .wf-submit-btn { width: 100%; }
+}

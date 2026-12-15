@@ -1,0 +1,25 @@
+/* elements/divider.css: loaded by the element templates that call builderCss('divider') (components/builder.css: the shared part) */
+
+/* Divider (elDivider): plain, double, fading or a wave; full, wide, half or short; text or an ornament in the
+   middle (Style). The lines are hr, so lineColor (--bs-line) and lineWeight still apply. */
+.builder-dv { --dv: var(--bs-line, var(--color-line)); display: flex; align-items: center; gap: 1rem; width: 100%; margin-inline: auto; }
+.text-left > .builder-dv { margin-inline: 0 auto; }
+.text-right > .builder-dv { margin-inline: auto 0; }
+.builder-el:has(> .builder-dv) { align-self: stretch; width: 100%; }
+.builder-dv hr { flex: 1 1 0; min-width: 0; }
+.builder-dv-w-wide { width: 75%; }
+.builder-dv-w-half { width: 50%; }
+.builder-dv-w-short { width: 4rem; }
+.builder-dv-w-short.builder-dv-mid { width: 10rem; }
+.builder-dv-double hr { border-top-style: double; border-top-width: 4px; }
+.builder-line-color .builder-dv-double hr, .builder-dv-double hr { border-top-color: var(--dv); }
+.builder-dv-fade hr { border-top-color: transparent; border-image: linear-gradient(to right, transparent, var(--dv) 30%, var(--dv) 70%, transparent) 1; }
+.builder-dv-fade.builder-dv-mid hr:first-child { border-image: linear-gradient(to right, transparent, var(--dv)) 1; }
+.builder-dv-fade.builder-dv-mid hr:last-child { border-image: linear-gradient(to left, transparent, var(--dv)) 1; }
+.builder-dv-wave hr { height: 0.5rem; border: 0 !important; background: var(--dv); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left center / 1rem 0.5rem; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left center / 1rem 0.5rem; }
+.builder-dv-text { flex-shrink: 0; max-width: 70%; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-body); text-align: center; }
+.builder-dv-orn { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.375rem; color: var(--accent); }
+.builder-dv-diamond { display: block; width: 0.5rem; height: 0.5rem; background: currentColor; transform: rotate(45deg); }
+.builder-dv-star { display: block; width: 0.875rem; height: 0.875rem; }
+.builder-dv-dots i { display: block; width: 0.3rem; height: 0.3rem; border-radius: 999px; background: currentColor; }
+[data-theme="dark"] .builder-dv-orn:not([data-theme="dark"] [data-theme="light"] *) { color: var(--on-dark); }

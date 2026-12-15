@@ -1,0 +1,36 @@
+/* elements/contact-info.css: loaded by the element templates that call builderCss('contact-info') (components/builder.css: the shared part) */
+
+/* Contact Info (elContactInfo.twig): the General settings' address, phone, email and hours; in boxes, a list
+   or one line; each box (Style) */
+.builder-ci-items { gap: 1.5rem; }
+.builder-ci-item { min-width: 0; }
+.builder-ci-boxes .builder-ci-item { padding: 1.5rem; border-radius: var(--radius-card); }
+.builder-ci-box-soft.builder-ci-boxes .builder-ci-item { background-color: var(--surface-alt); }
+.builder-ci-box-bordered.builder-ci-boxes .builder-ci-item { border: 1px solid var(--color-line); }
+.builder-ci-box-raised.builder-ci-boxes .builder-ci-item { background-color: var(--surface); box-shadow: var(--shadow-float); }
+.builder-ci-box-none.builder-ci-boxes .builder-ci-item { padding: 0; }
+.builder-ci-title { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 1rem; font-family: var(--heading-font-family); font-size: 1.25rem; font-weight: 600; color: var(--color-strong); }
+.builder-ci-i { color: var(--accent); }
+.builder-ci-icon-circle .builder-ci-i { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background-color: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 1.125rem; }
+.builder-ci-value { font-size: 1rem; font-weight: 500; line-height: 1.6; color: var(--color-body); }
+.builder-ci-value a { color: var(--color-strong); font-weight: 600; text-decoration: none; }
+.builder-ci-value a:hover { color: var(--accent); }
+.builder-ci-value p { margin: 0; }
+.builder-ci-hours { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.builder-ci-hours :is(th, td) { padding: 0.25rem 0; text-align: left; font-weight: 400; }
+.builder-ci-hours th { padding-right: 1rem; font-weight: 600; color: var(--color-strong); }
+.builder-ci-list .builder-ci-items { display: flex; flex-direction: column; gap: 0; }
+.builder-ci-list .builder-ci-item { display: grid; grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem 0; border-bottom: 1px solid var(--color-line); }
+/* The title beside its value only with room for both (a narrow column, a phone: the value under it) */
+@container (min-width: 28rem) { .builder-ci-list .builder-ci-item { grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 1rem; } }
+.builder-ci-value { min-width: 0; overflow-wrap: anywhere; }
+.builder-ci-list .builder-ci-title { margin: 0; font-size: 1rem; }
+.builder-ci-inline .builder-ci-items { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; }
+.builder-ci-inline .builder-ci-item { display: flex; align-items: center; gap: 0.5rem; }
+.builder-ci-inline .builder-ci-title { margin: 0; font-size: 1rem; }
+.builder-ci-inline .builder-ci-hours { width: auto; }
+
+/* Contact Info: the social links, round icons */
+.builder-ci-social { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.builder-ci-social a { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-line); border-radius: 9999px; font-size: 1.25rem; color: var(--color-body); text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.builder-ci-social a:hover { background-color: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }

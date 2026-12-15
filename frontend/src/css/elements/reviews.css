@@ -1,0 +1,12 @@
+/* elements/reviews.css: loaded by the element templates that call builderCss('reviews') (components/builder.css: the shared part) */
+
+/* Reviews (elReviews.twig): the platforms' overall ratings, and each review's card (Style); the card itself is
+   the Reviews section's (.review-card) */
+.builder-rv { display: flex; flex-direction: column; gap: 2rem; }
+.builder-rv-badges { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.builder-rv-badge { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border: 1px solid var(--color-line); border-radius: var(--radius-card); background-color: var(--surface-alt); text-decoration: none; }
+.builder-rv-masonry { column-gap: 1.5rem; }
+.builder-rv-card-bordered .review-card { background-color: transparent; }
+.builder-rv-card-raised .review-card { border-color: transparent; background-color: var(--surface); box-shadow: var(--shadow-float); }
+.builder-rv-card-plain .review-card { padding: 0; border: 0; background-color: transparent; }
+.builder-rv-missing { margin: 0; padding: 0.75rem 1rem; border: 1px dashed var(--color-line); border-radius: var(--radius-card); background-color: var(--surface-alt); font-size: 0.875rem; color: var(--color-muted); }

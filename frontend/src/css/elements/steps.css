@@ -1,0 +1,74 @@
+/* elements/steps.css: loaded by the element templates that call builderCss('steps') (components/builder.css: the shared part) */
+
+/* Steps (elSteps.twig), as the Our Process section: a marker (the step's icon with its number on the corner, or
+   the number) and the words; in cards in a row, on a timeline (a line through the markers), one under another
+   (a line on the left) or in a zigzag (a line in the middle). Style: the card, the text's alignment, the time */
+.builder-st { --st-accent: var(--accent); --st-line: color-mix(in srgb, var(--accent) 35%, transparent); }
+.builder-st-list { margin: 0; padding: 0; list-style: none; gap: 1.5rem; }
+.builder-st-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.builder-st-marker { position: relative; z-index: 1; display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 5rem; height: 5rem; border: 4px solid var(--body-bg); border-radius: 1rem; background-color: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-md); }
+.builder-st-icon { display: flex; width: 3rem; height: 3rem; }
+.builder-st-icon img { filter: brightness(0) invert(1); }
+.builder-st-badge { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: 1.875rem; height: 1.875rem; border: 2px solid var(--st-accent); border-radius: 9999px; background-color: var(--surface); color: var(--st-accent); font-size: 0.8rem; font-weight: 700; translate: 35% -35%; box-shadow: var(--shadow-sm); }
+.builder-st-number { font-size: 1.5rem; font-weight: 700; }
+.builder-st-body { display: flex; flex: 1; flex-direction: column; gap: 0.5rem; }
+.builder-st-title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; color: var(--color-strong); }
+.builder-st-no { margin-right: 0.35em; color: var(--st-accent); font-weight: 800; }
+.builder-st-text { font-size: 0.9375rem; line-height: 1.6; color: var(--color-body); }
+.builder-st-text > :last-child { margin-bottom: 0; }
+.builder-st-time { display: inline-block; align-self: flex-start; margin-top: auto; padding: 0.375rem 1.2rem; border: 1px solid var(--color-line); border-radius: 9999px; background-color: var(--surface-alt); color: var(--st-accent); font-size: 0.75rem; font-weight: 600; }
+.builder-st-center .builder-st-item { align-items: center; text-align: center; }
+.builder-st-center .builder-st-body { align-items: center; }
+.builder-st-center .builder-st-time { align-self: center; }
+/* The card: around the whole step in a row, around the words in a column */
+.builder-st:is(.builder-st-cards, .builder-st-timeline) .builder-st-item,
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-body { padding: 1.5rem; border-radius: var(--radius-card); }
+.builder-st-card-bordered:is(.builder-st-cards, .builder-st-timeline) .builder-st-item,
+.builder-st-card-bordered:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-body { border: 1px solid var(--color-line); background-color: var(--surface); box-shadow: var(--shadow-sm); }
+.builder-st-card-soft:is(.builder-st-cards, .builder-st-timeline) .builder-st-item,
+.builder-st-card-soft:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-body { background-color: var(--surface-alt); }
+.builder-st-card-raised:is(.builder-st-cards, .builder-st-timeline) .builder-st-item,
+.builder-st-card-raised:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-body { background-color: var(--surface); box-shadow: var(--shadow-float); }
+.builder-st-card-none:is(.builder-st-cards, .builder-st-timeline) .builder-st-item { padding: 0; }
+.builder-st:is(.builder-st-cards, .builder-st-timeline) .builder-st-marker { margin-bottom: 1.5rem; }
+.builder-st:is(.builder-st-cards, .builder-st-timeline) .builder-st-time { margin-top: 0.5rem; }
+/* Timeline: a line through the markers, from the first's middle to the last's (on a wide enough element) */
+.builder-st-timeline .builder-st-marker { margin-top: 0.5rem; }
+@container (min-width: 36rem) {
+  .builder-st-timeline .builder-st-list { gap: 0; }
+  .builder-st-timeline .builder-st-item { padding-inline: 0.75rem; }
+  .builder-st-timeline .builder-st-item::before { content: ''; position: absolute; top: calc(2.5rem + 0.5rem + (var(--st-pad, 0rem))); left: 0; right: 0; height: 3px; background-color: var(--st-line); }
+  .builder-st-timeline.builder-st-card-none .builder-st-item:first-child::before { left: 50%; }
+  .builder-st-timeline.builder-st-card-none .builder-st-item:last-child::before { right: 50%; }
+  .builder-st-timeline:not(.builder-st-card-none) .builder-st-item { --st-pad: 1.5rem; }
+}
+/* One under another, and the zigzag: a line through the markers */
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-list { position: relative; display: flex; flex-direction: column; gap: 2.5rem; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-list::before { content: ''; position: absolute; top: 0; bottom: 0; left: 2.25rem; width: 3px; background-color: var(--st-line); }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-item { padding-left: 6rem; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-marker { position: absolute; top: 0; left: 0; width: 4.5rem; height: 4.5rem; border: 3px solid var(--st-accent); border-radius: 0.75rem; background-color: var(--surface); color: var(--st-accent); }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-icon img { filter: none; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-icon { width: 2.5rem; height: 2.5rem; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-badge { display: none; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-body { position: relative; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-title { padding-right: 6rem; font-size: 1.35rem; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-time { position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; border-radius: 0.5rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag).builder-st-card-none .builder-st-time { top: 0; right: 0; }
+.builder-st:is(.builder-st-vertical, .builder-st-zigzag) .builder-st-item:last-child .builder-st-body { border-style: dashed; border-width: 2px; }
+/* A phone or a narrow column: smaller markers, the time on its own line above the title (not over it) */
+@container (max-width: 30rem) {
+  .builder-st.builder-st-vertical .builder-st-item, .builder-st.builder-st-zigzag .builder-st-item { padding-left: 4rem; }
+  .builder-st.builder-st-vertical .builder-st-list::before, .builder-st.builder-st-zigzag .builder-st-list::before { left: 1.4rem; }
+  .builder-st.builder-st-vertical .builder-st-marker, .builder-st.builder-st-zigzag .builder-st-marker { width: 3rem; height: 3rem; border-radius: 0.5rem; }
+  .builder-st.builder-st-vertical .builder-st-icon, .builder-st.builder-st-zigzag .builder-st-icon { width: 1.5rem; height: 1.5rem; }
+  .builder-st.builder-st-vertical .builder-st-body, .builder-st.builder-st-zigzag .builder-st-body { padding: 1.25rem; }
+  .builder-st.builder-st-vertical .builder-st-title, .builder-st.builder-st-zigzag .builder-st-title { padding-right: 0; font-size: 1.2rem; }
+  .builder-st.builder-st-vertical .builder-st-time, .builder-st.builder-st-zigzag .builder-st-time { position: static; margin: 0 0 0.75rem; }
+}
+@container (min-width: 56rem) {
+  .builder-st.builder-st-zigzag .builder-st-list::before { left: 50%; margin-left: -1.5px; }
+  .builder-st.builder-st-zigzag .builder-st-item { padding-left: 0; }
+  .builder-st.builder-st-zigzag .builder-st-marker { left: 50%; translate: -50% 0; }
+  .builder-st-zigzag .builder-st-body { width: calc(50% - 4rem); }
+  .builder-st-zigzag .builder-st-item:nth-child(odd) .builder-st-body { margin-left: auto; }
+}

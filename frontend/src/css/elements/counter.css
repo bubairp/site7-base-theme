@@ -1,0 +1,27 @@
+/* elements/counter.css: loaded by the element templates that call builderCss('counter') (components/builder.css: the shared part) */
+
+/* Counter (elCounter): what it sits on, the number's size, the icon above, beside or in a circle (Style).
+   L is the size it always had. Centred or right when the element's text is. */
+.builder-ct { display: flex; flex-direction: column; gap: 0.75rem; color: var(--color-body); }
+.text-center .builder-ct { align-items: center; }
+.text-right .builder-ct { align-items: flex-end; }
+.builder-ct-soft, .builder-ct-bordered, .builder-ct-dark { padding: 1.5rem; border-radius: var(--radius-card); }
+.builder-ct-soft { background: var(--surface-alt); }
+.builder-ct-bordered { border: 1px solid var(--color-line); background: var(--body-bg); }
+.builder-ct-dark { background: var(--surface-dark); }
+.builder-ct-line { padding: 0.25rem 0 0.25rem 1.25rem; border-left: 3px solid var(--accent); }
+.builder-el:has(> :is(.builder-ct-soft, .builder-ct-bordered, .builder-ct-dark)) { align-self: stretch; width: 100%; }
+.builder-ct-size-sm .builder-ct-num { font-size: 1.875rem; }
+.builder-ct-size-md .builder-ct-num { font-size: 2.25rem; }
+.builder-ct-size-lg .builder-ct-num { font-size: 3rem; }
+.builder-ct-size-xl .builder-ct-num { font-size: clamp(3rem, 6vw, 4.5rem); letter-spacing: -0.02em; }
+.builder-ct-icon { display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; line-height: 1; color: var(--accent); }
+.builder-ct > .builder-ct-icon { align-self: flex-start; }
+.text-center .builder-ct > .builder-ct-icon { align-self: center; }
+.text-right .builder-ct > .builder-ct-icon { align-self: flex-end; }
+.builder-ct-icon-beside { flex-direction: row; align-items: center; gap: 1rem; }
+.builder-ct-icon-beside > .builder-ct-icon { align-self: center; }
+.text-center .builder-ct-icon-beside { justify-content: center; }
+.builder-ct-icon-beside .builder-ct-icon { font-size: 2.5rem; }
+.builder-ct-icon-circle .builder-ct-icon { width: 3.5rem; height: 3.5rem; border-radius: 999px; font-size: 1.625rem; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+[data-theme="dark"] .builder-ct-icon:not([data-theme="dark"] [data-theme="light"] *) { color: var(--on-dark); }

@@ -10,6 +10,8 @@
 	{% set editing = ps.editing()|trim == '1' %}
 	{% set source = (entry.previewSection ?? null) ? entry.previewSection.value : null %}
 	{% set samples = customCardSamples(source ?: 'blogs', 3) %}
+	{# The cards sit in a Content List's grid here: its CSS (css/elements/content-list.css) #}
+	{% do builderCss('elContentList') %}
 	{# In Page Studio one card, with a picture when an item has one, so every part shows #}
 	<section class="block-section">
 		<div class="container mx-auto px-4 py-12">

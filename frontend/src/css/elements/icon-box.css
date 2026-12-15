@@ -1,0 +1,52 @@
+/* elements/icon-box.css: loaded by the element templates that call builderCss('icon-box') (components/builder.css: the shared part) */
+
+/* Icon Box and Image Box (elIconBox, elImageBox): the icon or picture above, beside (only when the box is wide
+   enough, a container query) or behind the words; the icon's shape and size; the picture's shape; the link. */
+.builder-bx { height: 100%; }
+
+/* Beside the words: the box is a container (its own width decides), so it takes its column's full width */
+.builder-bx:is(.builder-bx-pos-left, .builder-bx-pos-right) { container-type: inline-size; width: 100%; }
+.builder-el:has(> .builder-bx:is(.builder-bx-pos-left, .builder-bx-pos-right, .builder-bx-pos-behind)) { align-self: stretch; width: 100%; }
+.builder-bx-inner { height: 100%; }
+@container (min-width: 24rem) {
+  .builder-bx-pos-left > .builder-bx-inner { flex-direction: row; align-items: flex-start; gap: 1.25rem; }
+  .builder-bx-pos-right > .builder-bx-inner { flex-direction: row-reverse; align-items: flex-start; gap: 1.25rem; }
+  :is(.builder-bx-pos-left, .builder-bx-pos-right) .builder-bx-media { width: 40%; flex-shrink: 0; }
+  :is(.builder-bx-pos-left, .builder-bx-pos-right).builder-bx-shape-round .builder-bx-media { width: 6rem; }
+}
+.builder-bx-icon-md { width: 3.5rem; height: 3.5rem; font-size: 1.875rem; }
+.builder-bx-icon-sm { width: 2.75rem; height: 2.75rem; font-size: 1.375rem; }
+.builder-bx-icon-lg { width: 4.5rem; height: 4.5rem; font-size: 2.5rem; }
+.builder-bx-icon-rounded { border-radius: calc(var(--radius-card) / 1.5); }
+.builder-bx-icon-square { border-radius: 0; }
+.builder-bx-icon-plain { width: auto; height: auto; background: none; border-radius: 0; }
+.builder-bx-icon { align-self: flex-start; }
+.text-center .builder-bx-pos-top .builder-bx-icon { align-self: center; }
+.text-right .builder-bx-pos-top .builder-bx-icon { align-self: flex-end; }
+.builder-bx-shape-round .builder-bx-media { width: 8rem; max-width: 100%; aspect-ratio: 1; border-radius: 999px; }
+.builder-bx-shape-round .builder-bx-media img { height: 100%; }
+.text-center .builder-bx-shape-round .builder-bx-media, .builder-bx-shape-round.text-center .builder-bx-media { margin-inline: auto; }
+
+/* Behind the words: the picture fills the box, a shade under the words, the words at the bottom */
+.builder-bx-pos-behind { position: relative; isolation: isolate; min-height: 20rem; overflow: hidden; border-radius: var(--radius-card); color: var(--on-dark); }
+.builder-bx-pos-behind > .builder-bx-inner { position: relative; justify-content: flex-end; min-height: 20rem; padding: 1.5rem; }
+.builder-bx-pos-behind .builder-bx-media { position: absolute; inset: 0; z-index: -1; border-radius: 0; }
+.builder-bx-pos-behind .builder-bx-media img { height: 100%; }
+.builder-bx-pos-behind .builder-bx-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--surface-dark) 92%, transparent), color-mix(in srgb, var(--surface-dark) 55%, transparent) 40%, color-mix(in srgb, var(--surface-dark) 0%, transparent) 85%); }
+/* The link */
+.builder-bx-more { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+[data-theme="dark"] .builder-bx-more { color: var(--on-dark); }
+.builder-bx-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.builder-bx-more i { transition: transform 0.2s; }
+.builder-bx-more:hover i { transform: translateX(3px); }
+.builder-bx-link-card { position: relative; }
+.builder-bx-link-card .builder-bx-title-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.builder-bx-link-card .builder-bx-title-link:focus-visible { outline: none; }
+.builder-bx-link-card:has(.builder-bx-title-link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.builder-bx-link-card:hover .builder-bx-title-link { color: var(--accent); }
+[data-theme="dark"] .builder-bx-link-card:hover .builder-bx-title-link, .builder-bx-pos-behind.builder-bx-link-card:hover .builder-bx-title-link { color: inherit; text-decoration: underline; }
+.builder-bx-link-card .builder-bx-media img { transition: transform 0.5s var(--ease-out-soft, ease); }
+.builder-bx-link-card:hover .builder-bx-media img { transform: scale(1.04); }
+/* On dark: a see-through circle and a light icon (an Icon colour or Icon background set in Style still wins) */
+:where([data-theme="dark"] .builder-bx-icon:not(.builder-bx-icon-plain, [data-theme="dark"] [data-theme="light"] *)) { background-color: color-mix(in srgb, var(--on-dark) 14%, transparent); color: var(--on-dark); }
+:where([data-theme="dark"] .builder-bx-icon-plain:not([data-theme="dark"] [data-theme="light"] *)) { color: var(--on-dark); }

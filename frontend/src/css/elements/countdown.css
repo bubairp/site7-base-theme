@@ -1,0 +1,29 @@
+/* elements/countdown.css: loaded by the element templates that call builderCss('countdown') (components/builder.css: the shared part) */
+
+/* Countdown (elCountdown): each number's box, size, unit names and a colon between (Style). The numbers grow
+   and shrink with the element's own width (a container), so a row stays on one line in a narrow column.
+   Centred or right when the element's text is. */
+.builder-cd { container-type: inline-size; width: 100%; --cd-size: clamp(1.375rem, 7cqi, 1.875rem); --cd-gap: 0.75rem; }
+.builder-el:has(> .builder-cd) { align-self: stretch; width: 100%; }
+.builder-cd-size-sm { --cd-size: clamp(1.125rem, 5cqi, 1.375rem); --cd-gap: 0.5rem; }
+.builder-cd-size-lg { --cd-size: clamp(1.5rem, 8.5cqi, 2.75rem); }
+.builder-cd-size-xl { --cd-size: clamp(1.75rem, 12cqi, 4.5rem); }
+.builder-cd-row { gap: var(--cd-gap); }
+.text-center .builder-cd-row { justify-content: center; }
+.text-right .builder-cd-row { justify-content: flex-end; }
+.builder-cd-unit { min-width: calc(var(--cd-size) * 2.1); padding: calc(var(--cd-size) * 0.25) calc(var(--cd-size) * 0.35); border-radius: var(--radius-card); }
+.builder-cd-num { color: var(--color-strong); font-size: var(--cd-size); }
+.builder-cd-name { color: var(--color-body); opacity: 0.75; }
+.builder-cd-box-soft .builder-cd-unit { background: var(--surface-alt); }
+.builder-cd-box-bordered .builder-cd-unit { background: var(--body-bg); border: 2px solid var(--color-line); }
+.builder-cd-box-dark .builder-cd-unit { background: var(--surface-dark); }
+.builder-cd-box-dark :is(.builder-cd-num, .builder-cd-name) { color: var(--on-dark); }
+.builder-cd-box-accent .builder-cd-unit { background: var(--primary); }
+.builder-cd-box-accent :is(.builder-cd-num, .builder-cd-name) { color: var(--on-primary); }
+.builder-cd-box-none { --cd-gap: clamp(0.75rem, 4cqi, 1.5rem); }
+.builder-cd-box-none .builder-cd-unit { min-width: 0; padding: 0; }
+.builder-cd-size-xl .builder-cd-num { letter-spacing: -0.02em; }
+.builder-cd-units-short .builder-cd-name { text-transform: none; letter-spacing: 0; }
+.builder-cd-colon { font-size: var(--cd-size); font-weight: 600; line-height: 1.25; color: var(--color-body); opacity: 0.5; }
+.builder-cd-box-none .builder-cd-colon { margin-inline: calc(var(--cd-gap) * -0.5); }
+.builder-cd:not(.builder-cd-box-none) .builder-cd-colon { padding-top: calc(var(--cd-size) * 0.25); margin-inline: calc(var(--cd-gap) * -0.4); }

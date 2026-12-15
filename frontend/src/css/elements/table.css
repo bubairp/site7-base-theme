@@ -1,0 +1,53 @@
+/* elements/table.css: loaded by the element templates that call builderCss('table') (components/builder.css: the shared part) */
+
+/* Table (elTable): the table, the heading row, the first column, cells, space, yes/no marks, and in a narrow
+   space a sideways scroll or each row as a card (Style). The element is a container, so a table in a narrow
+   column stacks even on a wide screen. */
+.builder-tb { width: 100%; container-type: inline-size; --tb-pad: 0.75rem 1rem; --tb-line: var(--color-line); color: var(--color-body); }
+.builder-el:has(> .builder-tb) { align-self: stretch; width: 100%; }
+.builder-tb-pad-sm { --tb-pad: 0.4rem 0.625rem; }
+.builder-tb-pad-lg { --tb-pad: 1.125rem 1.375rem; }
+.builder-tb :is(th, td) { padding: var(--tb-pad); text-align: left; vertical-align: top; }
+.builder-tb thead th { font-weight: 600; color: var(--color-strong); }
+.builder-tb tbody tr + tr :is(th, td) { border-top: 1px solid var(--tb-line); }
+.builder-tb-rowhead tbody th { font-weight: 600; color: var(--color-strong); }
+.builder-tb-center :is(th, td):not(:first-child) { text-align: center; }
+/* The table */
+.builder-tb-card, .builder-tb-stripes, .builder-tb-grid, .builder-tb-dark { border-radius: var(--radius-card); overflow: hidden; }
+.builder-tb-card { border: 1px solid var(--tb-line); background: var(--body-bg); }
+.builder-tb-lines thead th { border-bottom: 2px solid var(--color-strong); }
+.builder-tb-lines tbody tr:last-child :is(th, td) { border-bottom: 1px solid var(--tb-line); }
+.builder-tb-stripes { background: var(--body-bg); }
+.builder-tb-stripes tbody tr + tr :is(th, td) { border-top: 0; }
+.builder-tb-stripes tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-strong) 5%, transparent); }
+.builder-tb-grid { border: 1px solid var(--tb-line); background: var(--body-bg); }
+.builder-tb-grid :is(th, td) + :is(th, td) { border-left: 1px solid var(--tb-line); }
+.builder-tb-grid thead th { border-bottom: 1px solid var(--tb-line); }
+.builder-tb-dark { background: var(--surface-dark); }
+/* The heading row */
+.builder-tb-head-soft thead { background: var(--surface-alt); }
+.builder-tb-dark.builder-tb-head-soft thead { background: color-mix(in srgb, var(--on-dark) 8%, transparent); }
+.builder-tb-head-accent thead { background: var(--primary); }
+.builder-tb-head-accent thead th { color: var(--on-primary); }
+.builder-tb-head-dark thead { background: var(--surface-dark); }
+.builder-tb-head-dark thead th { color: var(--on-dark); }
+.builder-tb-dark.builder-tb-head-dark thead { background: color-mix(in srgb, var(--on-dark) 14%, transparent); }
+.builder-tb-head-plain:not(.builder-tb-lines) thead th { border-bottom: 2px solid var(--tb-line); }
+/* Yes and No */
+.builder-tb-yes { color: var(--success); font-size: 1.125rem; }
+.builder-tb-no { color: var(--color-body); opacity: 0.45; font-size: 1.125rem; }
+[data-theme="dark"] .builder-tb-yes:not([data-theme="dark"] [data-theme="light"] *) { color: color-mix(in srgb, var(--success) 55%, var(--on-dark)); }
+/* A narrow space: each row as a card named by its first cell, the other cells labelled with the heading row */
+@container (max-width: 32rem) {
+  .builder-tb-small-stack :is(table, tbody, tr, th, td) { display: block; }
+  .builder-tb-small-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .builder-tb-small-stack tbody tr { padding: 0.5rem 0; }
+  .builder-tb-small-stack tbody tr + tr { border-top: 1px solid var(--tb-line); }
+  .builder-tb-small-stack tbody tr + tr :is(th, td) { border-top: 0; }
+  .builder-tb-small-stack tbody :is(th, td) { display: flex; gap: 1rem; justify-content: space-between; padding-block: 0.375rem; border-left: 0 !important; text-align: right !important; }
+  .builder-tb-small-stack tbody :is(th, td)::before { content: attr(data-label); flex-shrink: 0; font-weight: 600; color: var(--color-strong); text-align: left; }
+  /* The first cell names the card */
+  .builder-tb-small-stack tbody tr > :first-child { justify-content: flex-start; text-align: left !important; font-size: 1rem; font-weight: 600; color: var(--color-strong); }
+  .builder-tb-small-stack tbody tr > :first-child::before { content: none; }
+  .builder-tb-small-stack tbody tr:nth-child(even) { background: none; }
+}

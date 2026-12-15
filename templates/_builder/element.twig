@@ -33,6 +33,9 @@
 	{# In a Custom Card, filled from an item that hasn't this part (a post with no date): left out; a missing
 	   picture is a placeholder instead (elImage), so the cards keep one shape #}
 {% else %}
+	{# Its own CSS (css/elements/), in the page's head; every element's while Page Studio edits the page, so one
+	   it adds shows styled without loading the page again #}
+	{% do builderCss((editing ?? false) ? '*' : handle) %}
 	{% set style = el.builderStyle %}
 	{% set dark = style.dark() %}
 	{% set vars = style.vars() %}

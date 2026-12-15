@@ -1,0 +1,26 @@
+/* elements/icon.css: loaded by the element templates that call builderCss('icon') (components/builder.css: the shared part) */
+
+/* Icon (elIcon): on a soft tint, in an outline ring or solid; grows or turns on hover (linked); floats or
+   pulses (Style). Icon shape still sets the corners and Icon colour / background still win (their rules are
+   the more specific); a circle unless another shape is picked. */
+.builder-ic { width: 1.8em; height: 1.8em; align-items: center; justify-content: center; }
+:where(.builder-ic) { border-radius: 999px; }
+.builder-elIcon:not(.builder-icon-bg, .builder-icon-none) .builder-icon.builder-ic-soft { background-color: color-mix(in srgb, var(--accent) 12%, transparent); }
+.builder-elIcon:not(.builder-icon-bg, .builder-icon-none) .builder-icon.builder-ic-outline { background-color: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+.builder-elIcon:not(.builder-icon-bg, .builder-icon-none) .builder-icon.builder-ic-solid { background-color: var(--primary); }
+.builder-elIcon:not(.builder-icon-color) .builder-icon.builder-ic-solid { color: var(--on-primary); }
+.builder-elIcon:not(.builder-icon-color) .builder-icon.builder-ic-soft { color: var(--accent); }
+[data-theme="dark"] .builder-elIcon:not(.builder-icon-bg, [data-theme="dark"] [data-theme="light"] *) .builder-icon.builder-ic-soft { background-color: color-mix(in srgb, var(--on-dark) 14%, transparent); }
+[data-theme="dark"] .builder-elIcon:not(.builder-icon-color, [data-theme="dark"] [data-theme="light"] *) .builder-icon:is(.builder-ic-soft, .builder-ic-outline) { color: var(--on-dark); }
+.builder-ic-hover-grow, .builder-ic-hover-turn { transition: transform 0.25s; }
+.builder-ic-hover-grow:hover, .builder-ic-hover-grow:focus-visible { transform: scale(1.12); }
+.builder-ic-hover-turn:hover, .builder-ic-hover-turn:focus-visible { transform: rotate(-12deg); }
+@keyframes builder-ic-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes builder-ic-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.builder-ic-motion-float { animation: builder-ic-float 3s ease-in-out infinite; }
+.builder-ic-motion-pulse { animation: builder-ic-pulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .builder-ic-motion-float, .builder-ic-motion-pulse { animation: none; }
+  .builder-ic-hover-grow, .builder-ic-hover-turn { transition: none; }
+  .builder-ic-hover-grow:hover, .builder-ic-hover-turn:hover { transform: none; }
+}

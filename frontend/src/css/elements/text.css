@@ -1,0 +1,28 @@
+/* elements/text.css: loaded by the element templates that call builderCss('text') (components/builder.css: the shared part) */
+
+/* Text (elText): two or three columns (fewer on narrow places), a lead or drop cap to start, quotes on a soft
+   card or large and centred, lists with ticks or dashes, a readable line length (Style) */
+.builder-el:has(> :is(.builder-tx-cols-2, .builder-tx-cols-3)) { align-self: stretch; width: 100%; container-type: inline-size; }
+@container (min-width: 36rem) {
+  .builder-tx-cols-2, .builder-tx-cols-3 { column-count: 2; column-gap: 2.5rem; }
+  .builder-tx-cols-2 > *, .builder-tx-cols-3 > * { break-inside: avoid-column; }
+}
+@container (min-width: 54rem) {
+  .builder-tx-cols-3 { column-count: 3; }
+}
+.builder-tx-lead > p:first-child { font-size: 1.25em; line-height: 1.55; color: var(--color-strong); }
+.builder-tx-drop > p:first-child::first-letter { float: left; font-family: var(--heading-font-family); font-size: 3.4em; line-height: 0.85; margin: 0.06em 0.12em 0 0; color: var(--primary); }
+[data-theme="dark"] .builder-tx-drop:not([data-theme="dark"] [data-theme="light"] *) > p:first-child::first-letter { color: color-mix(in srgb, var(--on-dark) 70%, var(--accent)); }
+.builder-tx-card blockquote { margin-inline: 0; padding: 1.25rem 1.5rem; border: 0; border-radius: var(--radius-card); background-color: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: inset 4px 0 0 var(--accent); }
+.builder-tx-centred blockquote { border: 0; padding: 0; text-align: center; max-width: 34em; margin-inline: auto; }
+.builder-tx-centred blockquote::before { content: "\201C"; display: block; font-size: 2.5em; line-height: 0.6; margin-bottom: 0.1em; color: var(--accent); }
+.builder-tx-ticks ul, .builder-tx-dashes ul { list-style: none; padding-left: 0; }
+.builder-tx-ticks ul > li, .builder-tx-dashes ul > li { position: relative; padding-left: 1.75em; }
+.builder-tx-ticks ul > li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 1.1em; height: 0.6em; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-0.1em) rotate(-45deg) scale(0.75); transform-origin: center; }
+.builder-tx-dashes ul > li::before { content: ""; position: absolute; left: 0.15em; top: 0.8em; width: 0.9em; height: 2px; background-color: var(--accent); }
+.builder-tx-readable { max-width: 65ch; }
+.text-center .builder-tx-readable { margin-inline: auto; }
+.text-right .builder-tx-readable { margin-left: auto; }
+
+/* Text, Style "Tone: Quieter": the theme muted colour, which turns light on a dark section; links keep theirs */
+.builder-tx-muted { color: var(--color-muted); }

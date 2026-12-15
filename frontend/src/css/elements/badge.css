@@ -1,0 +1,24 @@
+/* elements/badge.css: loaded by the element templates that call builderCss('badge') (components/builder.css: the shared part) */
+
+/* Badge (elBadge): drawn solid, soft, as an outline or with a dot; pill, rounded or square; S, M, L (Style).
+   Unset, it is drawn as it always was (in the template). --bdg is its colour. */
+.builder-bdg { --bdg: var(--primary); --bdg-on: var(--on-primary); gap: 0.4em; line-height: 1.2; }
+.builder-bdg-accent { --bdg: var(--accent); }
+.builder-bdg-neutral { --bdg: var(--color-strong); --bdg-on: var(--body-bg); }
+.builder-bdg-success { --bdg: var(--success); }
+.builder-bdg-warning { --bdg: var(--warning); --bdg-on: var(--surface-dark); }
+.builder-bdg-danger { --bdg: var(--danger); }
+.builder-bdg-solid { background: var(--bdg); color: var(--bdg-on); }
+.builder-bdg-soft { background: color-mix(in srgb, var(--bdg) 14%, transparent); color: var(--bdg); }
+.builder-bdg-outline { border: 1px solid color-mix(in srgb, var(--bdg) 60%, transparent); color: var(--bdg); }
+.builder-bdg-dot { border: 1px solid var(--color-line); color: var(--color-strong); background: var(--body-bg); }
+.builder-bdg-mark { width: 0.5em; height: 0.5em; flex-shrink: 0; border-radius: 999px; background: var(--bdg); }
+/* On a dark section the soft, outline and dot colours are lighter, so they can be read */
+[data-theme="dark"] :is(.builder-bdg-soft, .builder-bdg-outline):not([data-theme="dark"] [data-theme="light"] *) { color: color-mix(in srgb, var(--bdg) 50%, var(--on-dark)); }
+[data-theme="dark"] .builder-bdg-dot:not([data-theme="dark"] [data-theme="light"] *) { background: transparent; }
+.builder-bdg-shape-pill { border-radius: 999px; }
+.builder-bdg-shape-rounded { border-radius: 0.375rem; }
+.builder-bdg-shape-square { border-radius: 0; }
+.builder-bdg-size-sm { padding: 0.2rem 0.55rem; font-size: 0.6875rem; }
+.builder-bdg-size-md { padding: 0.3rem 0.8rem; font-size: 0.8125rem; }
+.builder-bdg-size-lg { padding: 0.45rem 1.1rem; font-size: 0.9375rem; }

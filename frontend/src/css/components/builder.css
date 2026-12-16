@@ -64,14 +64,14 @@
   border: 0;
   border-radius: 9999px;
   overflow: hidden;
-  background: var(--color-surface-alt);
+  background: var(--bar-track, var(--color-surface-alt));
   color: var(--color-primary);
 }
 .builder-inherit-color .builder-progress {
   color: inherit;
 }
 .builder-progress::-webkit-progress-bar {
-  background: var(--color-surface-alt);
+  background: var(--bar-track, var(--color-surface-alt));
   border-radius: 9999px;
 }
 .builder-progress::-webkit-progress-value {
@@ -376,6 +376,38 @@
   --aged-paper: var(--surface);
   --color-surface-alt: var(--surface);
   --color-paper: var(--surface);
+}
+
+/* On the primary (or accent) background the brand colour would not show (icons, lines, a small heading, the main
+   button): there it trades places with the text on it. A light box or a background of its own inside has the
+   brand colour back (cards that set their own text colours are named). --primary-base and --accent-base are always the theme's: for a mark on a box that stays light */
+:root {
+  --primary-base: var(--primary);
+  --primary-hover-base: var(--primary-hover);
+  --on-primary-base: var(--on-primary);
+  --accent-base: var(--accent);
+}
+:where(:is([style*="--bs-bg: var(--primary)"], [style*="--bs-bg:var(--primary)"], [style*="--bs-bg: var(--accent)"], [style*="--bs-bg:var(--accent)"])) > * {
+  --primary: var(--color-strong);
+  --primary-hover: color-mix(in srgb, var(--color-strong) 86%, transparent);
+  --on-primary: var(--primary-base);
+  --bar-track: color-mix(in srgb, var(--color-strong) 25%, transparent);
+  --accent: var(--color-strong);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+}
+:where(:is([style*="--bs-bg: var(--primary)"], [style*="--bs-bg:var(--primary)"], [style*="--bs-bg: var(--accent)"], [style*="--bs-bg:var(--accent)"])) :is([data-theme="light"], [style*="--bs-bg:"], .builder-prc-hl-filled,
+  .builder-tst-look-card .builder-tst-card, .builder-cl-boxed .builder-cl-card, .builder-cl-raised .builder-cl-card,
+  .builder-cl-icon .builder-cl-card, .builder-cl-overlay .builder-cl-noimg) {
+  --primary: var(--primary-base);
+  --primary-hover: var(--primary-hover-base);
+  --on-primary: var(--on-primary-base);
+  --bar-track: initial;
+  --accent: var(--accent-base);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
 }
 
 /* On mobile (Style; a row's .builder-columns, or the .builder-mob-row inside an element): one under another, two in

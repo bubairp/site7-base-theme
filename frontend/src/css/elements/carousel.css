@@ -21,7 +21,7 @@
   transition: background-color 0.2s, color 0.2s, opacity 0.2s;
 }
 .builder-car-nav:hover,
-.builder-car-nav:focus-visible { background-color: var(--accent); color: var(--on-dark); }
+.builder-car-nav:focus-visible { background-color: var(--accent); color: var(--on-primary); }
 .builder-car-nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .builder-car-prev { left: 0.75rem; }
 .builder-car-next { right: 0.75rem; }

@@ -23,8 +23,7 @@
 	{% set builderPaths = builderPaths|merge(['builderContainer:bgMedia', 'builderContainer:bgPoster',
 		'builderContainer:builderColumns.builderColumn:bgImage',
 		inner ~ ':bgMedia', inner ~ ':bgPoster', inner ~ ':builderInnerColumns.builderInnerColumn:bgImage']) %}
-	{% set matrixContainerData = matrixContentField
-        .with(builderPaths|merge([
+	{% set listPaths = builderPaths|merge([
             'blockStyle',
             'headingAndContent',
             'authorSpotlight:selectAuthor.image',
@@ -33,15 +32,25 @@
             'services:selectServices.image',
             'teams:selectTeamMembers.image',
             'testimonials:selectTestimonials.image'
-        ]))
-        .all()
-    %}
+        ]) %}
+	{# Page Studio: after a change in a section it asks for that section alone #}
+	{% set onlyRows = craft.pagestudio is defined and craft.pagestudio.rows is defined ? craft.pagestudio.rows() : [] %}
+	{% if onlyRows|length %}
+		{% set matrixContainerData = matrixContentField.all() %}
+		{% set askedData = matrixContainerData|filter(f => f.canonicalId in onlyRows) %}
+		{% if askedData|length %}
+			{% do craft.app.elements.eagerLoadElements('craft\\elements\\Entry', askedData|values, listPaths) %}
+		{% endif %}
+	{% else %}
+		{% set matrixContainerData = matrixContentField.with(listPaths).all() %}
+	{% endif %}
 {% else %}
 	{% set matrixContainerData = [] %}
 {% endif %}
 {% if matrixContainerData is defined and matrixContainerData|length %}
 	<div class="matrix-container">
 		{% for index, itemField in matrixContainerData %}
+			{% if not (onlyRows ?? []) or itemField.canonicalId in onlyRows %}
 			{% set blockStyle = itemField.blockStyle.one() ?? null %}
 			{% set customClasses = blockStyle.cssClasses ?? '' %}
 			{# Page Studio (front-end editing): which block this is, for users who may edit pages from the site. The
@@ -72,6 +81,7 @@
 					{% endcache %}
 				{% endif %}
 			</div>
+			{% endif %}
 		{% endfor %}
 	</div>
 {% endif %}

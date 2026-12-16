@@ -16,7 +16,8 @@
 	{%- else -%}{{ feature.plainText ?? '' }}{%- endif -%}
 {% endmacro %}
 {% import _self as p %}
-{% set packages = (el.selectPackage ?? null) ? el.selectPackage.all() : [] %}
+{# Each package's features, with their names and groups, in a few queries rather than some for every feature #}
+{% set packages = (el.selectPackage ?? null) ? el.selectPackage.with(['packageFeaturesEntry', 'packageFeaturesEntry.packageFeaturesItem:selectFeature', 'packageFeaturesEntry.packageFeaturesItem:selectFeatureGroup']).all() : [] %}
 {% if packages|length %}
 	{% set show = style.get('desktop', 'ptLayout') ?: 'cards' %}
 	{% set currency = {

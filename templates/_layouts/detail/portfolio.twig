@@ -94,8 +94,8 @@
 			{% import "_macros/utils" as utils %}
 			{% cache using key 'pf-more-' ~ portfolio.id %}
 			{% set catIds = cats|map(c => c.id) %}
-			{% set sameCat = catIds|length ? craft.entries().section('portfolios').relatedTo({ targetElement: catIds, field: 'portfolioCategories' }).id(['and', 'not ' ~ portfolio.id]).with(['image', 'portfolioCategories']).limit(6).all() : [] %}
-			{% set moreIds = [portfolio.id]|merge(sameCat|map(p => p.id)) %}
+			{% set sameCat = catIds|length ? craft.entries().section('portfolios').relatedTo({ targetElement: catIds, field: 'portfolioCategories' }).id(['and', 'not ' ~ portfolio.canonicalId]).with(['image', 'portfolioCategories']).limit(6).all() : [] %}
+			{% set moreIds = [portfolio.canonicalId]|merge(sameCat|map(p => p.id)) %}
 			{% set others = sameCat|length < 6 ? craft.entries().section('portfolios').id(['and']|merge(moreIds|map(i => 'not ' ~ i))).with(['image', 'portfolioCategories']).limit(6 - sameCat|length).all() : [] %}
 			{% set more = sameCat|merge(others) %}
 			{% if more|length %}

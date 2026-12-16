@@ -4,10 +4,10 @@
 	{% set post = blog ?? entry %}
 	{% set postCategories = post.blogCategories.ids() %}
 	{% set relatedBlogs = postCategories|length
-		? craft.entries().section('blogs').relatedTo({ targetElement: postCategories, field: 'blogCategories' }).id('not ' ~ post.id).with(['image', 'blogCategories', 'tags']).orderBy('postDate DESC').limit(6).all()
+		? craft.entries().section('blogs').relatedTo({ targetElement: postCategories, field: 'blogCategories' }).id('not ' ~ post.canonicalId).with(['image', 'blogCategories', 'tags']).orderBy('postDate DESC').limit(6).all()
 		: [] %}
 	{% if relatedBlogs|length < 3 %}
-		{% set relatedBlogs = relatedBlogs|merge(craft.entries().section('blogs').id(['and', 'not ' ~ post.id]|merge(relatedBlogs|map(b => 'not ' ~ b.id))).with(['image', 'blogCategories', 'tags']).orderBy('postDate DESC').limit(3 - relatedBlogs|length).all()) %}
+		{% set relatedBlogs = relatedBlogs|merge(craft.entries().section('blogs').id(['and', 'not ' ~ post.canonicalId]|merge(relatedBlogs|map(b => 'not ' ~ b.id))).with(['image', 'blogCategories', 'tags']).orderBy('postDate DESC').limit(3 - relatedBlogs|length).all()) %}
 	{% endif %}
 	{% if relatedBlogs | length %}
 		<div class="section-head is-left related-head">

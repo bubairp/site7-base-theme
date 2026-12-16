@@ -2,8 +2,8 @@
 	{# Same category first, then the newest other products #}
 	{% set current = product ?? entry %}
 	{% set currentCats = current.productCategory.ids() %}
-	{% set relatedProducts = currentCats|length ? craft.entries().section('products').relatedTo({ targetElement: currentCats, field: 'productCategory' }).id('not ' ~ current.id).with(['image', 'productCategory', 'selectAuthor']).orderBy('postDate DESC').limit(8).all() : [] %}
-	{% set relatedProducts = relatedProducts|merge(craft.entries().section('products').id(['and', 'not ' ~ current.id]|merge(relatedProducts|map(p => 'not ' ~ p.id))).with(['image', 'productCategory', 'selectAuthor']).orderBy('postDate DESC').limit(max(0, 8 - relatedProducts|length)).all()) %}
+	{% set relatedProducts = currentCats|length ? craft.entries().section('products').relatedTo({ targetElement: currentCats, field: 'productCategory' }).id('not ' ~ current.canonicalId).with(['image', 'productCategory', 'selectAuthor']).orderBy('postDate DESC').limit(8).all() : [] %}
+	{% set relatedProducts = relatedProducts|merge(craft.entries().section('products').id(['and', 'not ' ~ current.canonicalId]|merge(relatedProducts|map(p => 'not ' ~ p.id))).with(['image', 'productCategory', 'selectAuthor']).orderBy('postDate DESC').limit(max(0, 8 - relatedProducts|length)).all()) %}
 	{% if relatedProducts | length %}
 		<div class="swiper" data-swiper-options='
 								{

@@ -384,15 +384,20 @@
     padding-bottom: 64px !important;
   }
 
-  :is(.article-body, .portfolio-story) .heading-content-text :is(ul, ol) {
+  /* The same text from the free-form builder's Heading and Text elements */
+  .article-body .builder-elHeading:not([class*="text-"]) h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  :is(.article-body, .portfolio-story) :is(.heading-content-text, .builder-elText .tw-rich-text) :is(ul, ol) {
     padding-left: 1.25rem;
   }
 
-  :is(.article-body, .portfolio-story) .heading-content-text li {
+  :is(.article-body, .portfolio-story) :is(.heading-content-text, .builder-elText .tw-rich-text) li {
     margin-bottom: 10px;
   }
 
-  :is(.article-body, .portfolio-story) .heading-content-text li::marker {
+  :is(.article-body, .portfolio-story) :is(.heading-content-text, .builder-elText .tw-rich-text) li::marker {
     color: var(--accent);
   }
 

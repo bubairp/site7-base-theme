@@ -41,7 +41,7 @@
 {% set commentsQuery = craft.entries()
 .section(commentHandler)
 .relatedTo({
-	targetElement: entry.id,
+	targetElement: entry.canonicalId,
 	field: 'singleSelect'
 })
 .status('live')
@@ -52,7 +52,7 @@
 	<div
 		class="pt-2" id="comments">
 		{# Calculate Average Rating #}
-		{% set allReviews = craft.entries().section(commentHandler).relatedTo({ targetElement: entry.id, field: 'singleSelect' }).status('live').all() %}
+		{% set allReviews = craft.entries().section(commentHandler).relatedTo({ targetElement: entry.canonicalId, field: 'singleSelect' }).status('live').all() %}
 		{% set totalRate = 0 %}{% set ratedCount = 0 %}
 		{% set reviewCount = allReviews|length %}
 		{% for r in allReviews %}
@@ -156,8 +156,8 @@
 					{{ hiddenInput('sectionId', reviewsSection.id) }}
 					{{ hiddenInput('typeId', reviewsType.id) }}
 					{{ hiddenInput('title','Comment on ' ~ entry.title) }}
-					{{ hiddenInput('slug', ('comment-' ~ entry.id ~ '-' ~ now|date('YmdHis'))) }}
-					{{ hiddenInput('fields[singleSelect][]', entry.id) }}<input type="hidden" name="fields[parentId]" id="parentId" value="0">
+					{{ hiddenInput('slug', ('comment-' ~ entry.canonicalId ~ '-' ~ now|date('YmdHis'))) }}
+					{{ hiddenInput('fields[singleSelect][]', entry.canonicalId) }}<input type="hidden" name="fields[parentId]" id="parentId" value="0">
 
 					<div class="col-span-12 sm:col-span-6">
 						<label class="form-label small font-semibold mb-1" for="userName">{{ 'Name'|t }}</label>

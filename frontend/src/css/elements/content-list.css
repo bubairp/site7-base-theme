@@ -41,6 +41,15 @@
   line-height: 1.3;
   color: var(--color-strong);
 }
+/* Cards on a background, with an icon or a line between: the small line and the title as the theme's own cards have them */
+:is(.builder-cl-boxed, .builder-cl-bordered, .builder-cl-raised, .builder-cl-icon, .builder-cl-minimal) .builder-cl-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cl-accent);
+}
+:is(.builder-cl-boxed, .builder-cl-bordered, .builder-cl-raised, .builder-cl-icon, .builder-cl-minimal) .builder-cl-title { font-size: 1.5rem; line-height: 1.25; }
 .builder-cl-link { color: inherit; text-decoration: none; transition: color 0.2s; }
 .builder-cl-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .builder-cl-link:focus-visible { outline: none; }

@@ -366,6 +366,7 @@
 .builder-ov-up { mask-image: linear-gradient(0deg, black 25%, transparent 95%); }
 @media (min-width: 48rem) {
   .builder-ov-right { mask-image: linear-gradient(90deg, black 35%, transparent 100%); }
+  .builder-ov-right-soft { mask-image: linear-gradient(90deg, black 45%, rgb(0 0 0 / 0.45) 90%); }
   .builder-ov-left { mask-image: linear-gradient(270deg, black 35%, transparent 100%); }
 }
 

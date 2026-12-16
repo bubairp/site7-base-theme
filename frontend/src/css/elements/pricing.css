@@ -5,7 +5,7 @@
 .builder-prc { padding: 1.5rem; border-radius: var(--radius-card); background: var(--body-bg); color: var(--color-body); }
 @media (min-width: 64rem) { .builder-prc { padding: 2rem; } }
 .builder-prc-bordered { border: 2px solid var(--color-line); }
-.builder-prc-soft { background: var(--surface-alt); }
+.builder-prc-soft { background: var(--aged-paper); }
 .builder-prc-raised { box-shadow: var(--shadow-float); }
 .builder-prc-dark { background: var(--surface-dark); color: var(--on-dark); }
 .builder-prc-none { padding: 0; background: none; }

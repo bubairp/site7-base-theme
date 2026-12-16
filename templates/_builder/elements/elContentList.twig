@@ -43,12 +43,12 @@
 			{% if o.meta and item.meta|length %}
 				<p class="builder-cl-meta">{{ item.meta|join(' · ') }}</p>
 			{% endif %}
-			{% if item.title %}
+			{% if item.title|length %}
 				<h3 class="builder-cl-title"{% if item.entry %}{{ ps.field(item.entry, 'heading') }}{% endif %}>
 					{%- if item.url %}<a href="{{ item.url }}" class="builder-cl-link">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
 				</h3>
 			{% endif %}
-			{% if o.text and item.text %}
+			{% if o.text and item.text|length %}
 				<p class="builder-cl-text"{% if item.entry %}{{ ps.field(item.entry, 'cardText') }}{% endif %}>{{ item.text }}</p>
 			{% endif %}
 			{# A section's own extras (modules\theme\ContentList): a case study's skills, a blog post's author, a

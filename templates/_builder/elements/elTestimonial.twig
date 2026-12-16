@@ -67,7 +67,7 @@
 	{% else %}
 		{% set cols = {1: '', 2: '@xl:grid-cols-2', 3: '@xl:grid-cols-2 @4xl:grid-cols-3'}[per] ?? '@xl:grid-cols-2' %}
 		<div class="builder-tst @container">
-			<div class="grid grid-cols-1 gap-6 {{ cols }}">{% for c in cards %}{{ c }}{% endfor %}</div>
+			<div class="builder-mob-row grid grid-cols-1 gap-6 {{ cols }}">{% for c in cards %}{{ c }}{% endfor %}</div>
 		</div>
 	{% endif %}
 {% elseif (el.quote ?? '')|trim %}

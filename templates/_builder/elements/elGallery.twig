@@ -31,7 +31,7 @@
 	{% set tag = click == 'lightbox' ? 'a' : 'div' %}
 	{# The columns follow the element's own width (a container query), so a narrow column gets fewer #}
 	<div class="@container">
-	<div class="{{ click == 'lightbox' ? 'gallery ' }}builder-gal builder-gal-{{ layout }} builder-gal-gap-{{ gap }} builder-gal-hover-{{ hover }} builder-gal-caption-{{ caption }}{{ style.get('desktop', 'galCorners') == 'square' ? ' builder-gal-square' }} {{ cols }}"{% if click == 'lightbox' and style.get('desktop', 'galThumbs') == 'shown' %} data-thumbnails="true"{% endif %}>
+	<div class="{{ click == 'lightbox' ? 'gallery ' }}builder-gal builder-mob-row builder-gal-{{ layout }} builder-gal-gap-{{ gap }} builder-gal-hover-{{ hover }} builder-gal-caption-{{ caption }}{{ style.get('desktop', 'galCorners') == 'square' ? ' builder-gal-square' }} {{ cols }}"{% if click == 'lightbox' and style.get('desktop', 'galThumbs') == 'shown' %} data-thumbnails="true"{% endif %}>
 		{% set total = list|length %}
 		{% for image in list %}
 			{% set text = (image.alt ?? '')|trim ?: (caption != 'none' ? image.title : '') %}

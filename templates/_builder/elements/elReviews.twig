@@ -69,17 +69,17 @@
 					<div class="swiper-pagination relative bottom-0 mt-2 pt-4"></div>
 				</div>
 			{% elseif layout == 'masonry' %}
-				<div class="builder-rv-masonry {{ { '1': '', '2': '@xl:columns-2', '4': '@xl:columns-2 @5xl:columns-4' }[per] ?? '@xl:columns-2 @4xl:columns-3' }}">
+				<div class="builder-rv-masonry builder-mob-row {{ { '1': '', '2': '@xl:columns-2', '4': '@xl:columns-2 @5xl:columns-4' }[per] ?? '@xl:columns-2 @4xl:columns-3' }}">
 					{% for review in reviews %}
 						<div class="mb-6 break-inside-avoid">{{ r.card(review, view, names) }}</div>
 					{% endfor %}
 				</div>
 			{% elseif layout == 'list' %}
-				<div class="flex flex-col gap-4">
+				<div class="builder-mob-row flex flex-col gap-4">
 					{% for review in reviews %}{{ r.card(review, view, names) }}{% endfor %}
 				</div>
 			{% else %}
-				<div class="grid gap-6 {{ { '1': '', '2': '@xl:grid-cols-2', '4': '@xl:grid-cols-2 @5xl:grid-cols-4' }[per] ?? '@xl:grid-cols-2 @4xl:grid-cols-3' }}">
+				<div class="builder-mob-row grid gap-6 {{ { '1': '', '2': '@xl:grid-cols-2', '4': '@xl:grid-cols-2 @5xl:grid-cols-4' }[per] ?? '@xl:grid-cols-2 @4xl:grid-cols-3' }}">
 					{% for review in reviews %}{{ r.card(review, view, names) }}{% endfor %}
 				</div>
 			{% endif %}

@@ -215,7 +215,7 @@
 			{% else %}
 				{% set cols = 'grid ' ~ ({ 1: '', 2: '@xl:grid-cols-2', 3: '@xl:grid-cols-2 @4xl:grid-cols-3', 4: '@lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4' }[per] ?? '') %}
 			{% endif %}
-			<div class="builder-cl-items {{ cols }}" data-cl-items>
+			<div class="builder-cl-items builder-mob-row {{ cols }}" data-cl-items>
 				{% for item in items %}{{ t.card(item, o, (state.page - 1) * state.limit + loop.index) }}{% endfor %}
 			</div>
 		{% endif %}

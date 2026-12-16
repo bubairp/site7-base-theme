@@ -360,3 +360,65 @@
     transform: none;
   }
 }
+
+/* On mobile (Style; a row's .builder-columns, or the .builder-mob-row inside an element): one under another, two in
+   a row, or swiped sideways with the browser's own scrolling (scroll snap, no script). The next one shows at the edge,
+   so people see there is more; with a mouse (a narrow window) the scrollbar shows too. Outside @layer, so it wins over
+   the row's own grid classes. The inner space keeps shadows and focus rings from being cut off. */
+.builder-mob-swipe { --mob-item: 85%; }
+.builder-mob-swipe-tab { --mob-item: 44%; }
+@media (hover: none) {
+  :is(.builder-mob-swipe, .builder-mob-swipe-tab) { --mob-bar: none; }
+}
+@media (max-width: 63.99rem) {
+  :is(.builder-columns.builder-mob-swipe-tab, .builder-el.builder-mob-swipe-tab .builder-mob-row) {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    margin: -0.5rem;
+    padding: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.5rem;
+    scrollbar-width: var(--mob-bar, thin);
+  }
+  :is(.builder-columns.builder-mob-swipe-tab, .builder-el.builder-mob-swipe-tab .builder-mob-row) > * {
+    flex: 0 0 var(--mob-item);
+    min-width: 0;
+    height: auto;
+    scroll-snap-align: start;
+  }
+  :is(.builder-columns.builder-mob-swipe-tab, .builder-el.builder-mob-swipe-tab .builder-mob-row) > :only-child { flex-basis: 100%; }
+  .builder-el.builder-mob-swipe-tab .builder-mob-row > * { margin-block: 0; }
+  .builder-el.builder-mob-swipe-tab .builder-gal-collage > * { aspect-ratio: 1; }
+}
+@media (max-width: 47.99rem) {
+  .builder-mob-swipe-tab { --mob-item: 85%; }
+  :is(.builder-columns.builder-mob-swipe, .builder-el.builder-mob-swipe .builder-mob-row) {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    margin: -0.5rem;
+    padding: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.5rem;
+    scrollbar-width: var(--mob-bar, thin);
+  }
+  :is(.builder-columns.builder-mob-swipe, .builder-el.builder-mob-swipe .builder-mob-row) > * {
+    flex: 0 0 var(--mob-item);
+    min-width: 0;
+    height: auto;
+    scroll-snap-align: start;
+  }
+  :is(.builder-columns.builder-mob-swipe, .builder-el.builder-mob-swipe .builder-mob-row) > :only-child { flex-basis: 100%; }
+  .builder-el.builder-mob-swipe .builder-mob-row > * { margin-block: 0; }
+  .builder-el.builder-mob-swipe .builder-gal-collage > * { aspect-ratio: 1; }
+  :is(.builder-columns.builder-mob-stack, .builder-el.builder-mob-stack .builder-mob-row) { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; columns: auto; }
+  :is(.builder-columns.builder-mob-two, .builder-el.builder-mob-two .builder-mob-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  :is(.builder-columns.builder-mob-stack, .builder-el.builder-mob-stack .builder-mob-row) > *,
+  :is(.builder-columns.builder-mob-two, .builder-el.builder-mob-two .builder-mob-row) > * { grid-area: auto; }
+  .builder-el.builder-mob-two .builder-mob-row > * { margin-block: 0; }
+}

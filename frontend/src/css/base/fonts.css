@@ -6,3 +6,31 @@
 @import '@fontsource-variable/inter/index.css';
 @import '@fontsource-variable/fraunces/opsz.css';
 @import '@fontsource-variable/fraunces/opsz-italic.css';
+
+/* The rupee sign alone (2 KB each, from Google Fonts). Without these, one ₹ downloads the whole latin-ext file (59-85 KB).
+   Declared after the imports, so they are used first for that sign. The build keeps fonts out of the CSS, so a page
+   without ₹ downloads nothing. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../fonts/inter-rupee-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../fonts/fraunces-rupee-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../fonts/fraunces-rupee-opsz-italic.woff2') format('woff2-variations');
+  unicode-range: U+20B9;
+}

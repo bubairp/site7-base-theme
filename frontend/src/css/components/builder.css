@@ -114,6 +114,16 @@
     --color-line: color-mix(in srgb, var(--on-dark) 22%, transparent);
   }
 
+  /* The elements' own dark boxes (a "Dark" look: a price card, a counter, a table…), on a light page too. A text
+     colour set on the element still wins */
+  :is(.builder-card, .builder-prc, .builder-ct, .builder-cd-unit, .builder-au, .builder-tb, .builder-bx, .builder-frm)[data-theme="dark"]:not(.builder-text-color *) {
+    --color-strong: var(--on-dark);
+    --color-body: color-mix(in srgb, var(--on-dark) 86%, transparent);
+    --color-muted: color-mix(in srgb, var(--on-dark) 72%, transparent);
+    --color-line: color-mix(in srgb, var(--on-dark) 22%, transparent);
+    color: var(--body-color);
+  }
+
   /* A light one inside a dark one (a light column, an element with a light background, the elements'
      own light cards: a price card, a table…) goes back to the theme's colours */
   [data-theme="dark"] [data-theme="light"] {

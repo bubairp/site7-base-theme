@@ -361,6 +361,22 @@
   }
 }
 
+/* An overlay that fades out to one side (Style, Background): the words sit on its full side, the picture shows on the
+   other. Sideways from tablets up only: on a phone the words cover the whole width */
+.builder-ov-up { mask-image: linear-gradient(0deg, black 25%, transparent 95%); }
+@media (min-width: 48rem) {
+  .builder-ov-right { mask-image: linear-gradient(90deg, black 35%, transparent 100%); }
+  .builder-ov-left { mask-image: linear-gradient(270deg, black 35%, transparent 100%); }
+}
+
+/* On the soft background a soft card would not show: there the cards and boxes take the page's colour, as the
+   theme's own sections do */
+:is(.builder-container, .builder-column):is([style*="--bs-bg: var(--surface-alt)"], [style*="--bs-bg:var(--surface-alt)"]) > * {
+  --aged-paper: var(--surface);
+  --color-surface-alt: var(--surface);
+  --color-paper: var(--surface);
+}
+
 /* On mobile (Style; a row's .builder-columns, or the .builder-mob-row inside an element): one under another, two in
    a row, or swiped sideways with the browser's own scrolling (scroll snap, no script). The next one shows at the edge,
    so people see there is more; with a mouse (a narrow window) the scrollbar shows too. Outside @layer, so it wins over

@@ -24,10 +24,14 @@
 }
 .builder-tst-person {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.875rem;
+  gap: 0.5rem 0.875rem;
   margin-top: 1.5rem;
 }
+/* In a narrow card (swiped on a phone, 4 in a row) the stars go under the name instead of squeezing it */
+.builder-tst-person > .min-w-0 { flex: 1 1 7rem; }
+.builder-tst-person .ms-auto { margin-inline-start: 0; }
 .builder-tst-photo,
 .builder-tst-person picture { width: 3rem; height: 3rem; flex-shrink: 0; overflow: hidden; border-radius: 999px; }
 .builder-tst-photo-large .builder-tst-photo,
@@ -48,7 +52,7 @@
 .builder-tst-look-large .builder-tst-card { align-items: center; text-align: center; }
 .builder-tst-look-large .builder-tst-quote { font-size: clamp(1.375rem, 2.5vw, 1.875rem); }
 .builder-tst-look-large .builder-tst-person { flex-direction: column; gap: 0.5rem; }
-.builder-tst-look-large .builder-tst-person .ms-auto { margin-inline-start: 0; }
+.builder-tst-look-large .builder-tst-person > .min-w-0 { flex: none; }
 .builder-tst-look-large .builder-tst-mark { font-size: 5rem; height: 3rem; }
 
 /* Picked testimonials in a slider: every card as tall as the tallest */

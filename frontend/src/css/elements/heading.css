@@ -38,5 +38,10 @@
 .builder-hd-eb-line { display: inline-flex; align-items: center; gap: 0.6em; }
 .builder-hd-eb-line::before { content: ""; width: 1.75rem; height: 2px; background-color: currentColor; }
 
-/* A Heading text size sizes the heading; its lead paragraph stays about half of it (not under body size) */
-.builder-elHeading.builder-inherit-size .builder-heading-lead { font-size: max(1.0625rem, 0.5em); }
+/* The lead's lines stay as narrow as a block's section heading (.section-head), centred or right with the heading */
+.builder-heading-lead { max-width: 46rem; }
+.text-center .builder-heading-lead { margin-inline: auto; }
+.text-right .builder-heading-lead { margin-left: auto; }
+
+/* A Heading text size sizes the heading; its lead paragraph stays about half of it (body size to the theme's lead size) */
+.builder-elHeading.builder-inherit-size .builder-heading-lead { font-size: clamp(1.0625rem, 0.5em, 1.25rem); }

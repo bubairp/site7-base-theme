@@ -27,7 +27,9 @@
 		{% if poster %}
 			{{ images.singleImg(poster, 1200, {}, 'builder-vid-img absolute inset-0 h-full w-full object-cover') }}
 		{% elseif embedded and embedded.image %}
-			<img src="{{ embedded.image }}" alt="" loading="lazy" decoding="async" class="builder-vid-img absolute inset-0 h-full w-full object-cover">
+			{# YouTube's 4:3 picture has a black bar above and below a wide video: builder-vid-bars crops them off #}
+			{% set bars = embedded.image matches '~(ytimg|youtube)\\.com/vi(_webp)?/[^/]+/(0|hqdefault|sddefault|default)\\.~' %}
+			<img src="{{ embedded.image }}" alt="" loading="lazy" decoding="async" class="builder-vid-img absolute inset-0 h-full w-full object-cover{{ bars ? ' builder-vid-bars' }}">
 		{% endif %}
 		<span class="builder-vid-btn tw-btn tw-btn-primary absolute left-1/2 top-1/2 z-[1] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full p-0 text-2xl transition-transform group-hover:scale-110 motion-reduce:transform-none">
 			<i class="ti ti-player-play" aria-hidden="true"></i>

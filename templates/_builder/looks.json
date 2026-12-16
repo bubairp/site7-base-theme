@@ -24,16 +24,19 @@
             {
                 "key": "section-title",
                 "label": "Section title, centred",
-                "description": "Large and centred, with a little space below.",
+                "description": "The theme's section heading, centred, with space below.",
                 "values": {
                     "builderStyle": {
                         "desktop": {
-                            "textSize": "3xl",
+                            "textSize": null,
                             "align": "center",
-                            "spaceBottom": "sm"
+                            "spaceBottom": "lg"
+                        },
+                        "tablet": {
+                            "textSize": null
                         },
                         "mobile": {
-                            "textSize": "2xl"
+                            "textSize": null
                         }
                     }
                 }
@@ -55,15 +58,18 @@
             {
                 "key": "accent-line",
                 "label": "With a line under it",
-                "description": "A large title with a short accent line under it.",
+                "description": "The theme's section heading with a short accent line under it.",
                 "values": {
                     "builderStyle": {
                         "desktop": {
-                            "textSize": "3xl",
+                            "textSize": null,
                             "hdMark": "line"
                         },
+                        "tablet": {
+                            "textSize": null
+                        },
                         "mobile": {
-                            "textSize": "2xl"
+                            "textSize": null
                         }
                     }
                 }

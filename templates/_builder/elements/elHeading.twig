@@ -31,7 +31,8 @@
 		{% if eyebrow %}
 			<span class="section-eyebrow smallText-badge{{ eb and eb != 'theme' ? ' builder-hd-eb-' ~ eb }}"{{ ps.field(el, 'badgeText') }}>{{ eyebrow }}</span>
 		{% endif %}
-		{{ heading }}
+		{# Only an eyebrow or a lead: no empty heading tag for screen readers to announce #}
+		{% if text|striptags|trim or ps.editing()|trim %}{{ heading }}{% endif %}
 		{% if lead %}
 			<div class="builder-heading-lead section-lead tw-rich-text"{{ ps.field(el, 'Description') }}>{{ lead }}</div>
 		{% endif %}

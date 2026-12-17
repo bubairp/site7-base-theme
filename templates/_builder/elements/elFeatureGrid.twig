@@ -1,0 +1,127 @@
+{#
+	Feature Grid: a few large cards and many small tiles in one grid, as the Feature Grid section has it.
+	- Cards (Featured): an own card (picture, title, text, link) or a page of the site, whose title, short
+	  description, picture and link come from the page.
+	- Tiles (Capabilities): an icon, a label and, if set, a link.
+	Style (Element, feature-grid.css .builder-fg-*): the cards on top with the tiles or chips under them, or the
+	cards in the middle with the tiles around them; how many in a row; the cards' and the tiles' look; the cards'
+	text. The grid answers to its own width (a container query), so it also fits a narrow column.
+#}
+{% import '_macros/images' as images %}
+{% import '_macros/pagestudio' as ps %}
+
+{# What a card shows, from itself or from its page; a page that is gone or off gives no card #}
+{% set cards = [] %}
+{% for item in (el.featuredItems ?? null) ? el.featuredItems.all() : [] %}
+	{% if item.type.handle == 'featureEntry' %}
+		{% set page = item.featureEntry.one() %}
+		{% if page %}
+			{% set words = ((page.shortDescription ?? page.productDiscription ?? page.description ?? '') ~ '')|striptags|trim %}
+			{% set picture = item.image.one() ?? ((page.featureImage ?? null) ? page.featureImage.one() : null) %}
+			{% set picture = picture ?? ((page.image ?? null) ? page.image.one() : null) %}
+			{% set picture = picture ?? ((page.images ?? null) ? page.images.one() : null) %}
+			{% set cards = cards|merge([{
+				item: item, page: page, picture: picture, title: page.title, url: page.url, target: null,
+				text: words|length > 160 ? words|slice(0, 157) ~ '…' : words, label: 'Learn more'|t('site'),
+			}]) %}
+		{% endif %}
+	{% else %}
+		{% set link = item.linkUrl ?? null %}
+		{% set url = link and link.url ? link.url ~ (link.urlSuffix ?? '') : null %}
+		{% if (item.plainText ?? '')|trim or item.image.exists() %}
+			{% set cards = cards|merge([{
+				item: item, page: null, picture: item.image.one(), title: item.plainText ?? '', url: url,
+				target: link ? link.target : null, text: null, label: link ? (link.label ?: 'Learn more'|t('site')) : null,
+			}]) %}
+		{% endif %}
+	{% endif %}
+{% endfor %}
+{% set tiles = ((el.capabilityItems ?? null) ? el.capabilityItems.all() : [])|filter(t => (t.plainText ?? '')|trim or t.image.exists()) %}
+
+{% macro card(c, withText) %}
+	{% import '_macros/images' as images %}
+	{% import '_macros/pagestudio' as ps %}
+	<article class="builder-fg-card"{{ c.page ? ps.entry(c.page) }}>
+		{% if c.picture %}
+			<div class="builder-fg-media">{{ images.singleImg(c.picture, 800, { ratio: 1.333 }, 'h-full w-full object-cover') }}</div>
+		{% endif %}
+		<div class="builder-fg-body">
+			<h3 class="builder-fg-title">
+				{%- if c.url %}<a class="builder-fg-link" href="{{ c.url }}"{% if c.target %} target="{{ c.target }}" rel="noopener"{% endif %}>{% endif -%}
+				<span{{ c.page ? '' : ps.field(c.item, 'plainText') }}>{{ c.title }}</span>
+				{%- if c.url %}</a>{% endif -%}
+			</h3>
+			{% if withText and c.page and c.text %}
+				<p class="builder-fg-text">{{ c.text }}</p>
+			{% elseif withText and not c.page and ((c.item.Description ?? '') ~ '')|striptags|trim %}
+				<div class="builder-fg-text"{{ ps.field(c.item, 'Description') }}>{{ c.item.Description }}</div>
+			{% endif %}
+			{% if c.url %}
+				<span class="builder-fg-more" aria-hidden="true">{{ c.label }} →</span>
+			{% endif %}
+		</div>
+	</article>
+{% endmacro %}
+
+{% macro tile(item) %}
+	{% import '_macros/images' as images %}
+	{% import '_macros/pagestudio' as ps %}
+	{% set link = item.linkUrl ?? null %}
+	{% set url = link and link.url ? link.url ~ (link.urlSuffix ?? '') : null %}
+	{% set icon = item.image.one() %}
+	{% set tag = url ? 'a' : 'div' %}
+	<{{ tag }} class="builder-fg-tile"{% if url %} href="{{ url }}"{% if link.target %} target="{{ link.target }}" rel="noopener"{% endif %}{% endif %}>
+		{% if icon %}
+			<span class="builder-fg-icon" aria-hidden="true" {{ images.iconMask(icon) }}>{{ images.singleImg(icon, 56, { ratio: 1 }, 'h-full w-full object-contain') }}</span>
+		{% endif %}
+		<span{{ ps.field(item, 'plainText') }}>{{ item.plainText }}</span>
+	</{{ tag }}>
+{% endmacro %}
+
+{% if cards|length or tiles|length %}
+	{% set layout = style.get('desktop', 'fgLayout') ?: 'top' %}
+	{# No cards: nothing to put the tiles around #}
+	{% set layout = layout == 'middle' and not cards|length ? 'top' : layout %}
+	{% set cardLook = style.get('desktop', 'fgCard') ?: 'bordered' %}
+	{% set tileLook = style.get('desktop', 'fgTile') ?: (layout == 'middle' ? 'lined' : 'soft') %}
+	{% set withText = style.get('desktop', 'fgText') != 'hidden' %}
+	{% set perCards = style.get('desktop', 'fgPerRow') ?: min(max(cards|length, 2), 4) %}
+	{% set perTiles = style.get('desktop', 'fgTilesPerRow') ?: '6' %}
+	<div class="builder-fg builder-fg-{{ layout }} builder-fg-card-{{ cardLook }} builder-fg-tile-{{ tileLook }} @container">
+		{% if layout == 'middle' %}
+			{# Six columns when wide: the cards (up to four) two by two in the middle, the tiles beside them, the other
+			   tiles split evenly, as many rows above as below. A card alone in its row sits in the middle of it. #}
+			{% set placed = min(cards|length, 4) %}
+			{% set cardRows = placed > 2 ? 4 : 2 %}
+			{% set rest = max(tiles|length - (cardRows * 6 - placed * 4), 0) %}
+			{% set above = ((rest / 6)|round(0, 'ceil') / 2)|round(0, 'floor') %}
+			{# Whole class names, so Tailwind finds them #}
+			{% set rowStart = {
+				1: '@4xl:row-start-1', 2: '@4xl:row-start-2', 3: '@4xl:row-start-3', 4: '@4xl:row-start-4', 5: '@4xl:row-start-5',
+				6: '@4xl:row-start-6', 7: '@4xl:row-start-7', 8: '@4xl:row-start-8', 9: '@4xl:row-start-9', 10: '@4xl:row-start-10',
+			} %}
+			<ul class="builder-fg-grid">
+				{% for c in cards %}
+					{% set i = loop.index0 %}
+					{% set alone = i is even and i == placed - 1 %}
+					{% set spot = i < 4 ? (alone ? '@4xl:col-start-3 ' : (i is even ? '@4xl:col-start-2 ' : '@4xl:col-start-4 ')) ~ (rowStart[above + 1 + (i // 2) * 2] ?? '') : '' %}
+					<li class="builder-fg-cell builder-fg-big {{ spot }}">{{ _self.card(c, withText) }}</li>
+				{% endfor %}
+				{% for item in tiles %}
+					<li class="builder-fg-cell">{{ _self.tile(item) }}</li>
+				{% endfor %}
+			</ul>
+		{% else %}
+			{% if cards|length %}
+				<ul class="builder-fg-cards builder-fg-cards-{{ perCards }}">
+					{% for c in cards %}<li>{{ _self.card(c, withText) }}</li>{% endfor %}
+				</ul>
+			{% endif %}
+			{% if tiles|length %}
+				<ul class="builder-fg-tiles builder-fg-tiles-{{ perTiles }}">
+					{% for item in tiles %}<li>{{ _self.tile(item) }}</li>{% endfor %}
+				</ul>
+			{% endif %}
+		{% endif %}
+	</div>
+{% endif %}

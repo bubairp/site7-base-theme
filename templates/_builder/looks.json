@@ -3906,6 +3906,153 @@
                 }
             }
         ],
+        "elFeatureGrid": [
+            {
+                "key": "middle",
+                "label": "Cards in the middle",
+                "description": "A ruled grid: the large cards two by two, the icon tiles around them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "fgLayout": "middle",
+                            "fgPerRow": "",
+                            "fgTilesPerRow": "",
+                            "fgCard": "bordered",
+                            "fgTile": "lined",
+                            "fgText": "shown",
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "top",
+                "label": "Cards on top",
+                "description": "The large cards in a row, the icon tiles on soft panels under them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "fgLayout": "top",
+                            "fgPerRow": "",
+                            "fgTilesPerRow": "6",
+                            "fgCard": "bordered",
+                            "fgTile": "soft",
+                            "fgText": "shown",
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "chips",
+                "label": "Cards and chips",
+                "description": "Raised cards in a row, the small items as pills under them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "fgLayout": "chips",
+                            "fgPerRow": "",
+                            "fgTilesPerRow": "",
+                            "fgCard": "raised",
+                            "fgTile": "soft",
+                            "fgText": "shown",
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "quiet",
+                "label": "Quiet",
+                "description": "Pictures without boxes, only their titles, and plain icon tiles.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "fgLayout": "top",
+                            "fgPerRow": "",
+                            "fgTilesPerRow": "6",
+                            "fgCard": "plain",
+                            "fgTile": "plain",
+                            "fgText": "hidden",
+                            "background": "",
+                            "radius": "",
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        },
+                        "mobile": {
+                            "paddingTop": "",
+                            "paddingRight": "",
+                            "paddingBottom": "",
+                            "paddingLeft": ""
+                        }
+                    }
+                }
+            },
+            {
+                "key": "dark",
+                "label": "Dark",
+                "description": "The ruled grid on a dark panel.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "fgLayout": "middle",
+                            "fgPerRow": "",
+                            "fgTilesPerRow": "",
+                            "fgCard": "bordered",
+                            "fgTile": "lined",
+                            "fgText": "shown",
+                            "background": "surfaceDark",
+                            "radius": "card",
+                            "paddingTop": "md",
+                            "paddingRight": "md",
+                            "paddingBottom": "md",
+                            "paddingLeft": "md"
+                        },
+                        "mobile": {
+                            "paddingTop": "sm",
+                            "paddingRight": "sm",
+                            "paddingBottom": "sm",
+                            "paddingLeft": "sm"
+                        }
+                    }
+                }
+            }
+        ],
         "elPricingTable": [
             {
                 "key": "cards",

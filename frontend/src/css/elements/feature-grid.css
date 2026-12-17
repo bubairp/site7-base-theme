@@ -1,0 +1,85 @@
+/* elements/feature-grid.css: loaded by the element templates that call builderCss('feature-grid') (components/builder.css: the shared part) */
+
+/* Feature Grid (elFeatureGrid.twig): large cards and small tiles. The cards on top with the tiles or chips under
+   them, or in the middle of one grid with the tiles around them. A phone or a narrow column: two cards in a row
+   with only their title and link, three tiles. */
+.builder-fg { --fg-card: var(--surface); --fg-soft: var(--surface-alt); --fg-line: var(--color-line); width: 100%; }
+[data-theme="dark"] .builder-fg { --fg-card: color-mix(in srgb, var(--on-dark) 7%, transparent); --fg-soft: color-mix(in srgb, var(--on-dark) 10%, transparent); }
+[data-theme="dark"] [data-theme="light"] .builder-fg { --fg-card: var(--surface); --fg-soft: var(--surface-alt); }
+.builder-fg ul { margin: 0; padding: 0; list-style: none; }
+.builder-fg li { margin: 0; min-width: 0; }
+.builder-fg-cards, .builder-fg-tiles { display: grid; gap: 0.5rem; }
+.builder-fg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.builder-fg-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.builder-fg-cards + .builder-fg-tiles { margin-top: 2rem; }
+
+/* A card: the title's link covers it */
+.builder-fg-card { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--radius-card); transition: box-shadow 0.2s; }
+.builder-fg-media { aspect-ratio: 4 / 3; overflow: hidden; background-color: var(--fg-soft); }
+.builder-fg-media img { transition: transform 0.5s; }
+.builder-fg-body { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem; text-align: center; }
+.builder-fg-title { margin: 0; font-size: 1.125rem; color: var(--color-strong); }
+.builder-fg-link { color: inherit; text-decoration: none; }
+.builder-fg-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.builder-fg-card:has(.builder-fg-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.builder-fg-link:focus-visible { outline: none; }
+.builder-fg-text { display: none; margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-muted); }
+.builder-fg-text > :last-child { margin-bottom: 0; }
+.builder-fg-text a { position: relative; z-index: 1; }
+.builder-fg-more { margin-top: auto; padding-top: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+[data-theme="dark"] .builder-fg-more { color: var(--on-dark); }
+[data-theme="dark"] [data-theme="light"] .builder-fg-more { color: var(--accent); }
+.builder-fg-card:has(.builder-fg-link):hover .builder-fg-media img { transform: scale(1.05); }
+.builder-fg-card-bordered .builder-fg-card { border: 1px solid var(--fg-line); background-color: var(--fg-card); }
+.builder-fg-card-soft .builder-fg-card { background-color: var(--fg-soft); }
+.builder-fg-card-raised .builder-fg-card { background-color: var(--fg-card); box-shadow: var(--shadow-float); }
+:is(.builder-fg-card-bordered, .builder-fg-card-raised) .builder-fg-card:has(.builder-fg-link):hover { box-shadow: var(--shadow-lg); }
+.builder-fg-card-plain .builder-fg-card { border-radius: 0; }
+.builder-fg-card-plain .builder-fg-media { border-radius: var(--radius-card); }
+.builder-fg-card-plain .builder-fg-body { padding-inline: 0; }
+
+/* A tile: its icon over its label */
+.builder-fg-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; height: 100%; padding: 1rem 0.5rem; font-size: 0.875rem; font-weight: 500; line-height: 1.4; text-align: center; text-decoration: none; overflow-wrap: break-word; color: var(--color-strong); transition: color 0.2s; }
+a.builder-fg-tile:hover { color: var(--accent); }
+.builder-fg-icon { display: block; width: 1.75rem; aspect-ratio: 1; flex-shrink: 0; }
+/* An SVG in the label's colour, so it also shows on a dark background */
+.builder-fg-icon[data-icon-mask] { background-color: currentColor; mask: var(--icon-url) center / contain no-repeat; }
+.builder-fg-icon[data-icon-mask] img { opacity: 0; }
+.builder-fg-tile-soft .builder-fg-tile { border-radius: var(--radius-card); background-color: var(--fg-soft); }
+.builder-fg-tile-lined .builder-fg-tiles .builder-fg-tile { border: 1px solid var(--fg-line); border-radius: var(--radius-card); }
+
+/* Chips: the tiles as pills, the icon beside the label */
+.builder-fg-chips .builder-fg-tiles { display: flex; flex-wrap: wrap; }
+.builder-fg-chips .builder-fg-tile { flex-direction: row; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 9999px; font-weight: 400; }
+.builder-fg-chips .builder-fg-icon { width: 1.125rem; }
+
+/* The cards in the middle: one grid, ruled when the tiles have lines */
+.builder-fg-grid { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+.builder-fg-cell { grid-column-end: span 2; }
+.builder-fg-big { grid-column-end: span 3; }
+.builder-fg-tile-lined .builder-fg-grid { gap: 0; border-top: 1px solid var(--fg-line); border-left: 1px solid var(--fg-line); }
+.builder-fg-tile-lined .builder-fg-cell { border-right: 1px solid var(--fg-line); border-bottom: 1px solid var(--fg-line); }
+.builder-fg-tile-lined .builder-fg-big { padding: 0.75rem; }
+.builder-fg-tile-lined.builder-fg-card-bordered .builder-fg-big .builder-fg-card { border: 0; }
+
+@container (max-width: 19rem) {
+  .builder-fg-cards { grid-template-columns: minmax(0, 1fr); }
+  .builder-fg-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .builder-fg-cell { grid-column-end: span 3; }
+  .builder-fg-big { grid-column-end: span 6; }
+}
+@container (min-width: 36rem) {
+  .builder-fg-body { padding: 1.25rem; }
+  .builder-fg-title { font-size: 1.25rem; }
+  .builder-fg-text { display: block; }
+  .builder-fg-tile { padding-inline: 1rem; }
+  .builder-fg-tiles-6, .builder-fg-tiles-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 56rem) {
+  .builder-fg-cards { gap: 1.5rem; }
+  .builder-fg-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .builder-fg-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .builder-fg-tiles-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .builder-fg-cell { grid-column-end: span 1; }
+  .builder-fg-big { grid-column-end: span 2; grid-row-end: span 2; }
+}

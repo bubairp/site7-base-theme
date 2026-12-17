@@ -1,7 +1,7 @@
 /**
  * Content List (elContentList): its page numbers, category filter, search box and "Load more" without
- * reloading the page. Each is a plain link or form with the list's own URL params (cl<id>-page, -cat, -q),
- * so without this they still work. This fetches the page at that URL (the rest of the address kept), and
+ * reloading the page. Each is a plain link or form with the list's own URL params (data-cl-keys:
+ * cl<id>-page, -cat, -tag, -q, or for the page's main list page, category, tag, search), so without this they still work. This fetches the page at that URL (the rest of the address kept), and
  * swaps the list for the new one, or for "Load more" adds the new cards under the others. "More as you
  * scroll" presses "Load more" when it comes into view. Events are delegated, so a list Page Studio swaps
  * in keeps working.
@@ -9,11 +9,12 @@
 const busy = new WeakSet();
 
 // The current address with this list's params replaced by those of a link or form
-const urlFor = (name, params) => {
+const urlFor = (list, params) => {
   const url = new URL(window.location.href);
-  [...url.searchParams.keys()].filter((k) => k.startsWith(`${name}-`)).forEach((k) => url.searchParams.delete(k));
+  const keys = (list.dataset.clKeys || '').split(' ');
+  keys.forEach((k) => url.searchParams.delete(k));
   params.forEach((value, key) => {
-    if (key.startsWith(`${name}-`) && value !== '') url.searchParams.set(key, value);
+    if (keys.includes(key) && value !== '') url.searchParams.set(key, value);
   });
   return url;
 };
@@ -66,7 +67,7 @@ const more = async (list, link) => {
   busy.add(list);
   link.setAttribute('aria-busy', 'true');
   link.classList.add('is-loading');
-  const url = urlFor(list.dataset.cl, new URL(link.href).searchParams);
+  const url = urlFor(list, new URL(link.href).searchParams);
   try {
     const fresh = await fetchList(url, list.dataset.cl);
     const items = list.querySelector('[data-cl-items]');
@@ -126,7 +127,7 @@ export const initBuilderLists = () => {
     const list = link.closest('[data-cl]');
     e.preventDefault();
     if (link.hasAttribute('data-cl-more')) more(list, link);
-    else go(list, urlFor(list.dataset.cl, new URL(link.href).searchParams));
+    else go(list, urlFor(list, new URL(link.href).searchParams));
   });
 
   document.addEventListener('submit', (e) => {
@@ -134,7 +135,7 @@ export const initBuilderLists = () => {
     if (!form) return;
     e.preventDefault();
     const list = form.closest('[data-cl]');
-    go(list, urlFor(list.dataset.cl, new URLSearchParams(new FormData(form))));
+    go(list, urlFor(list, new URLSearchParams(new FormData(form))));
   });
 
   document.addEventListener('change', (e) => {

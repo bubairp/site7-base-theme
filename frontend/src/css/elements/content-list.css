@@ -33,6 +33,9 @@
 }
 .builder-cl-body { display: flex; flex: 1; flex-direction: column; gap: 0.5rem; padding-top: 1rem; }
 .builder-cl-meta { margin: 0; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; color: var(--color-body); }
+/* The page's main list: a card's category opens that category (above the link over the whole card) */
+.builder-cl-cat { position: relative; z-index: 2; color: var(--cl-accent, var(--accent)); text-decoration: none; }
+.builder-cl-cat:hover, .builder-cl-cat:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
 .builder-cl-title {
   margin: 0;
   font-family: var(--heading-font-family);

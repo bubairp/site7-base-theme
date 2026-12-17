@@ -36,7 +36,7 @@
 .builder-st-timeline .builder-st-marker { margin-top: 0.5rem; }
 @container (min-width: 36rem) {
   .builder-st-timeline .builder-st-list { gap: 0; }
-  .builder-st-timeline .builder-st-item { padding-inline: 0.75rem; }
+  .builder-st-timeline .builder-st-item, .builder-st-timeline.builder-st-card-none .builder-st-item { padding-inline: 0.75rem; }
   .builder-st-timeline .builder-st-item::before { content: ''; position: absolute; top: calc(2.5rem + 0.5rem + (var(--st-pad, 0rem))); left: 0; right: 0; height: 3px; background-color: var(--st-line); }
   .builder-st-timeline.builder-st-card-none .builder-st-item:first-child::before { left: 50%; }
   .builder-st-timeline.builder-st-card-none .builder-st-item:last-child::before { right: 50%; }

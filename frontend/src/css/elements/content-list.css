@@ -241,6 +241,17 @@
 .builder-cl-reviews { font-weight: 400; color: var(--color-muted); }
 .builder-cl-overlay .builder-cl-card:not(.builder-cl-noimg) :is(.builder-cl-foot, .builder-cl-price, .builder-cl-tags li) { color: var(--on-dark); }
 
+/* Content List: the title leads, the small line under it (a team member's name, then the role) */
+.builder-cl-meta-below .builder-cl-title { font-size: 1.5rem; line-height: 1.2; }
+.builder-cl-meta-below .builder-cl-title + .builder-cl-meta { margin-top: -0.25rem; }
+
+/* Content List: a team member's social links, above the link over the whole card */
+.builder-cl-social { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; pointer-events: none; }
+.builder-cl-center .builder-cl-social { justify-content: center; }
+.builder-cl-social a { display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--color-line); border-radius: 9999px; color: var(--color-strong); text-decoration: none; pointer-events: auto; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.builder-cl-social a:is(:hover, :focus-visible) { background-color: var(--accent); border-color: var(--accent); color: var(--on-primary); }
+.builder-cl-social a:focus-visible { outline: 2px solid var(--cl-accent); outline-offset: 2px; }
+
 /* Content List: a category and a tag filter together, the tags on their own line, a little smaller */
 .builder-cl-filters { display: flex; flex-direction: column; gap: 0.625rem; }
 .builder-cl-filter-tags .builder-cl-chip { font-size: 0.8125rem; }

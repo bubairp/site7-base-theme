@@ -22,7 +22,7 @@
 
 		<div class="team-drawer-top shrink-0">
 			<span class="team-drawer-eyebrow">{{ 'Team profile'|t }}</span>
-			<button type="button" class="sidebar-close-btn group" @click="$store.modal.close()" aria-label="{{ 'Close'|t }}">
+			<button type="button" class="sidebar-close-btn group" data-modal-focus @click="$store.modal.close()" aria-label="{{ 'Close'|t }}">
 				<i class="ti ti-x text-xl transform group-hover:rotate-90 transition-transform duration-300" aria-hidden="true"></i>
 			</button>
 		</div>

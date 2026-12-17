@@ -5,7 +5,9 @@
 	beside, a slider or a masonry, and how many in a row; the card's design (simple, on a soft background,
 	with a border, raised, text on the picture, text only); and which parts show (picture and its shape,
 	the meta line, the short text and its length, a text link or a button); centred text; what pointing
-	at a card does; the space between cards. The title's link covers the card, so the whole card opens it.
+	at a card does; the space between cards. The title's link covers the card, so the whole card opens it: its page,
+	or here (Clicking a card) a team member's profile in a panel and an album's photos in the lightbox, where the
+	link to its page still works without the script; or nothing. A team member's social links can show too.
 #}
 {% import '_macros/images' as images %}
 {% import '_macros/pagestudio' as ps %}
@@ -13,6 +15,9 @@
 {% macro card(item, o, n) %}
 	{% import '_macros/images' as images %}
 	{% import '_macros/pagestudio' as ps %}
+	{% import '_macros/utils' as utils %}
+	{# Does nothing: an entry's card has no link (the element's own cards keep theirs) #}
+	{% set item = o.click == 'none' and item.source ? item|merge({ url: null, button: null }) : item %}
 	{% if o.custom %}
 		{# A Custom card: its own design, filled from this item (_builder/card) #}
 		<article class="builder-cl-custom relative h-full"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
@@ -24,7 +29,13 @@
 	{% set image = o.image and not o.icon ? item.image : null %}
 	{% set side = o.place in ['left', 'right'] %}
 	{% set sideMedia = side ? ' @xl:w-2/5 @xl:shrink-0' : '' %}
-	<article class="builder-cl-card flex {{ o.place == 'bottom' ? 'flex-col-reverse justify-end' : 'flex-col' }}{{ image ? '' : ' builder-cl-noimg' }}{{ side ? (o.place == 'right' ? ' @xl:flex-row-reverse' : ' @xl:flex-row') }}"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
+	{% set kind = item.source ? item.source.section.handle ?? '' : '' %}
+	{# Opens here: a team member's profile, an album's photos (others, and an album with none, open their page) #}
+	{% set modalId = o.click == 'here' and kind == 'teamMembers' ? 'builder-team-' ~ o.id ~ '-' ~ item.source.id : '' %}
+	{% set photos = o.click == 'here' and kind == 'gallery' ? item.source.images.all() : [] %}
+	{% set social = o.social and kind == 'teamMembers' ? item.source.socialMedia.all() : [] %}
+	{% set email = o.social and kind == 'teamMembers' ? item.source.email ?? '' : '' %}
+	<article{% if modalId %} x-data{% endif %} class="builder-cl-card{{ photos ? ' gallery' }} flex {{ o.place == 'bottom' ? 'flex-col-reverse justify-end' : 'flex-col' }}{{ image ? '' : ' builder-cl-noimg' }}{{ side ? (o.place == 'right' ? ' @xl:flex-row-reverse' : ' @xl:flex-row') }}"{% if item.source %}{{ ps.entry(item.source) }}{% endif %}>
 		{% if image %}
 			<div class="builder-cl-media{{ sideMedia }}">
 				{{ images.singleImg(image, o.width, o.masonry ? {} : { ratio: o.ratio }, 'builder-cl-img block h-auto w-full object-cover') }}
@@ -40,21 +51,28 @@
 			{% if o.number %}
 				<span class="builder-cl-num" aria-hidden="true">{{ '%02d'|format(n) }}</span>
 			{% endif %}
-			{% if o.meta and item.meta|length %}
-				{% set cat = item.parts.category ?? '' %}
-				{% set catSlug = o.catLinks[item.parts.categorySlug ?? ''] ?? false ? item.parts.categorySlug : '' %}
-				<p class="builder-cl-meta">
-					{%- for m in item.meta -%}
-						{{- loop.first ? '' : ' · ' -}}
-						{%- if catSlug and m == cat %}<a href="{{ builderListLink(o.state, { cat: catSlug, tag: '', q: '', page: 1 }) }}" class="builder-cl-cat" data-cl-nav>{{ m }}</a>{% else %}{{ m }}{% endif -%}
-					{%- endfor -%}
-				</p>
-			{% endif %}
+			{% set metaLine %}
+				{% if o.meta and item.meta|length %}
+					{% set cat = item.parts.category ?? '' %}
+					{% set catSlug = o.catLinks[item.parts.categorySlug ?? ''] ?? false ? item.parts.categorySlug : '' %}
+					<p class="builder-cl-meta">
+						{%- for m in item.meta -%}
+							{{- loop.first ? '' : ' · ' -}}
+							{%- if catSlug and m == cat %}<a href="{{ builderListLink(o.state, { cat: catSlug, tag: '', q: '', page: 1 }) }}" class="builder-cl-cat" data-cl-nav>{{ m }}</a>{% else %}{{ m }}{% endif -%}
+						{%- endfor -%}
+					</p>
+				{% endif %}
+			{% endset %}
+			{{- o.metaBelow ? '' : metaLine }}
 			{% if item.title|length %}
 				<h3 class="builder-cl-title"{% if item.entry %}{{ ps.field(item.entry, 'heading') }}{% endif %}>
-					{%- if item.url %}<a href="{{ item.url }}" class="builder-cl-link">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
+					{%- if modalId %}<a href="{{ item.url ?: '#' }}" role="button" class="builder-cl-link" aria-haspopup="dialog" aria-label="{{ 'View profile: {name}'|t('site', { name: item.title }) }}"
+						@click="if (!($event.ctrlKey || $event.metaKey || $event.shiftKey)) { $event.preventDefault(); $store.modal.open('{{ modalId }}') }" @keydown.space.prevent="$store.modal.open('{{ modalId }}')">{{ item.title }}</a>
+					{%- elseif photos %}<a href="{{ item.url ?: photos[0].url }}" data-src="{{ photos[0].getUrl({ width: 1920 }) }}" class="builder-cl-link gallery-item" aria-label="{{ 'Open the {title} gallery, {count} photos'|t('site', { title: item.title, count: photos|length }) }}">{{ item.title }}</a>
+					{%- elseif item.url %}<a href="{{ item.url }}" class="builder-cl-link">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
 				</h3>
 			{% endif %}
+			{{- o.metaBelow ? metaLine }}
 			{% if o.text and item.text|length %}
 				<p class="builder-cl-text"{% if item.entry %}{{ ps.field(item.entry, 'cardText') }}{% endif %}>{{ item.text }}</p>
 			{% endif %}
@@ -77,6 +95,16 @@
 					{% endif %}
 				</p>
 			{% endif %}
+			{% if social or email %}
+				<div class="builder-cl-social">
+					{% for s in social|filter(s => s.linkUrl) %}
+						<a href="{{ s.linkUrl }}" aria-label="{{ utils.linkPlatform(s.linkUrl) }} profile for {{ item.title }}" {{ utils.newTabAttrs(s.linkUrl) }}>
+							{%- if s.iconClass|length %}<i class="{{ s.iconClass|icon }}" aria-hidden="true"></i>{% elseif s.iconImage|length %}{{ images.singleImg(s.iconImage.one(), 24, {}, 'w-4 h-4') }}{% endif -%}
+						</a>
+					{% endfor %}
+					{% if email %}<a href="mailto:{{ email }}" aria-label="Email {{ item.title }}"><i class="ti ti-mail" aria-hidden="true"></i></a>{% endif %}
+				</div>
+			{% endif %}
 			{% if item.url and item.button and o.button != 'hidden' %}
 				{# The title's link opens it (the whole card); this only shows where #}
 				<span class="builder-cl-more{{ o.button == 'button' ? ' tw-btn tw-btn-primary tw-btn-sm' : '' }}" aria-hidden="true">
@@ -84,6 +112,15 @@
 				</span>
 			{% endif %}
 		</div>
+		{% for photo in photos|slice(1) %}
+			<a class="gallery-item hidden" href="{{ photo.getUrl({ width: 1920 }) }}" tabindex="-1" aria-hidden="true"></a>
+		{% endfor %}
+		{# In the card, so "Load more" and a filter bring it along; shown in <body>, where no slide or container clips it #}
+		{% if modalId %}
+			<template x-teleport="body">
+				{% include '_components/_teams/teamModal' with { team: item.source, modalId: modalId } only %}
+			</template>
+		{% endif %}
 	</article>
 	{% endif %}
 {% endmacro %}
@@ -96,11 +133,17 @@
 	{% set layout = style.get('desktop', 'clLayout') ?: 'grid' %}
 	{% set per = (style.get('desktop', 'clPerRow') ?: '3') + 0 %}
 	{% set design = style.get('desktop', 'clCard') ?: 'simple' %}
+	{# While Page Studio edits the page a click selects the card, so nothing opens here #}
+	{% set click = style.get('desktop', 'clClick') ?: 'page' %}
 	{% set o = {
+		id: el.id,
+		click: click == 'here' and ps.editing()|trim == '1' ? 'page' : click,
+		social: style.get('desktop', 'clSocial') == 'shown',
 		custom: (el.builderCustomCard ?? null) ? el.builderCustomCard.one() : null,
 		image: style.get('desktop', 'clImage') != 'hidden' and design != 'minimal',
 		ratio: { 'landscape': 4 / 3, 'wide': 16 / 9, 'square': 1, 'portrait': 3 / 4 }[style.get('desktop', 'clRatio')] ?? (4 / 3),
 		meta: style.get('desktop', 'clMeta') != 'hidden',
+		metaBelow: style.get('desktop', 'clMetaPlace') == 'below',
 		text: style.get('desktop', 'clText') != 'hidden',
 		button: style.get('desktop', 'clButton') ?: 'link',
 		list: layout == 'list',

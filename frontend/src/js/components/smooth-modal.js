@@ -17,6 +17,7 @@ export default function smoothModal(modalId) {
     modalId: modalId,
     isOpen: false,
     locked: false,
+    opener: null,
 
     scroller() {
       return this.$refs.scrollWrapper || this.$el.querySelector('.tw-modal__scroll-container')
@@ -50,8 +51,16 @@ export default function smoothModal(modalId) {
         this.$nextTick(() => {
           const el = this.scroller()
           if (el) el.scrollTop = 0
+          // A dialog that marks where its focus starts: the keyboard goes in, and back to what opened it
+          const start = this.$root.querySelector('[data-modal-focus]')
+          if (start) {
+            this.opener = document.activeElement
+            setTimeout(() => this.isOpen && start.focus({ preventScroll: true }), 50)
+          }
         })
       } else {
+        if (this.opener?.isConnected) this.opener.focus({ preventScroll: true })
+        this.opener = null
         // Wait for the leave transition (200ms) before releasing the page, so it
         // doesn't reflow underneath the modal while it is still fading out.
         setTimeout(() => {

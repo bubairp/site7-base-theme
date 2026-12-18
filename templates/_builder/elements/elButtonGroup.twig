@@ -1,0 +1,27 @@
+{#
+	Button Group: many buttons in one place, each as the Button element shows one (link, look, size, icon, second
+	line). Style places them: side by side, one under another, a menu of text links or a list, one a line (Layout);
+	left, centre, right or spread across (Place); how far apart; on phones; all one width. The Button's own options
+	(colours, corners, icon, hover) are on the group and reach every button (elements/button-group.css).
+#}
+{% set buttons = (el.builderGroupButtons ?? null) ? el.builderGroupButtons.all() : [] %}
+{% if buttons|length %}
+	{% set layout = style.get('desktop', 'bgLayout') ?: 'row' %}
+	{% set classes = [
+		'builder-btns',
+		'builder-btns-' ~ layout,
+		'builder-btns-place-' ~ (style.get('desktop', 'bgAlign') ?: 'start'),
+		'builder-btns-gap-' ~ (style.get('desktop', 'bgGap') ?: 'md'),
+		style.get('desktop', 'bgPhone') in ['stack', 'full'] ? 'builder-btns-phone-' ~ style.get('desktop', 'bgPhone'),
+		style.get('desktop', 'bgEqual') == 'equal' ? 'builder-btns-equal',
+	]|filter|join(' ') %}
+	{% if layout in ['menu', 'list'] %}
+		<nav class="{{ classes }}" aria-label="{{ (el.anchorId ?? '') ?: 'Links'|t }}">
+			{% for button in buttons %}{% include '_builder/elements/elButton.twig' with { el: button, style: style, fill: null } only %}{% endfor %}
+		</nav>
+	{% else %}
+		<div class="{{ classes }}">
+			{% for button in buttons %}{% include '_builder/elements/elButton.twig' with { el: button, style: style, fill: null } only %}{% endfor %}
+		</div>
+	{% endif %}
+{% endif %}

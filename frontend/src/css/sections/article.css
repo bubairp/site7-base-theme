@@ -401,7 +401,7 @@
   }
 
   /* The same text from the free-form builder's Heading and Text elements */
-  .article-body .builder-elHeading:not([class*="text-"]) h2 {
+  .article-body :is(.builder-elHeading, .builder-elTitle):not([class*="text-"]) h2 {
     font-size: clamp(1.75rem, 3vw, 2.25rem);
   }
 

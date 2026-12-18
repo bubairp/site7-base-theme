@@ -1,0 +1,54 @@
+/* elements/button-group.css: the Button Group (elButtonGroup), its buttons side by side, one under another, as a
+   menu of text links or as a list; where they go, how far apart, on phones, one width for all (its Style). Each
+   button is the Button's (button.css) */
+
+.builder-btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bg-gap); --bg-gap: 1rem; }
+.builder-btns-gap-sm { --bg-gap: 0.5rem; }
+.builder-btns-gap-lg { --bg-gap: 1.5rem; }
+
+/* Where they go: along the row, or across a column */
+.builder-btns-place-center { justify-content: center; }
+.builder-btns-place-end { justify-content: flex-end; }
+.builder-btns-place-spread { justify-content: space-between; }
+.builder-btns-stack, .builder-btns-list { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.builder-btns-stack.builder-btns-place-center { align-items: center; }
+.builder-btns-stack.builder-btns-place-end { align-items: flex-end; }
+.builder-btns-stack.builder-btns-place-spread { align-items: stretch; }
+
+/* All one width: shares of the row, or the column's width */
+.builder-btns-equal:not(.builder-btns-stack, .builder-btns-list) > .tw-btn { flex: 1 1 0; justify-content: center; }
+.builder-btns-equal.builder-btns-stack { align-items: stretch; }
+.builder-btns-equal > .tw-btn { justify-content: center; }
+
+/* A menu: text links in a row, a thin line between them */
+.builder-btns-menu { gap: 0; }
+.builder-btns-menu > .tw-btn,
+.builder-btns-list > .tw-btn {
+  min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font-weight: 600;
+}
+.builder-btns-menu > .tw-btn { padding: 0.25rem 1rem; }
+.builder-btns-menu > .tw-btn:first-child { padding-left: 0; }
+.builder-btns-place-end.builder-btns-menu > .tw-btn:last-child { padding-right: 0; }
+.builder-btns-menu > .tw-btn + .tw-btn { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.builder-btns-menu > .tw-btn:hover,
+.builder-btns-list > .tw-btn:hover { background: none; color: var(--accent); }
+[data-theme="dark"] :is(.builder-btns-menu, .builder-btns-list) > .tw-btn:hover:not([data-theme="dark"] [data-theme="light"] *) { color: var(--on-dark); text-decoration: underline; }
+
+/* A list: one a line, a hairline under each, the full width */
+.builder-btns-list { gap: 0; align-items: stretch; }
+.builder-btns-list > .tw-btn {
+  justify-content: space-between; width: 100%; padding: 0.85rem 0; text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+/* On phones */
+@media (max-width: 767.98px) {
+  .builder-btns-phone-stack, .builder-btns-phone-full { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+  .builder-btns-phone-stack.builder-btns-place-center { align-items: center; }
+  .builder-btns-phone-stack.builder-btns-place-end { align-items: flex-end; }
+  .builder-btns-phone-full { align-items: stretch; }
+  .builder-btns-phone-full > .tw-btn { justify-content: center; }
+  .builder-btns-phone-stack.builder-btns-menu > .tw-btn + .tw-btn,
+  .builder-btns-phone-full.builder-btns-menu > .tw-btn + .tw-btn { border-left: 0; }
+  :is(.builder-btns-phone-stack, .builder-btns-phone-full).builder-btns-menu > .tw-btn { padding-left: 0; }
+}

@@ -19,13 +19,3 @@
   .builder-bt-shine .tw-btn:hover::after { transition: none; }
 }
 
-/* Buttons one after another in a column sit side by side and wrap (as the Buttons section has them); the other
-   elements keep a line of their own. The column's alignment moves the row; low specificity, so an element's own
-   Width still wins */
-.builder-column:has(> .builder-elButton + .builder-elButton) { flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: center; justify-content: flex-start; }
-:where(.builder-column:has(> .builder-elButton + .builder-elButton)) > :where(:not(.builder-elButton)) { width: 100%; }
-.builder-column:has(> .builder-elButton + .builder-elButton) > .builder-elButton { flex: 0 0 auto; width: auto; }
-.builder-column.items-center:has(> .builder-elButton + .builder-elButton) { justify-content: center; }
-.builder-column.items-end:has(> .builder-elButton + .builder-elButton) { justify-content: flex-end; }
-.builder-column.justify-center:has(> .builder-elButton + .builder-elButton) { align-content: center; }
-.builder-column.justify-end:has(> .builder-elButton + .builder-elButton) { align-content: flex-end; }

@@ -129,6 +129,118 @@
                 }
             }
         ],
+        "elTitle": [
+            {
+                "key": "display",
+                "label": "Display",
+                "description": "Very large, strong colour; smaller on phones.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "5xl",
+                            "color": "strong"
+                        },
+                        "tablet": {
+                            "textSize": "4xl"
+                        },
+                        "mobile": {
+                            "textSize": "3xl"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "section-title",
+                "label": "Section title, centred",
+                "description": "The theme's section heading, centred, with space below.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": null,
+                            "align": "center",
+                            "spaceBottom": "lg"
+                        },
+                        "tablet": {
+                            "textSize": null
+                        },
+                        "mobile": {
+                            "textSize": null
+                        }
+                    }
+                }
+            },
+            {
+                "key": "accent-line",
+                "label": "With a line under it",
+                "description": "The theme's section heading with a short accent line under it.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": null,
+                            "hdMark": "line"
+                        },
+                        "tablet": {
+                            "textSize": null
+                        },
+                        "mobile": {
+                            "textSize": null
+                        }
+                    }
+                }
+            },
+            {
+                "key": "marker",
+                "label": "Marked words, centred",
+                "description": "Centred, balanced lines; words in <em> get a marker behind them.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "4xl",
+                            "align": "center",
+                            "hdHighlight": "marker",
+                            "hdWidth": "narrow"
+                        },
+                        "mobile": {
+                            "textSize": "3xl"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "gradient",
+                "label": "Gradient display",
+                "description": "Very large gradient text; smaller on phones.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "5xl",
+                            "hdFill": "gradient",
+                            "hdWidth": "narrow"
+                        },
+                        "tablet": {
+                            "textSize": "4xl"
+                        },
+                        "mobile": {
+                            "textSize": "3xl"
+                        }
+                    }
+                }
+            },
+            {
+                "key": "side-line",
+                "label": "Line beside it",
+                "description": "A title with an accent line on its left.",
+                "values": {
+                    "builderStyle": {
+                        "desktop": {
+                            "textSize": "2xl",
+                            "hdMark": "side",
+                            "hdHighlight": "colour"
+                        }
+                    }
+                }
+            }
+        ],
         "elText": [
             {
                 "key": "lead",

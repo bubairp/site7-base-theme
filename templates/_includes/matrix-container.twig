@@ -54,8 +54,9 @@
 			{% set blockStyle = itemField.blockStyle.one() ?? null %}
 			{% set customClasses = blockStyle.cssClasses ?? '' %}
 			{# Page Studio (front-end editing): which block this is, for users who may edit pages from the site. The
-			   canonical id stays the same in a draft, where Craft may copy the block. Outside the cache tag. #}
-			{% set pageStudio = currentUser and currentUser.can('pagestudio-edit') %}
+			   canonical id stays the same in a draft, where Craft may copy the block. Outside the cache tag.
+			   psMarks false: blocks of another entry than the one edited here (an Entry template's rows on a post). #}
+			{% set pageStudio = currentUser and currentUser.can('pagestudio-edit') and (psMarks ?? true) %}
 			<div class="{{ itemField.type.handle }} entry-type {{ visibility.classes(blockStyle, itemField) }} {{ customClasses }}" id="entry-block-{{ id_prefix ?? '' }}{{ index }}"{% if pageStudio %} data-ps-block="{{ itemField.canonicalId }}"{% if craft.pagestudio is defined %}{{ craft.pagestudio.name(itemField) }}{% else %} data-ps-name="{{ itemField.type.name }}"{% endif %}{% endif %}>
 				{# Listing blocks read request params (search / category) and paginate, so their
 				   output depends on the query string. The {% cache %} tag is scoped to the path

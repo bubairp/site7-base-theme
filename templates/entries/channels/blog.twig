@@ -53,6 +53,12 @@
     .one() %}
 
 {% block content %}
-	{# Markup: _layouts/detail/blog.twig (a design overrides that file, not this one) #}
-	{% include "_layouts/detail/blog" with { element: blog } %}
+	{# The section's Entry template, when one is on (docs/28 §6); otherwise the theme's layout:
+	   _layouts/detail/blog.twig (a design overrides that file, not this one) #}
+	{% set template = blog ? entryTemplate('blogs') : null %}
+	{% if template %}
+		{% include '_builder/entry-template' with { template: template, entry: blog } only %}
+	{% else %}
+		{% include "_layouts/detail/blog" with { element: blog } %}
+	{% endif %}
 {% endblock %}

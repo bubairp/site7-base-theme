@@ -53,6 +53,12 @@
 {% endblock %}
 
 {% block content %}
-	{# Markup: _layouts/detail/casestudy.twig (a design overrides that file, not this one) #}
-	{% include "_layouts/detail/casestudy" with { element: casestudy } %}
+	{# The section's Entry template, when one is on (docs/28 §6); otherwise the theme's layout:
+	   _layouts/detail/casestudy.twig (a design overrides that file, not this one) #}
+	{% set template = casestudy ? entryTemplate('casestudies') : null %}
+	{% if template %}
+		{% include '_builder/entry-template' with { template: template, entry: casestudy } only %}
+	{% else %}
+		{% include "_layouts/detail/casestudy" with { element: casestudy } %}
+	{% endif %}
 {% endblock %}

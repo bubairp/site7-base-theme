@@ -1,0 +1,52 @@
+{#
+	Entry banner (only in an Entry template): the top of the entry the template is drawn for. An entry with its own
+	Banner slides shows them in the page header already (_layouts/entry), so nothing here then; otherwise its
+	"When the entry has no banner" (bannerFallback): a hero (_components/article-hero: categories and date, title,
+	short description, author, picture), a title bar (title and breadcrumb) or nothing.
+#}
+{% set source = entryTemplateSource() %}
+{# The breadcrumb's switch (General), which an element doesn't get from the page #}
+{% set generalEntry = craft.entries().section('general').type('general').one() %}
+{% set fallback = el.bannerFallback.value ?? 'hero' %}
+{% set ownBanner = source and (source.standardBannerSlider ?? null) and not (source.hideBanner ?? false) and source.standardBannerSlider.exists() %}
+{% if source and not ownBanner and fallback != 'none' %}
+	{% if fallback == 'titleBar' %}
+		{% include '_components/article-hero' with { element: source, title: source.title, generalEntry: generalEntry } only %}
+	{% else %}
+		{% set handle = source.section.handle %}
+		{% set listing = craft.entries().section('standardPages').slug(handle).one() %}
+		{% set listingUrl = listing.url ?? siteUrl(handle) %}
+		{% set cats = (source.blogCategories ?? null) ? source.blogCategories.all() : ((source.portfolioCategories ?? null) ? source.portfolioCategories.all() : []) %}
+		{% set eyebrow %}
+			{% for cat in cats %}
+				<a class="article-pill" href="{{ listingUrl }}?category={{ cat.slug }}">{{ cat.title }}</a>
+			{% endfor %}
+			{% if source.industry ?? null %}<span>{{ source.industry }}</span>{% endif %}
+			{% if source.postDate %}<time datetime="{{ source.postDate|date('Y-m-d') }}">{{ source.postDate|date('F j, Y') }}</time>{% endif %}
+		{% endset %}
+		{% set meta %}
+			{% set byline = (source.postAuthor ?? null) ? source.postAuthor.one() : ((source.projectLead ?? null) ? source.projectLead.one() : null) %}
+			{% if byline %}
+				{% import '_macros/images' as images %}
+				{% set photo = (byline.image ?? null) ? byline.image.one() : null %}
+				<span class="article-byline">
+					<span class="article-avatar" aria-hidden="true">{% if photo %}{{ images.singleImg(photo, 72, {'ratio': 1}, 'w-full h-full object-cover', { alt: '' }) }}{% else %}{{ byline.title|slice(0, 1) }}{% endif %}</span>
+					{{ 'By'|t }} <a href="{{ byline.url }}"><strong>{{ byline.title }}</strong></a>
+				</span>
+			{% endif %}
+		{% endset %}
+		{% set first = handle == 'blogs' ? (source.image ?? null) : (source.featureImage ?? null) %}
+		{% set second = handle == 'blogs' ? (source.featureImage ?? null) : (source.image ?? null) %}
+		{% set cover = first ? first.one() : null %}
+		{% set cover = cover ?: (second ? second.one() : null) %}
+		{% include '_components/article-hero' with {
+			element: source,
+			eyebrow: eyebrow|trim,
+			title: source.title,
+			lead: source.shortDescription ?? null,
+			meta: meta|trim,
+			image: cover,
+			generalEntry: generalEntry,
+		} only %}
+	{% endif %}
+{% endif %}

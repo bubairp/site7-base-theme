@@ -1,0 +1,25 @@
+{#
+	An Entry template's own page (section entryTemplates, docs/28 §6): where its layout is made in Page Studio. It
+	shows the layout with the newest entry of "Template for", as that entry's page would look; its rows can be
+	selected and changed. The entry's own parts (its Content blocks, title, picture) are changed on its own page.
+#}
+{% extends "_layouts/entry" %}
+
+{% block content %}
+	{% set sample = entryTemplateSample(entry) %}
+	<div class="border-b border-line bg-surface-alt">
+		<div class="container mx-auto px-4 py-3 text-sm text-muted">
+			<strong class="text-strong">{{ 'Entry template'|t }}: {{ entry.title }}</strong>
+			{% if sample %}
+				· {{ 'Shown with “{title}”. Its title, picture and content come from each entry; change them on the entry’s own page.'|t('site', { title: sample.title }) }}
+			{% else %}
+				· {{ 'Choose “Template for” (a section with entries) to see it with real content.'|t }}
+			{% endif %}
+		</div>
+	</div>
+	{% if sample %}
+		{% include '_builder/entry-template' with { template: entry, entry: sample, editing: true } only %}
+	{% else %}
+		{% include '_includes/matrix-container' with { matrixContainer: entry.templateRows, cache_key: 'tpl-' ~ entry.id } only %}
+	{% endif %}
+{% endblock %}

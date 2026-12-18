@@ -1,0 +1,18 @@
+{#
+	An entry's page drawn with its section's Entry template (modules\theme\EntryTemplate, docs/28 §6): the
+	template's rows, the entry kept as the item while they render, so an element set to "Fill from the card / entry"
+	shows the entry's own part, Entry banner its banner and Entry content its Content blocks. In the entry's Page
+	Style, as the theme's own layouts (_components/page-style).
+	template: the Entry template; entry: the entry shown;
+	editing: the template's own page (its rows can be selected and changed in Page Studio).
+#}
+{% embed '_components/page-style' with { owner: entry, template: template, editing: editing ?? false, pageClass: 'article-page entry-template-page' } only %}{% block body %}
+	{{ builderCardPush(entryTemplateItem(owner)) }}
+	{% include '_includes/matrix-container' with {
+		matrixContainer: template.templateRows,
+		cache_key: 'tpl-' ~ template.id ~ '-' ~ template.dateUpdated.timestamp ~ '-e' ~ owner.id ~ '-' ~ owner.dateUpdated.timestamp,
+		id_prefix: 'tpl-',
+		psMarks: editing ?? false,
+	} only %}
+	{{ builderCardPop() }}
+{% endblock %}{% endembed %}

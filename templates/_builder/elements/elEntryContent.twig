@@ -1,0 +1,17 @@
+{#
+	Entry content (only in an Entry template): the Content blocks of the entry the template is drawn for, as its own
+	page would show them. On that entry's page they stay its own blocks for Page Studio; on the template's page (a
+	sample entry) they are only shown.
+#}
+{% set source = entryTemplateSource() %}
+{% if source %}
+	{% set page = craft.app.urlManager.matchedElement %}
+	<div class="article-body">
+		{% include '_includes/matrix-container' with {
+			entry: source,
+			cache_key: 'entry-' ~ source.id,
+			id_prefix: 'tc-',
+			psMarks: page and page.canonicalId == source.canonicalId,
+		} only %}
+	</div>
+{% endif %}

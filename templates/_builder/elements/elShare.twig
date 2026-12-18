@@ -1,0 +1,48 @@
+{#
+	Share buttons: share the page they are on (in an Entry template, each entry's own page) on Facebook, X,
+	LinkedIn, WhatsApp, by email, or copy its link. Plain share links (no network's script, nothing tracked); the
+	copy button uses Alpine. They look as the Social Icons (css/elements/social-icons.css, the same Style options).
+#}
+{% set page = entryTemplateSource() ?? craft.app.urlManager.matchedElement %}
+{% set url = (page.url ?? null) ?: craft.app.request.absoluteUrl|split('?')|first %}
+{% set title = page.title ?? '' %}
+{% set chosen = (el.builderShareNetworks ?? [])|map(o => o.value) %}
+{% set chosen = chosen|length ? chosen : ['facebook', 'x', 'linkedin', 'whatsapp', 'copy'] %}
+{% set u = url|url_encode %}
+{% set t = title|url_encode %}
+{% set links = {
+	facebook: { name: 'Facebook', icon: 'ti-brand-facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' ~ u },
+	x: { name: 'X', icon: 'ti-brand-x', href: 'https://x.com/intent/post?url=' ~ u ~ '&text=' ~ t },
+	linkedin: { name: 'LinkedIn', icon: 'ti-brand-linkedin', href: 'https://www.linkedin.com/sharing/share-offsite/?url=' ~ u },
+	whatsapp: { name: 'WhatsApp', icon: 'ti-brand-whatsapp', href: 'https://wa.me/?text=' ~ (title ~ ' ' ~ url)|url_encode },
+	email: { name: 'Email'|t, icon: 'ti-mail', href: 'mailto:?subject=' ~ t ~ '&body=' ~ u },
+} %}
+{% set draw = style.get('desktop', 'soStyle') ?: 'soft' %}
+{% set withName = style.get('desktop', 'soLabel') == 'name' %}
+{% set linkClass = 'builder-icon builder-so-link inline-flex items-center justify-center leading-none no-underline' %}
+<div class="flex flex-wrap items-center gap-3">
+	{% if el.label ?? null %}<span class="text-sm font-semibold text-strong">{{ el.label }}</span>{% endif %}
+	<ul class="m-0 flex list-none flex-wrap gap-2 p-0 builder-so builder-so-{{ draw }} builder-so-size-{{ style.get('desktop', 'soSize') ?: 'md' }} builder-so-hover-{{ style.get('desktop', 'soHover') ?: 'fill' }}{{ withName ? ' builder-so-named' }}">
+		{% for key in chosen %}
+			{% if key == 'copy' %}
+				<li x-data="{ done: false }">
+					<button type="button" data-url="{{ url }}" class="{{ linkClass }} cursor-pointer border-0"{% if draw == 'soft' %} data-theme="light"{% endif %}
+						@click="navigator.clipboard.writeText($el.dataset.url).then(() => { done = true; setTimeout(() => done = false, 2000) })"
+						{% if not withName %}aria-label="{{ 'Copy link'|t }}" title="{{ 'Copy link'|t }}"{% endif %}>
+						<i class="ti ti-link" aria-hidden="true" x-show="!done"></i><i class="ti ti-check" aria-hidden="true" x-show="done" x-cloak></i>
+						{% if withName %}<span class="builder-so-name" x-text="done ? '{{ 'Copied'|t|e('js') }}' : '{{ 'Copy link'|t|e('js') }}'">{{ 'Copy link'|t }}</span>{% endif %}
+						<span class="sr-only" aria-live="polite" x-text="done ? '{{ 'Link copied'|t|e('js') }}' : ''"></span>
+					</button>
+				</li>
+			{% elseif links[key] ?? null %}
+				{% set l = links[key] %}
+				<li>
+					<a href="{{ l.href }}"{% if l.href starts with 'http' %} target="_blank" rel="noopener"{% endif %} class="{{ linkClass }}"{% if draw == 'soft' %} data-theme="light"{% endif %}
+						{% if not withName %}aria-label="{{ 'Share on {name}'|t('site', { name: l.name }) }}" title="{{ l.name }}"{% endif %}>
+						<i class="ti {{ l.icon }}" aria-hidden="true"></i>{% if withName %}<span class="builder-so-name">{{ l.name }}</span>{% endif %}
+					</a>
+				</li>
+			{% endif %}
+		{% endfor %}
+	</ul>
+</div>

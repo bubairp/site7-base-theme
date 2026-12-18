@@ -56,6 +56,12 @@
 {% endblock %}
 
 {% block content %}
-	{# Markup: _layouts/detail/portfolio.twig (a design overrides that file, not this one) #}
-	{% include "_layouts/detail/portfolio" with { element: portfolio } %}
+	{# The section's Entry template, when one is on (docs/28 §6); otherwise the theme's layout:
+	   _layouts/detail/portfolio.twig (a design overrides that file, not this one) #}
+	{% set template = portfolio ? entryTemplate('portfolios') : null %}
+	{% if template %}
+		{% include '_builder/entry-template' with { template: template, entry: portfolio } only %}
+	{% else %}
+		{% include "_layouts/detail/portfolio" with { element: portfolio } %}
+	{% endif %}
 {% endblock %}

@@ -75,12 +75,14 @@
 				</div>
 			</div>
 
-			{% cache %}
-			{# Only render the related band when it has something in it #}
+			{# Only render the related band when it has something in it. Its settings are in General: a change there makes it again #}
+			{% cache using key 'related-blog-' ~ blog.id ~ '-' ~ (generalEntry.dateUpdated.timestamp ?? 0) %}
+			{% import "_macros/layout" as layout %}
+			{% set relatedBg = generalEntry.blogBackgroundColor.one().colorcode ?? '' %}
 			{% set relatedHtml %}{% include "_components/_blog/relatedBlogsCarousel" with { blog: blog } %}{% endset %}
 			{% if relatedHtml|trim|length %}
-				<div class="article-related" style="background-color: {{ (generalEntry.blogBackgroundColor.one().colorcode ?? '')|roleColor }}">
-					<div class="{{ generalEntry.blogRelatedContainerWidth.value|replace({'container-small': 'max-w-4xl mx-auto px-4', 'container': 'container mx-auto px-4'}) }}">{{ relatedHtml }}</div>
+				<div class="article-related"{% if relatedBg|isDarkColor %} data-theme="dark"{% endif %} style="background-color: {{ relatedBg|roleColor }}">
+					<div class="{{ layout.titleContainerClass(generalEntry.blogRelatedContainerWidth.value ?? 'container') }}">{{ relatedHtml }}</div>
 				</div>
 			{% endif %}
 			{% endcache %}

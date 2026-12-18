@@ -10,7 +10,7 @@
 		{% set relatedBlogs = relatedBlogs|merge(craft.entries().section('blogs').id(['and', 'not ' ~ post.canonicalId]|merge(relatedBlogs|map(b => 'not ' ~ b.id))).with(['image', 'blogCategories', 'tags']).orderBy('postDate DESC').limit(3 - relatedBlogs|length).all()) %}
 	{% endif %}
 	{% if relatedBlogs | length %}
-		<div class="section-head is-left related-head">
+		<div class="section-head is-{{ (generalEntry.blogTextAlign.value ?? 'start')|replace({'start': 'left', 'end': 'right'}) }} related-head">
 			<span class="section-eyebrow">{{ 'Keep reading'|t }}</span>
 			<h2 class="block-heading-title section-title w-full text-{{ generalEntry.blogTextAlign.value|replace({'start': 'left', 'end': 'right'}) }}" style="color: {{ (generalEntry.blogTitleColor.one().colorcode ?? '')|roleColor }}">{{ 'More from the journal'|t }}</h2>
 		</div>

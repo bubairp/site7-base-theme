@@ -2,7 +2,7 @@
 {% if generalEntry.relatedCaseStudies | length %}
 	{% set relatedCaseStudies = craft.entries().section('casestudies').id('not ' ~ entry.id).with(['image', 'tags']).orderBy('postDate DESC').limit(12).all() %}
 	{% if relatedCaseStudies | length %}
-		<div class="section-head is-left related-head">
+		<div class="section-head is-{{ (generalEntry.caseStudytextAlign.value ?? 'start')|replace({'start': 'left', 'end': 'right'}) }} related-head">
 			<span class="section-eyebrow">{{ 'More work'|t }}</span>
 			<h2 class="block-heading-title section-title w-full text-{{ generalEntry.caseStudytextAlign.value|replace({'start': 'left', 'end': 'right'}) }}" style="color: {{ (generalEntry.caseStudyTitleColor.one().colorcode ?? '')|roleColor }}">{{ 'Other case studies'|t }}</h2>
 		</div>

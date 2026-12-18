@@ -318,6 +318,22 @@
     background-color: var(--parchment);
   }
 
+  /* On a dark background (picked in General) the cards' words are light, and the card with a fill of its own is dark */
+  .article-related[data-theme="dark"] :is(.product-card-body, .post-card-body, .work-card-body) {
+    --ink: var(--on-dark);
+    --charcoal: color-mix(in srgb, var(--on-dark) 80%, transparent);
+    --graphite: color-mix(in srgb, var(--on-dark) 72%, transparent);
+    color: var(--charcoal);
+  }
+
+  .article-related[data-theme="dark"] .work-card-eyebrow {
+    color: color-mix(in srgb, var(--accent) 45%, var(--on-dark));
+  }
+
+  .article-related[data-theme="dark"] .work-card {
+    background-color: color-mix(in srgb, var(--on-dark) 7%, transparent);
+  }
+
   /* Author Info items on the person profile: icon circle + title + small text */
   .person-facts {
     display: grid;

@@ -63,12 +63,14 @@
 				</div>
 			</div>
 
-			{% cache %}
-			{# Only render the related band when it has something in it #}
+			{# Only render the related band when it has something in it. Its settings are in General: a change there makes it again #}
+			{% cache using key 'related-casestudy-' ~ casestudy.id ~ '-' ~ (generalEntry.dateUpdated.timestamp ?? 0) %}
+			{% import "_macros/layout" as layout %}
+			{% set relatedBg = generalEntry.caseStudyBackgroundColor.one().colorcode ?? '' %}
 			{% set relatedHtml %}{% include "_components/_casestudies/relatedCaseStudyCarousel.twig" with { casestudy: casestudy } %}{% endset %}
 			{% if relatedHtml|trim|length %}
-				<div class="article-related" style="background-color: {{ (generalEntry.caseStudyBackgroundColor.one().colorcode ?? '')|roleColor }}">
-					<div class="{{ generalEntry.caseRelatedContainerWidth.value|replace({'container-small': 'max-w-4xl mx-auto px-4', 'container': 'container mx-auto px-4'}) }}">{{ relatedHtml }}</div>
+				<div class="article-related"{% if relatedBg|isDarkColor %} data-theme="dark"{% endif %} style="background-color: {{ relatedBg|roleColor }}">
+					<div class="{{ layout.titleContainerClass(generalEntry.caseRelatedContainerWidth.value ?? 'container') }}">{{ relatedHtml }}</div>
 				</div>
 			{% endif %}
 			{% endcache %}

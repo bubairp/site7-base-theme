@@ -218,14 +218,16 @@
 
 			{# Related products: only rendered when there is something to show #}
 			{% if product.showRelated ?? true %}
-			{% cache %}
+			{% cache using key 'related-product-' ~ product.id ~ '-' ~ (generalEntry.dateUpdated.timestamp ?? 0) %}
+			{% import "_macros/layout" as layout %}
+			{% set relatedBg = generalEntry.productBackgroundColor.one().colorcode ?? '' %}
 			{% set relatedHtml %}{% include "_components/_products/relatedProductCarousel.twig" with { product: product } %}{% endset %}
 			{% if relatedHtml|trim|length %}
-				<section class="article-related">
-					<div class="container mx-auto px-4">
-						<div class="section-head is-left related-head">
+				<section class="article-related"{% if relatedBg|isDarkColor %} data-theme="dark"{% endif %} style="background-color: {{ relatedBg|roleColor }}">
+					<div class="{{ layout.titleContainerClass(generalEntry.ProductRelatedContainerWidth.value ?? 'container') }}">
+						<div class="section-head is-{{ (generalEntry.productTextAlign.value ?? 'start')|replace({'start': 'left', 'end': 'right'}) }} related-head">
 							<span class="section-eyebrow">{{ 'Keep browsing'|t }}</span>
-							<h2 class="block-heading-title section-title">{{ 'You may also like'|t }}</h2>
+							<h2 class="block-heading-title section-title w-full text-{{ (generalEntry.productTextAlign.value ?? 'start')|replace({'start': 'left', 'end': 'right'}) }}" style="color: {{ (generalEntry.productTitleColor.one().colorcode ?? '')|roleColor }}">{{ 'You may also like'|t }}</h2>
 						</div>
 						{{ relatedHtml }}
 					</div>

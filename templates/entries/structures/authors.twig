@@ -10,72 +10,36 @@
 
 {% set pageStyle = entry.pageStyle.one() ?? null %}
 
-{# There is no /authors index page, so the breadcrumb skips the section link #}
-{% set bannerFallback = author ? {
-	heading: author.title,
-	description: author.highlightText ?? null,
-	media: author.featureImage.one() ?? null,
-	layout: 'sliderLayout3',
-	crumbs: { hideSectionLink: true },
-} : null %}
+{# The section's Entry template, when one is on (docs/28 §6): its Entry banner says whether the header banner is
+   made from the author's fields ("A banner from its own fields"), else none (their own Banner slides still show) #}
+{% set template = author ? entryTemplate('authors') : null %}
+
+{# There is no /authors index page, so the breadcrumb skips the section link (entryBannerFallback's crumbs) #}
+{% set bannerFallback = author and (not template or entryTemplateHeaderBanner(template) == 'fields') ? entryBannerFallback(author) : null %}
 
 {% block header_banner %}
 	{% if author %}
-		{% cache using key 'author-hero-' ~ author.id ~ '-' ~ author.dateUpdated.timestamp %}
+		{% cache using key 'author-hero-' ~ author.id ~ '-' ~ author.dateUpdated.timestamp ~ (bannerFallback ? '' : '-n') %}
 		{% set standardBannerSliders = (author.standardBannerSlider ?? null) ? author.standardBannerSlider.all() : [] %}
-		<div class="header-banner">
-			{% include "_includes/page-banner/standard-banner" %}
-		</div>
+		{% if standardBannerSliders|length > 0 or bannerFallback %}
+			<div class="header-banner">
+				{% include "_includes/page-banner/standard-banner" %}
+			</div>
+		{% endif %}
 		{% endcache %}
 	{% endif %}
 {% endblock %}
 
 {% block content %}
-	{% if author %}
+	{% if author and template %}
+		{% include '_builder/entry-template' with { template: template, entry: author } only %}
+	{% elseif author %}
 		{% set themeSwitche = pageStyle.themeColor ?? null %}
 		{% from '_macros/page-style' import psClasses, psStyle, psResponsive %}
 
 		<div class="{{ psClasses(entry.pageStyle) }} entry-{{ entry.id }}-style" style="{{ psStyle(entry.pageStyle) }}" data-theme="{{ themeSwitche ? 'dark' : 'light' }}">{{ psResponsive(entry.pageStyle, '.entry-' ~ entry.id ~ '-style') }}
 			{% cache using key 'author-profile-' ~ author.id ~ '-' ~ author.dateUpdated.timestamp %}
-			{# Bio: the short description, then the long Biography (editorFull) when filled #}
-			{% set bio %}
-				{% if author.shortDescription|length %}<p>{{ author.shortDescription|nl2br }}</p>{% endif %}
-				{% if author.editorFull|length %}{{ author.editorFull|raw }}{% endif %}
-			{% endset %}
-
-			{# Author Info items: small facts (icon, title, text) under the bio #}
-			{% set infoItems = (author.authorInfoItems ?? null) ? author.authorInfoItems.all() : [] %}
-			{% set extra %}
-				{% if infoItems|length %}
-					<ul class="person-facts">
-						{% for item in infoItems %}
-							<li class="person-fact">
-								<span class="person-fact-icon" aria-hidden="true">
-									{% if item.iconImage ? item.iconImage|length : false %}
-										{{ images.singleImg(item.iconImage.one(), 32, {}, 'w-5 h-5 object-contain', { width: 20, height: 20 }) }}
-									{% elseif item.iconClass|length %}
-										<i class="{{ item.iconClass|icon }}"></i>
-									{% else %}
-										<i class="ti ti-award"></i>
-									{% endif %}
-								</span>
-								<span>
-									<strong>{{ item.title }}</strong>
-									{% if item.description %}<small>{{ item.description }}</small>{% endif %}
-								</span>
-							</li>
-						{% endfor %}
-					</ul>
-				{% endif %}
-			{% endset %}
-
-			{% include "_includes/people/profile" with {
-				person: author,
-				photo: author.image.one() ?? null,
-				role: author.highlightText ?? null,
-				bio: bio|trim,
-				extra: extra|trim,
-			} %}
+			{% include "_includes/people/person-profile" with { person: author, pageStyle: pageStyle } %}
 
 			{% include "_includes/matrix-container" with {
 				entry: author,

@@ -298,4 +298,8 @@
 			</div>
 		{% endif %}
 	</div>
+{% elseif state.from in ['related', 'person'] and ps.editing()|trim != '1' %}
+	{# Nothing related, or nothing by this person: its row is hidden (components/builder.css), so its heading
+	   doesn't stand alone; Page Studio still shows the row to edit #}
+	<div class="builder-cl-none" hidden></div>
 {% endif %}

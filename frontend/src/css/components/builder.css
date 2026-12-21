@@ -481,3 +481,7 @@
   :is(.builder-columns.builder-mob-two, .builder-el.builder-mob-two .builder-mob-row) > * { grid-area: auto; }
   .builder-el.builder-mob-two .builder-mob-row > * { margin-block: 0; }
 }
+
+/* A row whose "Related to this entry" / "By this person" Content List found nothing (elContentList.twig): hidden,
+   so its heading doesn't stand alone */
+.builder-container:has(.builder-cl-none) { display: none; }

@@ -3,7 +3,7 @@
 {# The page banner: the page's Banner slides, or the bannerFallback a template built from
    its own fields (services, product categories). See _includes/page-banner/standard-banner. #}
 {% block header_banner %}
-	{% cache using key 'std-hero-' ~ entry.id ~ '-' ~ entry.dateUpdated.timestamp %}
+	{% cache using key 'std-hero-' ~ entry.id ~ '-' ~ entry.dateUpdated.timestamp ~ ((bannerFallback ?? null) ? '-f' : '') %}
 	{% set standardBannerSliders = (entry.standardBannerSlider ?? null) ? entry.standardBannerSlider.all() : [] %}
 	{% if standardBannerSliders|length > 0 or (bannerFallback ?? null) %}
 		<div class="header-banner">

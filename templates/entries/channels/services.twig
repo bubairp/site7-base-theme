@@ -4,14 +4,13 @@
   .slug(craft.app.request.segment(2))
   .one() %}
 
+{# The section's Entry template, when one is on (docs/28 §6): its Entry banner says whether the header banner is
+   made from the service's fields ("A banner from its own fields"), else none (its own Banner slides still show) #}
+{% set template = service ? entryTemplate('services') : null %}
+
 {# Standard page banner (_layouts/matrix-content): the service's own Banner slides if it
    has any, otherwise built from its title, short description and feature image #}
-{% set bannerFallback = service ? {
-	heading: service.title,
-	description: service.shortDescription ?? null,
-	media: service.featureImage.one() ?? null,
-	layout: 'sliderLayout3',
-} : null %}
+{% set bannerFallback = service and (not template or entryTemplateHeaderBanner(template) == 'fields') ? entryBannerFallback(service) : null %}
 
 {% block structured_data %}
 	{% if service %}
@@ -59,7 +58,9 @@
 	{% set blockTypeUid = '' %}
 	{% set blockCssClasses = '' %}
 
-	{% if service %}
+	{% if service and template %}
+		{% include '_builder/entry-template' with { template: template, entry: service } only %}
+	{% elseif service %}
 
 		{# Title, breadcrumb and image are in the page banner above. With the banner hidden
 		   (Hide Banner) the shared H1 title (_layouts/matrix-content) takes its place. #}

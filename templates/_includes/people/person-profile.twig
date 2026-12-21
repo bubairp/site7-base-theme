@@ -1,0 +1,58 @@
+{# A team member's or an author's profile (_includes/people/profile) from their own fields, shared by their
+   pages and the Person profile element (an Entry template, docs/28 §6).
+   Expects: person (a teamMembers or authors entry), pageStyle (optional). #}
+{% import "_macros/images" as images %}
+{% set pageStyle = pageStyle ?? null %}
+{% if person.section.handle == 'authors' %}
+	{# Bio: the short description, then the long Biography (editorFull) when filled #}
+	{% set bio %}
+		{% if person.shortDescription|length %}<p>{{ person.shortDescription|nl2br }}</p>{% endif %}
+		{% if person.editorFull|length %}{{ person.editorFull|raw }}{% endif %}
+	{% endset %}
+
+	{# Author Info items: small facts (icon, title, text) under the bio #}
+	{% set infoItems = (person.authorInfoItems ?? null) ? person.authorInfoItems.all() : [] %}
+	{% set extra %}
+		{% if infoItems|length %}
+			<ul class="person-facts">
+				{% for item in infoItems %}
+					<li class="person-fact">
+						<span class="person-fact-icon" aria-hidden="true">
+							{% if item.iconImage ? item.iconImage|length : false %}
+								{{ images.singleImg(item.iconImage.one(), 32, {}, 'w-5 h-5 object-contain', { width: 20, height: 20 }) }}
+							{% elseif item.iconClass|length %}
+								<i class="{{ item.iconClass|icon }}"></i>
+							{% else %}
+								<i class="ti ti-award"></i>
+							{% endif %}
+						</span>
+						<span>
+							<strong>{{ item.title }}</strong>
+							{% if item.description %}<small>{{ item.description }}</small>{% endif %}
+						</span>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+	{% endset %}
+
+	{% include "_includes/people/profile" with {
+		person: person,
+		photo: (person.image ?? null) ? person.image.one() : null,
+		role: person.highlightText ?? null,
+		bio: bio|trim,
+		extra: extra|trim,
+		pageStyle: pageStyle,
+	} %}
+{% else %}
+	{% include "_includes/people/profile" with {
+		person: person,
+		photo: (person.image ?? null) ? person.image.one() : null,
+		role: person.plainTextRole ?? null,
+		focus: person.plainText ?? null,
+		phone: person.plainTextPhone ?? null,
+		email: person.email ?? null,
+		bio: person.description ?? null,
+		pageStyle: pageStyle,
+	} %}
+{% endif %}

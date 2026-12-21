@@ -4,12 +4,35 @@
 	"When the entry has no banner" (bannerFallback): a hero (_components/article-hero: categories and date, title,
 	short description, author, picture), a title bar (title and breadcrumb) or nothing.
 #}
+{#
+	Services, team members and authors keep their banner in the page header (their pages, docs/28 §6): there "A
+	banner from its own fields" is the header banner made from them (entryBannerFallback), so this shows nothing,
+	only a preview on the template's own page; a title bar shows here when they have no Banner slides, or when
+	their banner is hidden (Hide Banner), so the page keeps its title and breadcrumb.
+#}
 {% set source = entryTemplateSource() %}
 {# The breadcrumb's switch (General), which an element doesn't get from the page #}
 {% set generalEntry = craft.entries().section('general').type('general').one() %}
 {% set fallback = el.bannerFallback.value ?? 'hero' %}
-{% set ownBanner = source and (source.standardBannerSlider ?? null) and not (source.hideBanner ?? false) and source.standardBannerSlider.exists() %}
-{% if source and not ownBanner and fallback != 'none' %}
+{% set hidden = source and (source.hideBanner ?? false) %}
+{% set hasSlides = source and (source.standardBannerSlider ?? null) and source.standardBannerSlider.exists() %}
+{% set ownBanner = hasSlides and not hidden %}
+{% if source and source.section.handle in ['services', 'teamMembers', 'authors'] %}
+	{% set page = craft.app.urlManager.matchedElement %}
+	{% set preview = page and (page.section.handle ?? null) == 'entryTemplates' %}
+	{% if preview and not hidden and (hasSlides or fallback == 'hero') %}
+		<div class="header-banner">
+			{% include '_includes/page-banner/standard-banner' with {
+				entry: source,
+				standardBannerSliders: hasSlides ? source.standardBannerSlider.all() : [],
+				bannerFallback: entryBannerFallback(source),
+				generalEntry: generalEntry,
+			} only %}
+		</div>
+	{% elseif fallback != 'none' and (hidden or (fallback == 'titleBar' and not hasSlides)) %}
+		{% include '_components/article-hero' with { element: source, title: source.title, generalEntry: generalEntry } only %}
+	{% endif %}
+{% elseif source and not ownBanner and fallback != 'none' %}
 	{% if fallback == 'titleBar' %}
 		{% include '_components/article-hero' with { element: source, title: source.title, generalEntry: generalEntry } only %}
 	{% else %}

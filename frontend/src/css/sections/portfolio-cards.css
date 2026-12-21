@@ -63,17 +63,6 @@
     color: var(--graphite);
   }
 
-  /* Filter pills (portfolio, shop, gallery tabs) */
-  .filter-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 0 0 40px;
-    padding: 0;
-    list-style: none;
-  }
-
   .filter-pill {
     display: inline-flex;
     padding: 9px 18px;

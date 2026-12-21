@@ -34,17 +34,6 @@
     width: 100%;
   }
 
-  /* Every logo gets about the same area whatever its shape: the height is
-     sqrt(area / ratio), kept between the min and max height and the max width.
-     --logo-ratio comes from the image (clientLogos.twig); an SVG without a size
-     counts as 3:1. A design changes the --logo-* values. */
-  .logos-section {
-    --logo-area: 4400;
-    --logo-min-h: 20px;
-    --logo-max-h: 48px;
-    --logo-max-w: 160px;
-  }
-
   .logo-mark :is(picture, img) {
     display: block;
     width: auto;

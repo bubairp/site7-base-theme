@@ -72,10 +72,6 @@
       }
     }
 
-    .menu-divider {
-      display: block;
-    }
-
     /* Hover Bridge */
     .simple-rp-menu .dropdown-menu::before {
       content: "";
@@ -346,15 +342,6 @@
       display: none !important;
     }
 
-    /* Divider */
-    .simple-rp-menu .menu-divider {
-      height: 1px;
-      margin: 4px 8px;
-      border: none;
-
-      background-color: color-mix(in srgb, var(--color-gray-900, #0f172a) 6%, transparent);
-    }
-
     /* Flyout */
     .simple-rp-menu .dropdown:not(.has-mega-menu) .dropdown-menu .dropdown>.dropdown-menu {
       top: 0 !important;
@@ -589,11 +576,6 @@
     /* ── Leaf nodes inside mega menu: hide toggle ── */
     .simple-rp-menu .mega-menu .sub-menu-ul li:not(.dropdown)>.menu-group>a.dropdown-toggle {
       display: none !important;
-    }
-
-    /* ── Divider inside mega menu ── */
-    .simple-rp-menu .mega-menu>li>.menu-divider {
-      margin: 0.5rem 0.25rem !important;
     }
   }
 

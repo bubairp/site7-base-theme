@@ -535,14 +535,6 @@
 }
 
 @layer components {
-  /* Numbered feature cards in the product story */
-  .product-story .services-block .service-card-title {
-    font-size: 1.25rem;
-    line-height: 1.35;
-  }
-}
-
-@layer components {
   /* Product category page */
   .category-eyebrow {
     display: block;

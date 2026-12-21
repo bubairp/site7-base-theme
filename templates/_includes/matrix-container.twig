@@ -1,11 +1,6 @@
-{% import '_macros/visibility.twig' as visibility %}
-
-{# Uses "is defined", not the ?? operator, to distinguish "matrixContainer
-   was never passed to this include" from "matrixContainer was explicitly
-   passed as null/empty" - ?? treats both the same, which previously made a
-   caller that explicitly passes an empty field (e.g. entry.site7Components
-   on an entry with no content in it) silently fall back to entry.matrixContent
-   and render it a second time, instead of correctly rendering nothing. #}
+{# A page's rows: the free-form builder's Containers (site7-engine docs/26).
+   Uses "is defined", not the ?? operator, to tell "matrixContainer was never passed to this include" from
+   "matrixContainer was passed empty": an empty field passed on purpose renders nothing, not entry.matrixContent. #}
 {% set matrixContentField = matrixContainer is defined ? matrixContainer : (entry is defined and entry ? entry.matrixContent : null) %}
 {% if matrixContentField %}
 	{# Free-form builder (site7-engine docs/26 §6): every level of a Container and the
@@ -23,16 +18,7 @@
 	{% set builderPaths = builderPaths|merge(['builderContainer:bgMedia', 'builderContainer:bgPoster',
 		'builderContainer:builderColumns.builderColumn:bgImage',
 		inner ~ ':bgMedia', inner ~ ':bgPoster', inner ~ ':builderInnerColumns.builderInnerColumn:bgImage']) %}
-	{% set listPaths = builderPaths|merge([
-            'blockStyle',
-            'headingAndContent',
-            'authorSpotlight:selectAuthor.image',
-            'authorSpotlight:selectAuthor.featureImage',
-            'authorSpotlight:headingAndContent',
-            'services:selectServices.image',
-            'teams:selectTeamMembers.image',
-            'testimonials:selectTestimonials.image'
-        ]) %}
+	{% set listPaths = builderPaths %}
 	{# Page Studio: after a change in a section it asks for that section alone #}
 	{% set onlyRows = craft.pagestudio is defined and craft.pagestudio.rows is defined ? craft.pagestudio.rows() : [] %}
 	{% if onlyRows|length %}
@@ -50,31 +36,19 @@
 {% if matrixContainerData is defined and matrixContainerData|length %}
 	<div class="matrix-container">
 		{% for index, itemField in matrixContainerData %}
-			{% if not (onlyRows ?? []) or itemField.canonicalId in onlyRows %}
-			{% set blockStyle = itemField.blockStyle.one() ?? null %}
-			{% set customClasses = blockStyle.cssClasses ?? '' %}
+			{# Only Containers are rendered (the old blocks are gone) #}
+			{% if (not (onlyRows ?? []) or itemField.canonicalId in onlyRows) and itemField.type.handle == 'builderContainer' %}
 			{# Page Studio (front-end editing): which block this is, for users who may edit pages from the site. The
 			   canonical id stays the same in a draft, where Craft may copy the block. Outside the cache tag.
 			   psMarks false: blocks of another entry than the one edited here (an Entry template's rows on a post). #}
 			{% set pageStudio = currentUser and currentUser.can('pagestudio-edit') and (psMarks ?? true) %}
-			<div class="{{ itemField.type.handle }} entry-type {{ visibility.classes(blockStyle, itemField) }} {{ customClasses }}" id="entry-block-{{ id_prefix ?? '' }}{{ index }}"{% if pageStudio %} data-ps-block="{{ itemField.canonicalId }}"{% if craft.pagestudio is defined %}{{ craft.pagestudio.name(itemField) }}{% else %} data-ps-name="{{ itemField.type.name }}"{% endif %}{% endif %}>
-				{# Listing blocks read request params (search / category) and paginate, so their
-				   output depends on the query string. The {% cache %} tag is scoped to the path
-				   only, which would serve the same cached grid for every search/filter. Render
-				   them fresh; cache everything else, keyed on the block + style + entry so that
-				   editing the page (e.g. swapping a matrix block image) busts the cache. #}
-				{# The newsletter form carries a CSRF token, so it can't be cached either. #}
-				{% set dynamicBlocks = ['products', 'blogs', 'casestudies', 'portfolios', 'newsletter'] %}
-				{% set item_cache_key = 'entry-type-' ~ index ~ '-' ~ cache_key ~ '-' ~ itemField.id ~ '-' ~ itemField.dateUpdated.timestamp ~ (blockStyle ? '-' ~ blockStyle.dateUpdated.timestamp : '') ~ (itemField.type.handle == 'builderContainer' ? '-' ~ builderKey(itemField) : '') %}
-				{# (A Container's key covers every nested entry: an element's edit doesn't always re-save the Container) #}
-				{# A block whose template isn't installed (its Library block package is missing) renders
-				   nothing for visitors instead of a 500; admins see which block to install. #}
-				{% set blockTemplate = "_blocks/" ~ itemField.type.handle %}
-				{% if not craft.app.view.doesTemplateExist(blockTemplate) %}
-					{% if currentUser and currentUser.admin %}
-						<div class="container mx-auto px-4 py-4"><p class="m-0 rounded-[var(--radius-card)] border border-dashed border-line bg-surface-alt px-4 py-3 text-sm text-muted">{{ "The block {name} isn't installed on this site, so it isn't shown. Install it in Site7 Studio → Library."|t('site', { name: itemField.type.name }) }}</p></div>
-					{% endif %}
-				{% elseif itemField.type.handle in dynamicBlocks or (itemField.type.handle == 'builderContainer' and builderLive(itemField)) %}
+			<div class="{{ itemField.type.handle }} entry-type" id="entry-block-{{ id_prefix ?? '' }}{{ index }}"{% if pageStudio %} data-ps-block="{{ itemField.canonicalId }}"{% if craft.pagestudio is defined %}{{ craft.pagestudio.name(itemField) }}{% else %} data-ps-name="{{ itemField.type.name }}"{% endif %}{% endif %}>
+				{# Cached by the Container and the entry; a Container's key covers every nested entry (an element's edit
+				   doesn't always re-save the Container). One with something live (search, paging, a form's CSRF
+				   token: builderLive) renders fresh. #}
+				{% set item_cache_key = 'entry-type-' ~ index ~ '-' ~ cache_key ~ '-' ~ itemField.id ~ '-' ~ itemField.dateUpdated.timestamp ~ '-' ~ builderKey(itemField) %}
+				{% set blockTemplate = '_blocks/builderContainer' %}
+				{% if builderLive(itemField) %}
 					{% include blockTemplate with { block: itemField } %}
 				{% else %}
 					{% cache using key item_cache_key %}

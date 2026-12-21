@@ -1,0 +1,68 @@
+{#
+	Reviews: a review's stars, its platform's mark and its card (the shared shape: Site7 Studio ReviewSource),
+	for the Reviews element (elReviews). Macros only.
+#}
+
+{# Stars to the exact rating: a faint row with a filled row clipped to rating / 5 on top #}
+{% macro stars(rating, size = 18) %}
+	{% set rating = max(0, min(5, rating|default(0) + 0)) %}
+	{% set path = 'M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z' %}
+	{% set row %}{% for i in 1..5 %}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="{{ path }}"/></svg>{% endfor %}{% endset %}
+	<span class="review-stars relative inline-flex align-middle text-warning" role="img" aria-label="{{ 'Rated {rating} out of 5'|t('site', { rating: rating|number_format(rating == rating|round ? 0 : 1) }) }}">
+		<span class="flex opacity-25">{{ row }}</span>
+		<span class="absolute inset-y-0 left-0 flex overflow-hidden" style="width: {{ rating / 5 * 100 }}%;">{{ row }}</span>
+	</span>
+{% endmacro %}
+
+{# A platform's mark, for its attribution #}
+{% macro mark(platform, size = 18) %}
+	{% if platform == 'google' %}
+		<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 48 48" aria-hidden="true" class="shrink-0"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+	{% elseif platform == 'trustpilot' %}
+		<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0"><path fill="#00B67A" d="M12 1.5l2.7 7.6h8l-6.5 4.8 2.5 7.7L12 16.8l-6.7 4.8 2.5-7.7L1.3 9.1h8z"/></svg>
+	{% else %}
+		<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 20v-6.4h2.2l.3-2.6h-2.5V9.4c0-.7.2-1.3 1.3-1.3h1.3V5.8c-.2 0-1-.1-2-.1-2 0-3.3 1.2-3.3 3.4V11H8.5v2.6h2.2V20z"/></svg>
+	{% endif %}
+{% endmacro %}
+
+{# One review (the shared shape: Site7 Studio ReviewSource) #}
+{% macro card(review, view, names) %}
+	{% import _self as r %}
+	{% set name = names[review.platform] ?? review.platform|capitalize %}
+	{% set author = review.author ?: ('A {platform} user'|t('site', { platform: name })) %}
+	{% set nameTag = review.authorUrl ? 'a' : 'span' %}
+	<article class="review-card flex h-full w-full flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-surface-alt p-6 {{ view == 'listView' ? 'md:flex-row md:items-start md:gap-10' : '' }}">
+		<div class="review-author flex items-center gap-3 {{ view == 'listView' ? 'md:w-64 md:shrink-0' : '' }}">
+			<span class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface text-sm font-medium text-strong" aria-hidden="true">
+				{% if review.photo %}
+					<img src="{{ review.photo }}" alt="" width="44" height="44" class="h-full w-full object-cover" loading="lazy" referrerpolicy="no-referrer">
+				{% else %}
+					{{ author|first|upper }}
+				{% endif %}
+			</span>
+			<span class="flex min-w-0 flex-1 flex-col">
+				<{{ nameTag }} {% if review.authorUrl %}href="{{ review.authorUrl }}" target="_blank" rel="noopener nofollow"{% endif %} class="truncate text-sm font-medium text-strong {{ review.authorUrl ? 'hover:underline' : '' }}">{{ author }}</{{ nameTag }}>
+				{% if review.relativeTime or review.time %}
+					<span class="text-xs text-muted">{% if review.time %}<time datetime="{{ review.time }}">{{ review.relativeTime ?: review.time|date('j M Y') }}</time>{% else %}{{ review.relativeTime }}{% endif %}</span>
+				{% endif %}
+			</span>
+			<span class="self-start" title="{{ 'Posted on {platform}'|t('site', { platform: name }) }}">{{ r.mark(review.platform, 16) }}</span>
+		</div>
+		<div class="flex flex-1 flex-col gap-3">
+			{% if review.rating is not null %}
+				{{ r.stars(review.rating, 18) }}
+			{% elseif review.recommends is not null %}
+				<span class="review-recommends inline-flex w-fit items-center gap-1.5 text-sm font-medium {{ review.recommends ? 'text-strong' : 'text-muted' }}">
+					<i class="ti {{ review.recommends ? 'ti-thumb-up' : 'ti-thumb-down' }}" aria-hidden="true"></i>{{ review.recommends ? 'Recommends'|t : 'Doesn\'t recommend'|t }}
+				</span>
+			{% endif %}
+			{% if review.title %}<p class="review-title m-0 text-base font-medium text-strong">{{ review.title }}</p>{% endif %}
+			{% if review.text|length %}
+				<p class="review-text m-0 line-clamp-6 text-[15px] leading-relaxed whitespace-pre-line text-body">{{ review.text }}</p>
+			{% endif %}
+			{% if review.url %}
+				<a class="review-link mt-auto text-xs text-muted underline-offset-2 hover:underline" href="{{ review.url }}" target="_blank" rel="noopener">{{ 'Read on {platform}'|t('site', { platform: name }) }}</a>
+			{% endif %}
+		</div>
+	</article>
+{% endmacro %}

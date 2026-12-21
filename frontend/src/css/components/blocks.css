@@ -19,12 +19,6 @@
     letter-spacing: normal;
   }
 
-  /* ── Section rhythm: on a CMS-coloured section (Aged Paper), cards step
-        back to Parchment so they stay visible (DESIGN.md §4 surface stack) ── */
-  .bg-\[var\(--cms-bg\)\]:not([data-theme="dark"]) :is(.tw-card:not(.ring-2), .service-card, .work-card:not(.work-card--row), .testimonial-card, .award-card--card, .ucard:not(.ucard--default):not(.ucard--minimal), .post-card-media, .project-card-media, .product-card-media, .team-card-photo) {
-    background-color: var(--parchment);
-  }
-
   /* ── Hero: warm dark overlay on photo slides (DESIGN.md §8) ─────── */
   .swiper-slide > [data-theme="dark"]::before {
     content: "";
@@ -36,70 +30,6 @@
   }
 
   .swiper-slide > [data-theme="dark"] :is(h1, h2, .h1) {
-    color: var(--parchment);
-  }
-
-  /* ── Our process: Parchment circle, Taupe hairline, monochrome icon ── */
-  .ourProcess .w-20.h-20.bg-primary {
-    background-color: var(--parchment) !important;
-    border: 1px solid var(--warm-taupe);
-    border-radius: 9999px;
-    box-shadow: none;
-  }
-
-  .ourProcess .w-20.h-20 img:not([src$=".svg"]) {
-    filter: grayscale(1) sepia(0.55) saturate(1.4) brightness(0.92);
-  }
-
-  /* Slider (timeline layout): the step number sits ~10px above its circle, and the
-     swiper clips overflow, so give the track room at the top. !important because the
-     lazy-loaded vendor swiper.css is unlayered and sets padding: 0. */
-  .ourProcess .swiper {
-    padding-top: 12px !important;
-  }
-
-  /* Vertical steps and zigzag: below desktop the duration label sits above the title
-     instead of in the card corner, where it covered long titles */
-  @media (max-width: 1023.98px) {
-    .ourProcess span.absolute.top-5.bg-gray-100 {
-      position: static;
-      display: inline-block;
-      margin-bottom: 12px;
-    }
-  }
-
-  .ourProcess .w-20.h-20 > .rounded-full {
-    background-color: var(--accent);
-    border-color: var(--parchment);
-    color: var(--on-dark) !important;
-    font-family: var(--heading-font-family);
-    font-weight: var(--heading-weight);
-  }
-
-  /* ── Pricing: serif prices; recommended plan in Ink (DESIGN.md §8) ── */
-  .pricingCompare .pricing-price-container :is(h5, .text-4xl) {
-    font-family: var(--heading-font-family);
-    font-weight: var(--heading-weight);
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
-    letter-spacing: normal;
-  }
-
-  .pricingCompare .tw-card.ring-2 {
-    --tw-ring-color: transparent;
-    background-color: var(--surface-dark);
-    color: color-mix(in srgb, var(--parchment) 85%, transparent);
-  }
-
-  .pricingCompare .tw-card.ring-2 :is(h4, h5, .text-2xl, .text-4xl) {
-    color: var(--parchment);
-  }
-
-  .pricingCompare .tw-card.ring-2 :is(.text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800) {
-    color: color-mix(in srgb, var(--parchment) 70%, transparent);
-  }
-
-  .pricingCompare .tw-card.ring-2 .bg-primary.rounded-full {
-    background-color: color-mix(in srgb, var(--parchment) 12%, transparent);
     color: var(--parchment);
   }
 
@@ -138,85 +68,6 @@
 }
 
 @layer utilities {
-
-  /* ── Ratings follow the accent (the macro hardcodes text-warning) ── */
-  :is(.testimonial-rating, .product-card-rating) .text-warning {
-    color: var(--accent);
-  }
-
-  /* ── Accordion: serif question at 400, generous rows (DESIGN.md §8) ── */
-  .tw-accordion-heading-title.font-semibold {
-    font-family: var(--heading-font-family);
-    font-weight: var(--heading-weight);
-    font-size: 1.375rem;
-    line-height: 1.3;
-    padding-block: 22px;
-  }
-
-  .tw-accordion-body {
-    max-width: 44rem;
-    padding-bottom: 22px;
-    color: var(--charcoal);
-    font-size: 1rem;
-  }
-}
-
-@layer utilities {
-  /* Pricing switch: the discount note follows the accent, not "success" green */
-  .pricingCompare .text-success {
-    color: var(--accent);
-  }
-
-  /* Comparison crosses read as a quiet dash colour, not an error */
-  .pricingCompare .text-danger {
-    color: var(--color-gray-400);
-  }
-}
-
-@layer utilities {
-  /* Universal card: the default cardStyle class (bg-gray-200) reads too dark on
-     Parchment; every variant starts from Aged Paper, minimal/default from none. */
-  .ucard.bg-gray-200,
-  .ucard.bg-gray-100 {
-    background-color: var(--aged-paper);
-  }
-
-  .ucard.ucard--minimal,
-  .ucard.ucard--default {
-    background-color: transparent;
-  }
-
-  .ucard.ucard--minimal {
-    border-radius: 0;
-    border-top: 1px solid var(--warm-taupe);
-  }
-
-  .ucard.ucard-look--outlined { background-color: transparent; }
-  .ucard.ucard-look--softShadow,
-  .ucard.ucard-look--highlighted { background-color: var(--parchment); }
-
-  /* Overlay cards sit on a photo: the link reads in Parchment */
-  .ucard--imageOverlay .tw-btn {
-    color: var(--parchment);
-    border-color: color-mix(in srgb, var(--parchment) 70%, transparent);
-  }
-
-  .ucard--imageOverlay .tw-btn:hover {
-    background-color: var(--parchment);
-    color: var(--ink);
-  }
-}
-
-@layer utilities {
-  /* Side-image cards: keep the photo from turning into a tall square in wide rows */
-  @media (min-width: 768px) {
-    .ucard:is(.ucard--imageLeft, .ucard--imageRight) .img-zoom-wrapper {
-      max-height: 340px;
-    }
-  }
-}
-
-@layer utilities {
   /* Comment ratings follow the accent too */
   #comments .text-warning,
   #comments #ratingWrapper label:hover,
@@ -227,68 +78,6 @@
 
 @layer utilities {
   .product-stars .text-warning {
-    color: var(--accent);
-  }
-}
-
-/* Universal card list view, default card look (sections.css has the card itself): in the
-   utilities layer because the card's own utility classes (background, radius, padding,
-   image width, the list gap) would otherwise win. */
-@layer utilities {
-  /* List view, default card look: rows between Taupe hairlines like the Services list,
-     a 4:3 photo at 24px beside the text, the title in Fraunces turning terracotta on
-     hover. The other card looks keep their card frames. */
-  .ucard-list:has(> div > .ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight)) {
-    row-gap: 0;
-    border-top: 1px solid var(--warm-taupe);
-  }
-
-  .ucard-list .ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight) {
-    padding-block: 28px;
-    border-radius: 0;
-    border-bottom: 1px solid var(--warm-taupe);
-    background-color: transparent;
-  }
-
-  .ucard-list a.ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight):hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .ucard-list .ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight) .img-zoom-wrapper > div {
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-card);
-  }
-
-  .ucard-list .ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight) .img-zoom-wrapper + div {
-    padding: 20px 0 0;
-  }
-
-  @media (min-width: 768px) {
-    .ucard-list .ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight) {
-      align-items: center;
-      padding-block: 36px;
-    }
-
-    .ucard-list .ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight) .img-zoom-wrapper {
-      width: 18rem;
-    }
-
-    .ucard-list .ucard-look--default.ucard--imageLeft .img-zoom-wrapper + div {
-      padding: 0 0 0 40px;
-    }
-
-    .ucard-list .ucard-look--default.ucard--imageRight .img-zoom-wrapper + div {
-      padding: 0 40px 0 0;
-    }
-  }
-
-  .ucard-list .ucard-look--default:is(.ucard--imageLeft, .ucard--imageRight) .universalCard-title {
-    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
-    transition: color 0.2s var(--ease-out-soft);
-  }
-
-  .ucard-list a.ucard-look--default:hover .universalCard-title {
     color: var(--accent);
   }
 }

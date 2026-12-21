@@ -1,12 +1,12 @@
 {#
 	Reviews: the business's real reviews, read from Google, Trustpilot or Facebook (or all connected ones, newest
 	first) by Site7 Studio with the site's own keys (craft.site7Reviews), as the Reviews section shows them (its
-	card, stars and platform marks: _blocks/reviews macros). Content: the platform, how many, the lowest stars, each
+	card, stars and platform marks: _builder/parts/reviews). Content: the platform, how many, the lowest stars, each
 	platform's overall rating. Style (Element, builder.css .builder-rv-*): a slider, a grid, a masonry or a list, how
 	many in a row, each review's card. Not connected, or nothing to show: visitors see nothing, admins see what is
 	missing (and, in Page Studio, the element's name).
 #}
-{% import '_blocks/reviews' as r %}
+{% import '_builder/parts/reviews' as r %}
 {% import '_macros/utils' as utils %}
 {% set names = { google: 'Google', trustpilot: 'Trustpilot', facebook: 'Facebook' } %}
 {% set platform = el.reviewPlatform.value ?? 'all' %}

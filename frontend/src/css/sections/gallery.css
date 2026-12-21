@@ -3,7 +3,7 @@
 
 @layer components {
   /* ── Gallery / images ────────────────────────────────────────────── */
-  .gallery-section :is(.gallery-image, .gallery img, .swiper img) {
+  .gallery-section :is(.gallery img, .swiper img) {
     border-radius: var(--radius-card);
   }
 
@@ -21,12 +21,6 @@
     height: 100%;
     object-fit: cover;
     border-radius: 0;
-  }
-
-  /* Album thumbs frame only the cover (.album-thumb-media); the name sits below */
-  .gallery-section [thumbsslider] .swiper-slide.album-thumb {
-    border-radius: 0;
-    overflow: visible;
   }
 
   /* Gallery and product slider arrows: Parchment circles. !important because the

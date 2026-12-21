@@ -212,24 +212,12 @@
     padding-block: 0 48px;
   }
 
-  .article-body .heading-content.block-section .heading-content-title,
   .article-body .section-head {
     text-align: left !important;
     align-items: flex-start;
     margin-inline: 0;
   }
 
-  .article-body .heading-content > div {
-    align-items: flex-start !important;
-  }
-
-  .article-body .heading-content-title {
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    margin-bottom: 14px;
-  }
-
-  .article-body .heading-content-text,
-  .article-body .split-text,
   .article-body .tw-rich-text {
     max-width: none;
     font-size: 1.125rem;
@@ -314,7 +302,7 @@
 
 @layer components {
   /* Related band is Aged Paper, so its cards step to Parchment */
-  .article-related :is(.work-card, .post-card-media, .product-card-media, .testimonial-card) {
+  .article-related :is(.work-card, .post-card-media, .product-card-media) {
     background-color: var(--parchment);
   }
 
@@ -403,47 +391,5 @@
   /* The same text from the free-form builder's Heading and Text elements */
   .article-body :is(.builder-elHeading, .builder-elTitle):not([class*="text-"]) h2 {
     font-size: clamp(1.75rem, 3vw, 2.25rem);
-  }
-
-  :is(.article-body, .portfolio-story) :is(.heading-content-text, .builder-elText .tw-rich-text) :is(ul, ol) {
-    padding-left: 1.25rem;
-  }
-
-  :is(.article-body, .portfolio-story) :is(.heading-content-text, .builder-elText .tw-rich-text) li {
-    margin-bottom: 10px;
-  }
-
-  :is(.article-body, .portfolio-story) :is(.heading-content-text, .builder-elText .tw-rich-text) li::marker {
-    color: var(--accent);
-  }
-
-  /* Results: stat figures in large serif */
-  :is(.article-body, .portfolio-story) .services-block .service-card-title {
-    font-size: clamp(2.5rem, 4vw, 3.25rem);
-    line-height: 1;
-    margin-bottom: 12px;
-  }
-
-  /* A single client quote spans the column and reads larger */
-  :is(.article-body, .portfolio-story) .testimonials-section .grid:has(> :only-child) {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  :is(.article-body, .portfolio-story) .testimonials-section .testimonial-card {
-    padding: 48px 56px 40px;
-  }
-
-  @media (max-width: 767.98px) {
-    :is(.article-body, .portfolio-story) .testimonials-section .testimonial-card { padding: 32px 24px; }
-  }
-
-  :is(.article-body, .portfolio-story) .testimonials-section .testimonial-quote {
-    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-    line-height: 1.3;
-  }
-
-  :is(.article-body, .portfolio-story) .testimonials-section .section-head:empty,
-  :is(.article-body, .portfolio-story) .testimonials-section .header-content-block:empty {
-    display: none;
   }
 }

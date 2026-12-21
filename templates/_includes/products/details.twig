@@ -1,0 +1,186 @@
+{#
+	A product's (or a book's) top: its gallery, and beside it the category, title, author, rating, price, lead, book
+	details, buy button, share, tags and specifications. Shared by the product page (_layouts/detail/product) and the
+	Product details element (an Entry template, docs/28 §6).
+	Expects: product; optional parts (the parts shown, by key: gallery, category, author, rating, price, lead,
+	bookDetails, button, share, tags, specs; null: all), generalEntry, and the page's averageRating / reviewCount
+	(worked out here when not given).
+#}
+{% import "_macros/images" as images %}
+{% import "_macros/ratings" as ratings %}
+{% import '_components/ctaButton' as buttons %}
+{% import '_macros/price' as prices %}
+{% set parts = parts ?? null %}
+{% set generalEntry = generalEntry ?? craft.entries().section('general').type('general').one() %}
+{% set productImages = [] %}
+{% if product.image|length %}
+	{% set productImages = productImages|merge(product.image.all()) %}
+{% endif %}
+{% if product.images is defined and product.images|length %}
+	{% set productImages = productImages|merge(product.images.all()) %}
+{% endif %}
+{% set featureItems = product.featureItemTable ?? [] %}
+{% set productButton = (product.button ?? null) ? product.button.all() : [] %}
+{# Books (entry type "book") have an author and publication details; products don't #}
+{% set isBook = (product.type.handle ?? '') == 'book' %}
+{% set author = isBook and (product.selectAuthor ?? null) ? product.selectAuthor.one() : null %}
+{% set category = (product.productCategory ?? null) ? product.productCategory.one() : null %}
+{# Reviews: the product's "Show reviews" switch and the site-wide review setting #}
+{% set showReviews = (product.showReviews ?? true) and generalEntry.displayProductReview is defined and generalEntry.displayProductReview|length %}
+{% if showReviews and averageRating is not defined %}
+	{% set reviews = craft.entries().section('productReview').relatedTo({ targetElement: product.canonicalId, field: 'singleSelect' }).status('live').all() %}
+	{% set totalRate = 0 %}{% set ratedCount = 0 %}
+	{% set reviewCount = reviews|length %}
+	{% for review in reviews %}
+		{% set totalRate = totalRate + (review.rate ?? 0) %}{% set ratedCount = ratedCount + ((review.rate ?? 0) > 0 ? 1 : 0) %}
+	{% endfor %}
+	{% set averageRating = ratedCount > 0 ? (totalRate / ratedCount)|number_format(1) : '0.0' %}
+{% endif %}
+
+{# Specifications: the Product Features rows (a legacy "Price" row is the price, not a spec) #}
+{% set specRows = [] %}
+{% for row in featureItems %}
+	{% if not prices.isPriceRow(row)|trim %}
+		{% set specRows = specRows|merge([{ label: (row.item ?? row.col1 ?? '')|trim|trim(':', 'right'), value: row.quantity ?? row.col2 ?? '' }]) %}
+	{% endif %}
+{% endfor %}
+{# Book details, only for the Book type (the author is the byline under the title) #}
+{% set bookMeta = isBook ? [
+	(product.bookFormat ?? null) ? { label: 'Format'|t, value: product.bookFormat, icon: 'book-2' } : null,
+	(product.pageCount ?? null) ? { label: 'Pages'|t, value: product.pageCount, icon: 'files' } : null,
+	(product.publishDate ?? null) ? { label: 'Published'|t, value: product.publishDate|date('F Y'), icon: 'calendar' } : null,
+	(product.publisher ?? null) ? { label: 'Publisher'|t, value: product.publisher, icon: 'building' } : null,
+	(product.isbn ?? null) ? { label: 'ISBN'|t, value: product.isbn, icon: 'barcode' } : null,
+]|filter(v => v) : [] %}
+{% set shopPage = craft.entries().section('standardPages').slug('products').one() %}
+{% set shopUrl = shopPage.url ?? siteUrl('products') %}
+
+<section class="product-hero">
+	<div class="container mx-auto px-4">
+		{% include "_components/breadcrumbs" with { element: product, hideSectionLink: true, inline: true, generalEntry: generalEntry } %}
+
+		<div class="product-grid">
+			{# Gallery: main slider with thumbnails, lightbox on click (.gallery) #}
+			{% if (parts is null or 'gallery' in parts) %}
+			<div class="product-gallery">
+				{% if productImages|length > 1 %}
+					<div class="swiper gallery product-main main-swiper-{{ product.id }}" data-swiper-options='{ "loop": true, "spaceBetween": 16, "navigation": { "nextEl": ".swiper-button-next-{{ product.id }}", "prevEl": ".swiper-button-prev-{{ product.id }}" }, "thumbs": { "swiper": "#thumbs-swiper-{{ product.id }}" } }'>
+						<div class="swiper-wrapper h-full">
+							{% for image in productImages %}
+								{% if image %}
+									<div class="swiper-slide h-full">
+										<a class="gallery-item product-zoom group" href="{{ image.url }}" aria-label="{{ 'View larger image'|t }}">
+											{{ images.singleImg(image, 1000, {'ratio': 1}, 'w-full h-full object-cover') }}
+											<span class="product-zoom-icon" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
+										</a>
+									</div>
+								{% endif %}
+							{% endfor %}
+						</div>
+						<button type="button" class="swiper-button-next swiper-button-next-{{ product.id }} product-nav" aria-label="{{ 'Next image'|t }}"></button>
+						<button type="button" class="swiper-button-prev swiper-button-prev-{{ product.id }} product-nav" aria-label="{{ 'Previous image'|t }}"></button>
+					</div>
+
+					<div id="thumbs-swiper-{{ product.id }}" thumbsslider="" class="swiper product-thumbs" data-swiper-options='{ "loop": false, "spaceBetween": 12, "slidesPerView": 5, "freeMode": true, "watchSlidesProgress": true }'>
+						<div class="swiper-wrapper">
+							{% for image in productImages %}
+								{% if image %}
+									<div class="swiper-slide product-thumb">
+										{{ images.singleImg(image, 200, {'ratio': 1}, 'w-full h-full object-cover') }}
+									</div>
+								{% endif %}
+							{% endfor %}
+						</div>
+					</div>
+				{% elseif productImages|length == 1 %}
+					<div class="gallery product-main">
+						<a class="gallery-item product-zoom group" href="{{ productImages[0].url }}" aria-label="{{ 'View larger image'|t }}">
+							{{ images.singleImg(productImages[0], 1000, {'ratio': 1}, 'w-full h-full object-cover') }}
+							<span class="product-zoom-icon" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
+						</a>
+					</div>
+				{% endif %}
+			</div>
+			{% endif %}
+
+			{# Details #}
+			<div class="product-info">
+				{% if category and (parts is null or 'category' in parts) %}
+					<a href="{{ shopUrl }}?category={{ category.slug }}" class="article-pill">{{ category.title }}</a>
+				{% endif %}
+
+				<h1 class="product-title">{{ product.title }}</h1>
+
+				{% if author and (parts is null or 'author' in parts) %}
+					{% set authorPhoto = (author.image ?? null) ? author.image.one() : null %}
+					<a href="{{ author.url }}" class="product-byline">
+						<span class="product-byline-avatar" aria-hidden="true">{% if authorPhoto %}{{ images.singleImg(authorPhoto, 72, {'ratio': 1}, '', { alt: '' }) }}{% else %}{{ author.title|slice(0, 1) }}{% endif %}</span>
+						<span>{{ 'by'|t }} <strong>{{ author.title }}</strong></span>
+					</a>
+				{% endif %}
+
+				{% if showReviews and (parts is null or 'rating' in parts) %}
+				<div class="product-rating">
+					<span class="product-stars">{{ ratings.stars(averageRating, '16px') }}</span>
+					<a href="#reviews-section" data-scroll data-scroll-offset="80">
+						{% if reviewCount %}{{ averageRating }} · {{ '{count, plural, =1{# review} other{# reviews}}'|t('site', { count: reviewCount }) }}{% else %}{{ 'Be the first to review'|t }}{% endif %}
+					</a>
+				</div>
+				{% endif %}
+
+				{% set priceHtml = (parts is null or 'price' in parts) ? prices.render(product, 'product-price') : '' %}
+				{% if priceHtml|trim|length %}
+					<div class="product-price-row">{{ priceHtml }}</div>
+				{% endif %}
+
+				{% if product.productDiscription|length and (parts is null or 'lead' in parts) %}
+					<div class="product-lead">{{ product.productDiscription|raw|nl2br }}</div>
+				{% endif %}
+
+				{% if bookMeta|length and (parts is null or 'bookDetails' in parts) %}
+					<dl class="book-details" aria-label="{{ 'Book details'|t }}">
+						{% for m in bookMeta %}
+							<div class="book-detail">
+								<i class="ti ti-{{ m.icon }}" aria-hidden="true"></i>
+								<dt>{{ m.label }}</dt>
+								<dd>{{ m.value }}</dd>
+							</div>
+						{% endfor %}
+					</dl>
+				{% endif %}
+
+				{% set withButton = productButton|length and (parts is null or 'button' in parts) %}
+				{% set withShare = product.switchOn and (parts is null or 'share' in parts) %}
+				{% if withButton or withShare %}
+				<div class="product-actions">
+					{% if withButton %}
+						{{ buttons.renderButton(productButton, {}, 'tw-btn-lg product-buy') }}
+					{% endif %}
+					{% if withShare %}
+						<button class="product-share" type="button" aria-label="{{ 'Share'|t }}" onclick="if(navigator.share){ navigator.share({ title: '{{ product.title|escape('js') }}', url: window.location.href }); } else { navigator.clipboard.writeText(window.location.href); this.classList.add('is-copied'); setTimeout(() => this.classList.remove('is-copied'), 1600); }">
+							<i class="ti ti-share" aria-hidden="true"></i><span class="product-share-done">{{ 'Link copied'|t }}</span>
+						</button>
+					{% endif %}
+				</div>
+				{% endif %}
+
+				{% if product.tags|length and (parts is null or 'tags' in parts) %}
+					<ul class="product-tags" aria-label="{{ 'Tags'|t }}">
+						{% for tag in product.tags.all() %}<li>{{ tag.title }}</li>{% endfor %}
+					</ul>
+				{% endif %}
+
+				{% if specRows|length and (product.showSpecifications ?? true) and (parts is null or 'specs' in parts) %}
+					<div class="product-specs">
+						<h2 class="product-specs-title">{{ isBook ? 'Book specifications'|t : 'Specifications'|t }}</h2>
+						<dl>
+							{% for row in specRows %}
+								<div><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>
+							{% endfor %}
+						</dl>
+					</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</section>

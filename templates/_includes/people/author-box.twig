@@ -1,0 +1,24 @@
+{#
+	A short card about an entry's author: photo, name, short text and a link to their page. Shared by the product page
+	(a book's author, _layouts/detail/product) and the Author box element (an Entry template, docs/28 §6).
+	Expects: author (an authors or teamMembers entry); optional linkText.
+#}
+{% import "_macros/images" as images %}
+{% set authorImg = (author.image ?? null) ? author.image.one() : null %}
+<section class="block-section product-author">
+	<div class="container mx-auto px-4">
+		<div class="product-author-card">
+			{% if authorImg %}
+				<a href="{{ author.url }}" class="shrink-0">{{ images.singleImg(authorImg, 160, {'ratio': 1}, 'product-author-photo') }}</a>
+			{% endif %}
+			<div>
+				<span class="section-eyebrow">{{ 'About the author'|t }}</span>
+				<h2 class="product-author-name"><a href="{{ author.url }}">{{ author.title }}</a></h2>
+				{% if author.shortDescription is defined and author.shortDescription|length %}
+					<div class="product-author-text">{{ author.shortDescription }}</div>
+				{% endif %}
+				<a href="{{ author.url }}" class="service-card-link">{{ linkText ?? 'View profile & books'|t }}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,14 @@
+{#
+	Author box (only in an Entry template): a short card about the author of the entry the template is drawn for (a
+	book's author, a post's author, a case study's lead), as a book's page has it (_includes/people/author-box).
+	Without an author it shows nothing.
+#}
+{% set source = entryTemplateSource() %}
+{% set field = source ? ['selectAuthor', 'postAuthor', 'projectLead']|filter(f => attribute(source, f) is defined and attribute(source, f) is not null)|first : null %}
+{% set author = field ? attribute(source, field).one() : null %}
+{% if author %}
+	{% include '_includes/people/author-box' with {
+		author: author,
+		linkText: field == 'selectAuthor' ? 'View profile & books'|t : 'View profile'|t,
+	} only %}
+{% endif %}

@@ -1,0 +1,13 @@
+{#
+	Product details (only in an Entry template for Products): the top of the product the template is drawn for, as
+	its page has it (_includes/products/details): gallery, category, title, author, rating, price, lead, book
+	details, buy button, share, tags and specifications; Content: which parts show (productParts). For an entry of
+	another section it shows nothing.
+#}
+{% set source = entryTemplateSource() %}
+{% if source and source.section.handle == 'products' %}
+	{% set chosen = el.productParts ?? null %}
+	{% set parts = [] %}
+	{% for option in chosen ?? [] %}{% if option.selected %}{% set parts = parts|merge([option.value]) %}{% endif %}{% endfor %}
+	{% include '_includes/products/details' with { product: source, parts: chosen is null ? null : parts } only %}
+{% endif %}

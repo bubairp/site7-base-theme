@@ -56,6 +56,12 @@
 {% endblock %}
 
 {% block content %}
-	{# Markup: _layouts/detail/product.twig (a design overrides that file, not this one) #}
-	{% include "_layouts/detail/product" with { element: product } %}
+	{# The section's Entry template, when one is on (docs/28 §6); otherwise the theme's layout:
+	   _layouts/detail/product.twig (a design overrides that file, not this one) #}
+	{% set template = product ? entryTemplate('products') : null %}
+	{% if template %}
+		{% include '_builder/entry-template' with { template: template, entry: product } only %}
+	{% else %}
+		{% include "_layouts/detail/product" with { element: product } %}
+	{% endif %}
 {% endblock %}

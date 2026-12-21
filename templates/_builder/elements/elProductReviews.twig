@@ -1,0 +1,12 @@
+{#
+	Product reviews (only in an Entry template for Products): the customer reviews of the product the template is
+	drawn for and the form to add one (_includes/products/reviews), when its "Show reviews" switch and the site's
+	review setting are on. Drawn fresh on every visit (BuilderExtension LIVE): the form carries a CSRF token.
+#}
+{% set source = entryTemplateSource() %}
+{% if source and source.section.handle == 'products' %}
+	{% include '_includes/products/reviews' with {
+		product: source,
+		pageStyle: (source.pageStyle ?? null) ? source.pageStyle.one() : null,
+	} only %}
+{% endif %}

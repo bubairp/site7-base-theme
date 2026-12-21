@@ -31,7 +31,9 @@
 	{% endif %}
 {% elseif fill and fill.empty and handle != 'elImage' and not (editing ?? false) %}
 	{# In a Custom Card, filled from an item that hasn't this part (a post with no date): left out; a missing
-	   picture is a placeholder instead (elImage), so the cards keep one shape #}
+	   picture is a placeholder instead (elImage), so the cards keep one shape. A row with nothing else shown is
+	   hidden (components/builder.css), as an Entry template's quote row for an entry without a quote #}
+	<div class="builder-fill-none" hidden></div>
 {% else %}
 	{# Its own CSS (css/elements/), in the page's head; every element's while Page Studio edits the page, so one
 	   it adds shows styled without loading the page again #}

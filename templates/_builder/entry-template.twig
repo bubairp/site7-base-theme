@@ -3,16 +3,25 @@
 	template's rows, the entry kept as the item while they render, so an element set to "Fill from the card / entry"
 	shows the entry's own part, Entry banner its banner and Entry content its Content blocks. In the entry's Page
 	Style, as the theme's own layouts (_components/page-style).
+	A template without an Entry content element still shows the entry's Content: after the row with the Entry
+	banner (else first), so no entry loses its words; its own page says so.
 	template: the Entry template; entry: the entry shown;
 	editing: the template's own page (its rows can be selected and changed in Page Studio).
 #}
 {% embed '_components/page-style' with { owner: entry, template: template, editing: editing ?? false, pageClass: 'article-page entry-template-page' } only %}{% block body %}
 	{{ builderCardPush(entryTemplateItem(owner)) }}
-	{% include '_includes/matrix-container' with {
-		matrixContainer: template.templateRows,
-		cache_key: 'tpl-' ~ template.id ~ '-' ~ template.dateUpdated.timestamp ~ '-e' ~ owner.id ~ '-' ~ owner.dateUpdated.timestamp,
-		id_prefix: 'tpl-',
-		psMarks: editing ?? false,
-	} only %}
+	{% set key = 'tpl-' ~ template.id ~ '-' ~ template.dateUpdated.timestamp ~ '-e' ~ owner.id ~ '-' ~ owner.dateUpdated.timestamp %}
+	{% set place = entryTemplateContentPlace(template) %}
+	{% if place is null %}
+		{% include '_includes/matrix-container' with { matrixContainer: template.templateRows, cache_key: key, id_prefix: 'tpl-', psMarks: editing } only %}
+	{% else %}
+		{% if place > 0 %}
+			{% include '_includes/matrix-container' with { matrixContainer: clone(template.templateRows).limit(place), cache_key: key, id_prefix: 'tpl-', psMarks: editing } only %}
+		{% endif %}
+		<div class="article-body">
+			{% include '_includes/matrix-container' with { entry: owner, cache_key: 'entry-' ~ owner.id, id_prefix: 'tc-', psMarks: not editing } only %}
+		</div>
+		{% include '_includes/matrix-container' with { matrixContainer: clone(template.templateRows).limit(null).offset(place), cache_key: key ~ '-b', id_prefix: 'tpl-b-', psMarks: editing } only %}
+	{% endif %}
 	{{ builderCardPop() }}
 {% endblock %}{% endembed %}

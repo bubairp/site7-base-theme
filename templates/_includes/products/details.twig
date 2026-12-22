@@ -28,7 +28,7 @@
 {# Reviews: the product's "Show reviews" switch and the site-wide review setting #}
 {% set showReviews = (product.showReviews ?? true) and generalEntry.displayProductReview is defined and generalEntry.displayProductReview|length %}
 {% if showReviews and averageRating is not defined %}
-	{% set reviews = craft.entries().section('productReview').relatedTo({ targetElement: product.canonicalId, field: 'singleSelect' }).status('live').all() %}
+	{% set reviews = craft.entries().section('productReviews').relatedTo({ targetElement: product.canonicalId, field: 'singleSelect' }).status('live').all() %}
 	{% set totalRate = 0 %}{% set ratedCount = 0 %}
 	{% set reviewCount = reviews|length %}
 	{% for review in reviews %}

@@ -14,8 +14,8 @@
 	{% if casestudy %}
 		{% set tags = casestudy.tags.all() %}
 		{% set cover = casestudy.featureImage.one() ?? casestudy.image.one() ?? null %}
-		{% set listing = craft.entries().section('standardPages').slug('casestudies').one() %}
-		{% set listingUrl = listing.url ?? siteUrl('casestudies') %}
+		{% set listing = craft.entries().section('standardPages').slug('case-studies').one() %}
+		{% set listingUrl = listing.url ?? siteUrl('case-studies') %}
 
 		{% embed "_components/page-style" with { owner: entry, pageClass: 'article-page' } %}{% block body %}
 			{% import "_macros/images" as images %}

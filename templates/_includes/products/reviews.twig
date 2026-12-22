@@ -9,7 +9,7 @@
 {% if showReviews %}
 	<section id="reviews-section" class="block-section product-reviews">
 		<div class="container mx-auto px-4">
-			{% include "_components/comments.twig" with { entry: product, generalEntry: generalEntry, commentHandler: 'productReview', activeUserReply: generalEntry.activeUserReplyProduct, pageStyle: pageStyle ?? null, feedbackTitle: 'Customer reviews' } %}
+			{% include "_components/comments.twig" with { entry: product, generalEntry: generalEntry, commentHandler: 'productReviews', activeUserReply: generalEntry.activeUserReplyProduct, pageStyle: pageStyle ?? null, feedbackTitle: 'Customer reviews' } %}
 		</div>
 	</section>
 {% endif %}

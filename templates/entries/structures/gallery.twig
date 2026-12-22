@@ -1,8 +1,8 @@
 {% extends "_layouts/matrix-content" %}
 {% import "_macros/images" as images %}
 
-{# Fetch gallery based on entry or URL segment #}
-{% set gallery = entry ?? craft.entries().section('gallery').slug(craft.app.request.segment(1)).one() %}
+{# Fetch gallery based on entry or the URL's last segment (gallery/{slug}) #}
+{% set gallery = entry ?? craft.entries().section('gallery').slug(craft.app.request.segments|last).one() %}
 
 {% block before_content %}
 	{% if gallery %}

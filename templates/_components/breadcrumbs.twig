@@ -26,8 +26,8 @@
 							</li>
 						{% endif %}
 
-						{# 1. Check for Category Relationship (using Entry Structure 'productCategory') #}
-						{% set productCategory = craft.entries.section('productCategory').relatedTo(element).one() %}
+						{# 1. Check for Category Relationship (using Entry Structure 'productCategories') #}
+						{% set productCategory = craft.entries.section('productCategories').relatedTo(element).one() %}
 
 						{% if productCategory %}
 							{% if not hideSectionLink %}

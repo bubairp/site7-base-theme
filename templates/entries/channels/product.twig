@@ -26,7 +26,7 @@
 {% set category = product.productCategory.one() ?? null %}
 
 {# Calculate Average Rating #}
-{% set reviews = craft.entries().section('productReview').relatedTo({ targetElement: product.canonicalId, field: 'singleSelect' }).status('live').all() %}
+{% set reviews = craft.entries().section('productReviews').relatedTo({ targetElement: product.canonicalId, field: 'singleSelect' }).status('live').all() %}
 {% set totalRate = 0 %}{% set ratedCount = 0 %}
 {% set reviewCount = reviews|length %}
 {% for review in reviews %}

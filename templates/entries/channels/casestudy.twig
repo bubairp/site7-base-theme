@@ -1,7 +1,7 @@
 {% extends "_layouts/entry" %}
 
 {% set casestudy = craft.entries()
-    .section('casestudies')
+    .section('caseStudies')
     .slug(craft.app.request.segment(2))
     .one() %}
 
@@ -55,7 +55,7 @@
 {% block content %}
 	{# The section's Entry template, when one is on (docs/28 §6); otherwise the theme's layout:
 	   _layouts/detail/casestudy.twig (a design overrides that file, not this one) #}
-	{% set template = casestudy ? entryTemplate('casestudies') : null %}
+	{% set template = casestudy ? entryTemplate('caseStudies') : null %}
 	{% if template %}
 		{% include '_builder/entry-template' with { template: template, entry: casestudy } only %}
 	{% else %}

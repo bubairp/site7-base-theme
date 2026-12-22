@@ -62,7 +62,7 @@
 				<div class="article-column">
 					{% if generalEntry.displayBlogReview is defined and generalEntry.displayBlogReview|length %}
 						<div class="article-comments">
-							{% include "_components/comments" with { commentHandler: 'blogReview', activeUserReply: generalEntry.activeUserReplyBlog, pageStyle: pageStyle } %}
+							{% include "_components/comments" with { commentHandler: 'blogReviews', activeUserReply: generalEntry.activeUserReplyBlog, pageStyle: pageStyle } %}
 						</div>
 					{% endif %}
 					<div class="article-end">

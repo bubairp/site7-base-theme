@@ -5,7 +5,7 @@
 {# Cache globally, busted on any product edit #}
 {% cache globally using key 'product-card-' ~ product.id ~ '-' ~ product.dateUpdated.timestamp %}
 {# Pre-calculate rating info #}
-{% set reviewQuery = craft.entries().section('productReview').relatedTo({ targetElement: product.id, field: 'singleSelect' }).status('live') %}
+{% set reviewQuery = craft.entries().section('productReviews').relatedTo({ targetElement: product.id, field: 'singleSelect' }).status('live') %}
 {% set reviewCount = reviewQuery.count() %}
 {% set allReviews = reviewQuery.all() %}
 {% set totalRate = 0 %}{% set ratedCount = 0 %}

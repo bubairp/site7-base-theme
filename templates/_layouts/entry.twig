@@ -103,7 +103,7 @@
 	{% set hasStandardBanner = not bannerHidden and standardBanner is not null and standardBanner|length > 0 %}
 	{% set _section = entry is defined and entry ? entry.section.handle : null %}
 	{# An entry drawn with its section's Entry template: its Entry banner has the breadcrumb (docs/28 §6) #}
-	{% set _ownCrumbs = _section in ['blogs', 'products', 'casestudies', 'contact', 'entryTemplates'] or (_section and entryTemplate(_section)) %}
+	{% set _ownCrumbs = _section in ['blogs', 'products', 'caseStudies', 'contact', 'entryTemplates'] or (_section and entryTemplate(_section)) %}
 	{% set _bannerCrumbs = _section in ['teamMembers', 'authors', 'services'] %}
 	{% if _section and not _ownCrumbs and (bannerHidden or (not _bannerCrumbs and not hasStandardBanner)) %}
 		{% include "_components/breadcrumbs" with (_section == 'authors' ? { hideSectionLink: true } : {}) %}

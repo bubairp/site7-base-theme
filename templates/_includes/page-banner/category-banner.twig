@@ -3,7 +3,7 @@
    The category's own Banner slides replace the title/lead/image when it has any.
    Expects `category` and `bannerFallback` (set in entries/categories/_entry.twig). #}
 {% set shopPage = craft.entries().section('standardPages').slug('products').one() %}
-{% set siblings = craft.entries().section('productCategory').level(category.level).relatedTo({ sourceElement: craft.entries().section('products').ids(), field: 'productCategory' }).all() %}
+{% set siblings = craft.entries().section('productCategories').level(category.level).relatedTo({ sourceElement: craft.entries().section('products').ids(), field: 'productCategory' }).all() %}
 {% set productTotal = craft.entries().section('products').relatedTo([category]|merge(category.getDescendants().all())).count() %}
 
 {% set eyebrow %}

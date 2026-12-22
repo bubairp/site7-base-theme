@@ -579,10 +579,3 @@
     padding-bottom: 16px !important;
   }
 }
-
-@layer utilities {
-  /* The floating chat button would sit over an open menu panel or modal */
-  body:is(:has(#offcanvasRight:not([style*="display: none"])), .overflow-hidden) :is(.aii-chat, #ai-chat-widget, #ai-chat-toggle) {
-    display: none !important;
-  }
-}

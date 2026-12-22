@@ -298,6 +298,9 @@
 			</div>
 		{% endif %}
 	</div>
+{% elseif builderListMissing(el) and (ps.editing()|trim == '1' or craft.app.request.isPreview) %}
+	{# Its section is a site feature this site hasn't installed (docs/65 §4): visitors see nothing, an editor sees why #}
+	<p class="builder-cl-missing text-sm opacity-70">{{ 'This list shows “{section}”, which isn’t on this site: install its feature in Site7 Studio → Library → Features, or pick another section.'|t({ section: builderListMissing(el) }) }}</p>
 {% elseif state.from in ['related', 'person'] and ps.editing()|trim != '1' %}
 	{# Nothing related, or nothing by this person: its row is hidden (components/builder.css), so its heading
 	   doesn't stand alone; Page Studio still shows the row to edit #}

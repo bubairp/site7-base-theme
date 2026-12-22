@@ -1,0 +1,52 @@
+{% extends "_layouts/entry" %}
+{% import "_macros/images" as images %}
+{# A person's page (People section, docs/65 §0c). A team member (team/…) and an author only (authors/…) share it:
+   the standard banner (their own Banner slides if any, otherwise name, role and Feature Image), the shared profile,
+   their books and writing, then the page builder. personKind says which: "teamMembers" or "authors". #}
+{% set person = entry ?? null %}
+{% set kind = person ? personKind(person) : null %}
+
+{% set pageStyle = entry.pageStyle.one() ?? null %}
+
+{# The Entry template for their kind, when one is on (docs/28 §6): its Entry banner says whether the header banner is
+   made from the person's fields ("A banner from its own fields"), else none (their own Banner slides still show) #}
+{% set template = person ? entryTemplate(kind) : null %}
+
+{# Team: name, role · focus and the team photo. An author only: there is no /authors index page, so the breadcrumb
+   skips the section link (entryBannerFallback's crumbs) #}
+{% set bannerFallback = person and (not template or entryTemplateHeaderBanner(template) == 'fields') ? entryBannerFallback(person) : null %}
+
+{% block header_banner %}
+	{% if person %}
+		{% cache using key 'person-hero-' ~ person.id ~ '-' ~ person.dateUpdated.timestamp ~ (bannerFallback ? '' : '-n') %}
+		{% set standardBannerSliders = (person.standardBannerSlider ?? null) ? person.standardBannerSlider.all() : [] %}
+		{% if standardBannerSliders|length > 0 or bannerFallback %}
+			<div class="header-banner">
+				{% include "_includes/page-banner/standard-banner" %}
+			</div>
+		{% endif %}
+		{% endcache %}
+	{% endif %}
+{% endblock %}
+
+{% block content %}
+	{% if person and template %}
+		{% include '_builder/entry-template' with { template: template, entry: person } only %}
+	{% elseif person %}
+		{% set themeSwitche = pageStyle.themeColor ?? null %}
+		{% from '_macros/page-style' import psClasses, psStyle, psResponsive %}
+
+		<div class="{{ psClasses(entry.pageStyle) }} entry-{{ entry.id }}-style" style="{{ psStyle(entry.pageStyle) }}" data-theme="{{ themeSwitche ? 'dark' : 'light' }}">{{ psResponsive(entry.pageStyle, '.entry-' ~ entry.id ~ '-style') }}
+			{% cache using key 'person-profile-' ~ person.id ~ '-' ~ person.dateUpdated.timestamp %}
+			{% include "_includes/people/person-profile" with { person: person, pageStyle: pageStyle } %}
+
+			{% include "_includes/matrix-container" with {
+				entry: person,
+				cache_key: 'entry-' ~ person.id
+			} %}
+			{% endcache %}
+
+			{% include "_includes/people/works" with { person: person } %}
+		</div>
+	{% endif %}
+{% endblock %}

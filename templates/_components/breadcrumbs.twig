@@ -48,7 +48,8 @@
 							{# 2. Standard Structures or Sections #}
 						{% elseif (element.structureId ?? null) or (element.group is defined) %}
 							{% set baseSeg = segs|length ? segs[0] : null %}
-							{% set sectionName = (element.section.name ?? element.group.name ?? null)|t %}
+							{# A team member's link goes to the team page (People, docs/65 §0c; an author's has none) #}
+							{% set sectionName = ((element.section.handle ?? null) == 'people' ? 'Team' : (element.section.name ?? element.group.name ?? null))|t %}
 
 							{% if not hideSectionLink %}
 								{% if baseSeg and sectionName and sectionName != 'Standard Pages'|t and sectionName != element.title and (element.section.type ?? null) != 'single' %}

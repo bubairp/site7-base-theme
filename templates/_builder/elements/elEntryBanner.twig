@@ -17,7 +17,7 @@
 {% set hidden = source and (source.hideBanner ?? false) %}
 {% set hasSlides = source and (source.standardBannerSlider ?? null) and source.standardBannerSlider.exists() %}
 {% set ownBanner = hasSlides and not hidden %}
-{% if source and source.section.handle in ['services', 'teamMembers', 'authors'] %}
+{% if source and source.section.handle in ['services', 'people'] %}
 	{% set page = craft.app.urlManager.matchedElement %}
 	{% set preview = page and (page.section.handle ?? null) == 'entryTemplates' %}
 	{% if preview and not hidden and (hasSlides or fallback == 'hero') %}

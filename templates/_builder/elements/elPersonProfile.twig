@@ -4,7 +4,7 @@
 	For an entry of another section it shows nothing.
 #}
 {% set source = entryTemplateSource() %}
-{% if source and source.section.handle in ['teamMembers', 'authors'] %}
+{% if source and source.section.handle == 'people' %}
 	{% include '_includes/people/person-profile' with {
 		person: source,
 		pageStyle: (source.pageStyle ?? null) ? source.pageStyle.one() : null,

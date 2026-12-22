@@ -1,12 +1,12 @@
 {# A team member's or an author's profile (_includes/people/profile) from their own fields, shared by their
    pages and the Person profile element (an Entry template, docs/28 §6).
-   Expects: person (a teamMembers or authors entry), pageStyle (optional). #}
+   Expects: person (a People entry: an author only gets the author look), pageStyle (optional). #}
 {% import "_macros/images" as images %}
 {% set pageStyle = pageStyle ?? null %}
-{% if person.section.handle == 'authors' %}
+{% if personKind(person) == 'authors' %}
 	{# Bio: the short description, then the long Biography (editorFull) when filled #}
 	{% set bio %}
-		{% if person.shortDescription|length %}<p>{{ person.shortDescription|nl2br }}</p>{% endif %}
+		{% if (person.description ?? '')|length %}<p>{{ person.description|nl2br }}</p>{% endif %}
 		{% if person.editorFull|length %}{{ person.editorFull|raw }}{% endif %}
 	{% endset %}
 
@@ -39,7 +39,7 @@
 	{% include "_includes/people/profile" with {
 		person: person,
 		photo: (person.image ?? null) ? person.image.one() : null,
-		role: person.highlightText ?? null,
+		role: person.plainTextRole ?? null,
 		bio: bio|trim,
 		extra: extra|trim,
 		pageStyle: pageStyle,

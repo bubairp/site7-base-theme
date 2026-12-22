@@ -4,7 +4,7 @@
    right, outlined close button, "Team" eyebrow, contact links pinned to an Aged
    Paper foot. Opened by teamCard.twig with $store.modal.open(modalId); uses the
    shared smoothModal component, so Escape, the overlay and the close button close it.
-   Params: team (teamMembers entry), modalId #}
+   Params: team (a People entry on the team), modalId #}
 {% import "_macros/images" as images %}
 {% set photo = team.image.one() ?? null %}
 {% set socialMedia = team.socialMedia.all() %}

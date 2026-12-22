@@ -29,7 +29,7 @@
 	{% set image = o.image and not o.icon ? item.image : null %}
 	{% set side = o.place in ['left', 'right'] %}
 	{% set sideMedia = side ? ' @xl:w-2/5 @xl:shrink-0' : '' %}
-	{% set kind = item.source ? item.source.section.handle ?? '' : '' %}
+	{% set kind = item.source ? personKind(item.source) ?? '' : '' %}
 	{# Opens here: a team member's profile, an album's photos (others, and an album with none, open their page) #}
 	{% set modalId = o.click == 'here' and kind == 'teamMembers' ? 'builder-team-' ~ o.id ~ '-' ~ item.source.id : '' %}
 	{% set photos = o.click == 'here' and kind == 'gallery' ? item.source.images.all() : [] %}

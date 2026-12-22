@@ -39,16 +39,20 @@
 		{% set handle = source.section.handle %}
 		{% set listing = craft.entries().section('standardPages').slug(handle).one() %}
 		{% set listingUrl = listing.url ?? siteUrl(handle) %}
-		{% set cats = (source.blogCategories ?? null) ? source.blogCategories.all() : ((source.portfolioCategories ?? null) ? source.portfolioCategories.all() : []) %}
+		{# Feature fields (docs/65 §3) through fieldValue(): a site without that feature has no such field #}
+		{% set catQuery = fieldValue(source, 'blogCategories') ?? fieldValue(source, 'portfolioCategories') %}
+		{% set cats = catQuery ? catQuery.all() : [] %}
+		{% set industry = fieldValue(source, 'industry') %}
 		{% set eyebrow %}
 			{% for cat in cats %}
 				<a class="article-pill" href="{{ listingUrl }}?category={{ cat.slug }}">{{ cat.title }}</a>
 			{% endfor %}
-			{% if source.industry ?? null %}<span>{{ source.industry }}</span>{% endif %}
+			{% if industry %}<span>{{ industry }}</span>{% endif %}
 			{% if source.postDate %}<time datetime="{{ source.postDate|date('Y-m-d') }}">{{ source.postDate|date('F j, Y') }}</time>{% endif %}
 		{% endset %}
 		{% set meta %}
-			{% set byline = (source.postAuthor ?? null) ? source.postAuthor.one() : ((source.projectLead ?? null) ? source.projectLead.one() : null) %}
+			{% set bylineQuery = fieldValue(source, 'postAuthor') ?? fieldValue(source, 'projectLead') %}
+			{% set byline = bylineQuery ? bylineQuery.one() : null %}
 			{% if byline %}
 				{% import '_macros/images' as images %}
 				{% set photo = (byline.image ?? null) ? byline.image.one() : null %}

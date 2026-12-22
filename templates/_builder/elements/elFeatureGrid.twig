@@ -16,7 +16,7 @@
 	{% if item.type.handle == 'featureEntry' %}
 		{% set page = item.featureEntry.one() %}
 		{% if page %}
-			{% set words = ((page.shortDescription ?? page.productDiscription ?? page.description ?? '') ~ '')|striptags|trim %}
+			{% set words = ((page.shortDescription ?? fieldValue(page, 'productDiscription') ?? page.description ?? '') ~ '')|striptags|trim %}
 			{% set picture = item.image.one() ?? ((page.featureImage ?? null) ? page.featureImage.one() : null) %}
 			{% set picture = picture ?? ((page.image ?? null) ? page.image.one() : null) %}
 			{% set picture = picture ?? ((page.images ?? null) ? page.images.one() : null) %}

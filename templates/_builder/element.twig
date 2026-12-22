@@ -34,6 +34,12 @@
 	   picture is a placeholder instead (elImage), so the cards keep one shape. A row with nothing else shown is
 	   hidden (components/builder.css), as an Entry template's quote row for an entry without a quote #}
 	<div class="builder-fill-none" hidden></div>
+{% elseif builderElementMissing(handle) %}
+	{# Its site feature isn't installed (docs/65 §6: uninstalled, or never here): visitors see nothing, Page Studio
+	   and preview say why. Installing the feature brings it back as it was #}
+	{% if (editing ?? false) or ps.editing()|trim == '1' or craft.app.request.isPreview %}
+		<div class="builder-el builder-{{ handle }} builder-placeholder min-w-0 rounded-[var(--radius-card)] border border-dashed border-line bg-surface-alt p-4 text-center text-sm text-muted"{{ ps.node(el) }}>{{ '{element} needs the {feature} feature: install it in Site7 Studio → Library → Features, or remove this element.'|t({ element: el.type.name, feature: builderElementMissing(handle) }) }}</div>
+	{% endif %}
 {% else %}
 	{# Its own CSS (css/elements/), in the page's head; every element's while Page Studio edits the page, so one
 	   it adds shows styled without loading the page again #}

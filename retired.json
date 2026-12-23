@@ -1,0 +1,19 @@
+{
+    "about": "Parts the Theme once had and no longer has. A Theme update never removes them; Site7 Studio → Updates → Retired Theme parts lists the ones a site still has and removes them on request. Add a part here when the Theme drops it; never list a field the Theme or a feature still has.",
+    "parts": [
+        {
+            "path": "fields.dfab0b89-08b3-4f43-b5a2-921e6dce529e",
+            "handle": "pageStyle",
+            "label": "Field “Page Style” (old Matrix)",
+            "retiredIn": "2.0.2",
+            "note": "Replaced by the Page Style field (builderPageStyle) in 2.0.3."
+        },
+        {
+            "path": "entryTypes.0b3036af-d40d-46e5-9c68-2f59a27225d7",
+            "handle": "pageStyle",
+            "label": "Entry type “Page Style” (the old field’s)",
+            "retiredIn": "2.0.2",
+            "note": "Only the old Page Style field used it."
+        }
+    ]
+}

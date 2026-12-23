@@ -12,13 +12,20 @@
 {% import '_macros/price' as prices %}
 {% set parts = parts ?? null %}
 {% set generalEntry = generalEntry ?? craft.entries().section('general').type('general').one() %}
+{# Gallery pictures: the Image field, then the Images field, each picture once #}
 {% set productImages = [] %}
-{% if product.image|length %}
-	{% set productImages = productImages|merge(product.image.all()) %}
-{% endif %}
-{% if product.images is defined and product.images|length %}
-	{% set productImages = productImages|merge(product.images.all()) %}
-{% endif %}
+{% set seenImageIds = [] %}
+{% for image in ((product.image ?? null) ? product.image.all() : [])|merge((product.images ?? null) ? product.images.all() : []) %}
+	{% if image and image.id not in seenImageIds %}
+		{% set productImages = productImages|merge([image]) %}
+		{% set seenImageIds = seenImageIds|merge([image.id]) %}
+	{% endif %}
+{% endfor %}
+{# A picture's alt text: its own, else the product's name ("– image 2 of 3" when there are more) #}
+{% set imageAlts = [] %}
+{% for image in productImages %}
+	{% set imageAlts = imageAlts|merge([(image.alt ?? null) ?: (productImages|length > 1 ? '{name} – image {n} of {total}'|t('site', { name: product.title, n: loop.index, total: productImages|length }) : product.title)]) %}
+{% endfor %}
 {% set featureItems = product.featureItemTable ?? [] %}
 {% set productButton = (product.button ?? null) ? product.button.all() : [] %}
 {# Books (entry type "book") have an author and publication details; products don't #}
@@ -67,14 +74,12 @@
 					<div class="swiper gallery product-main main-swiper-{{ product.id }}" data-swiper-options='{ "loop": true, "spaceBetween": 16, "navigation": { "nextEl": ".swiper-button-next-{{ product.id }}", "prevEl": ".swiper-button-prev-{{ product.id }}" }, "thumbs": { "swiper": "#thumbs-swiper-{{ product.id }}" } }'>
 						<div class="swiper-wrapper h-full">
 							{% for image in productImages %}
-								{% if image %}
-									<div class="swiper-slide h-full">
-										<a class="gallery-item product-zoom group" href="{{ image.url }}" aria-label="{{ 'View larger image'|t }}">
-											{{ images.singleImg(image, 1000, {'ratio': 1}, 'w-full h-full object-cover') }}
-											<span class="product-zoom-icon" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
-										</a>
-									</div>
-								{% endif %}
+								<div class="swiper-slide h-full">
+									<a class="gallery-item product-zoom group" href="{{ image.url }}" aria-label="{{ 'View larger image'|t }}">
+										{{ images.singleImg(image, 1000, {'ratio': 1}, 'w-full h-full object-cover', { alt: imageAlts[loop.index0] }) }}
+										<span class="product-zoom-icon" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
+									</a>
+								</div>
 							{% endfor %}
 						</div>
 						<button type="button" class="swiper-button-next swiper-button-next-{{ product.id }} product-nav" aria-label="{{ 'Next image'|t }}"></button>
@@ -83,19 +88,18 @@
 
 					<div id="thumbs-swiper-{{ product.id }}" thumbsslider="" class="swiper product-thumbs" data-swiper-options='{ "loop": false, "spaceBetween": 12, "slidesPerView": 5, "freeMode": true, "watchSlidesProgress": true }'>
 						<div class="swiper-wrapper">
+							{# Thumbnails repeat the slides above, so their pictures carry no alt text of their own #}
 							{% for image in productImages %}
-								{% if image %}
-									<div class="swiper-slide product-thumb">
-										{{ images.singleImg(image, 200, {'ratio': 1}, 'w-full h-full object-cover') }}
-									</div>
-								{% endif %}
+								<div class="swiper-slide product-thumb">
+									{{ images.singleImg(image, 200, {'ratio': 1}, 'w-full h-full object-cover', { alt: '' }) }}
+								</div>
 							{% endfor %}
 						</div>
 					</div>
 				{% elseif productImages|length == 1 %}
 					<div class="gallery product-main">
 						<a class="gallery-item product-zoom group" href="{{ productImages[0].url }}" aria-label="{{ 'View larger image'|t }}">
-							{{ images.singleImg(productImages[0], 1000, {'ratio': 1}, 'w-full h-full object-cover') }}
+							{{ images.singleImg(productImages[0], 1000, {'ratio': 1}, 'w-full h-full object-cover', { alt: imageAlts[0] }) }}
 							<span class="product-zoom-icon" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
 						</a>
 					</div>

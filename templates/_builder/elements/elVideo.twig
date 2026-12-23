@@ -3,7 +3,7 @@
 	Vimeo embed (Embedded Assets). By default a cover (Cover image, else the video's own picture)
 	with a play button; the player (and an embed's scripts) load only on a click. Style (Element,
 	builder.css .builder-vid-*): play in place or in a popup (_components/video-modal, moved to
-	<body> so a column's transform or overflow can't trap it), or start at once muted and looping;
+	<body> so a column's transform or overflow can't trap it), or start muted and looping (a video file: once near the screen);
 	the play button's size and look, and the cover's zoom and shade on hover. A title and length (Content)
 	sit at the cover's foot; Style can put the button in the corner beside them, make it pulse, and add a
 	soft shadow. A video file playing in place has the same cover; its player starts on the click.
@@ -56,7 +56,19 @@
 			{% set id = embedded.getVideoId() %}
 			<div class="{{ box }} {{ fill }}">{{ embedded.getIframeCode(['autoplay=1', 'mute=1', 'muted=1', 'loop=1', 'playsinline=1', 'rel=0'] | merge(id and (embedded.providerName ?? '') == 'YouTube' ? ['playlist=' ~ id] : []))|raw }}</div>
 		{% else %}
-			<video class="builder-vid block w-full bg-surface-dark {{ shape }} {{ radius }} object-cover" autoplay muted loop playsinline controls preload="auto"{% if poster %} poster="{{ poster.getUrl({ width: 1200 }) }}"{% endif %}>
+			{# A video file loads and plays only near the screen (200px ahead) and pauses off it; nothing
+				starts by itself with Data Saver or reduced motion on (the controls still play it).
+				Until then only the cover (poster) or the video's first picture (preload metadata) loads. #}
+			<video class="builder-vid block w-full bg-surface-dark {{ shape }} {{ radius }} object-cover" muted loop playsinline controls preload="{{ poster ? 'none' : 'metadata' }}"{% if poster %} poster="{{ poster.getUrl({ width: 1200 }) }}"{% endif %}
+				x-data="{ seen: false }"
+				x-init="
+					const still = (navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+					if (still || !('IntersectionObserver' in window)) return;
+					new IntersectionObserver(([e]) => {
+						if (e.isIntersecting) { if (!seen) { seen = true; $el.preload = 'auto'; } $el.play().catch(() => {}); }
+						else if (seen) { $el.pause(); }
+					}, { rootMargin: '200px 0px' }).observe($el);
+				">
 				<source src="{{ video.url }}" type="{{ video.mimeType }}">
 			</video>
 		{% endif %}

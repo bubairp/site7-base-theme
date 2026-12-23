@@ -91,13 +91,29 @@
 
   .product-nav.swiper-button-next,
   .product-nav.swiper-button-prev {
-    width: 44px;
+    /* Placed here too, not only by the lazy-loaded swiper.css, so the arrows don't jump when it arrives.
+       !important because that vendor file is unlayered and would make them 27px-wide pills. */
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    margin-top: -22px;
+    width: 44px !important;
     height: 44px;
     border: 0;
     border-radius: 9999px;
     background-color: var(--parchment);
     color: var(--ink);
     box-shadow: var(--shadow-float);
+  }
+
+  .product-nav.swiper-button-prev {
+    left: 10px;
+    right: auto;
+  }
+
+  .product-nav.swiper-button-next {
+    left: auto;
+    right: 10px;
   }
 
   .product-nav::after {
@@ -107,6 +123,22 @@
 
   .product-thumbs {
     margin-top: 12px;
+  }
+
+  /* Before Swiper starts (its script loads after the page): the slider shows its first picture only and the
+     thumbnails sit five to a row, as they will after, so nothing moves when it starts (layout shift). */
+  .product-main.swiper:not(.swiper-initialized) .swiper-slide:not(:first-child) {
+    display: none;
+  }
+
+  .product-thumbs:not(.swiper-initialized) .swiper-wrapper {
+    display: flex;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .product-thumbs:not(.swiper-initialized) .product-thumb {
+    flex: 0 0 calc((100% - 48px) / 5);
   }
 
   .product-thumb {

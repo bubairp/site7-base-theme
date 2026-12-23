@@ -26,6 +26,10 @@
 {% for image in productImages %}
 	{% set imageAlts = imageAlts|merge([(image.alt ?? null) ?: (productImages|length > 1 ? '{name} – image {n} of {total}'|t('site', { name: product.title, n: loop.index, total: productImages|length }) : product.title)]) %}
 {% endfor %}
+{# Main gallery pictures: square, sized for the screen (the gallery is half the page from 1024px);
+	the first one is the page's largest picture, so it loads at once with high priority, the rest lazily #}
+{% set galleryStyles = [{ width: 480, ratio: 1 }, { width: 768, ratio: 1 }, { width: 1000, ratio: 1 }] %}
+{% set gallerySizes = '(min-width: 1024px) 50vw, 100vw' %}
 {% set featureItems = product.featureItemTable ?? [] %}
 {% set productButton = (product.button ?? null) ? product.button.all() : [] %}
 {# Books (entry type "book") have an author and publication details; products don't #}
@@ -76,7 +80,7 @@
 							{% for image in productImages %}
 								<div class="swiper-slide h-full">
 									<a class="gallery-item product-zoom group" href="{{ image.url }}" aria-label="{{ 'View larger image'|t }}">
-										{{ images.singleImg(image, 1000, {'ratio': 1}, 'w-full h-full object-cover', { alt: imageAlts[loop.index0] }) }}
+										{{ images.responsiveImg(image, galleryStyles, { lazy: not loop.first }, gallerySizes, 'w-full h-full object-cover', { alt: imageAlts[loop.index0] }) }}
 										<span class="product-zoom-icon" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
 									</a>
 								</div>
@@ -91,7 +95,7 @@
 							{# Thumbnails repeat the slides above, so their pictures carry no alt text of their own #}
 							{% for image in productImages %}
 								<div class="swiper-slide product-thumb">
-									{{ images.singleImg(image, 200, {'ratio': 1}, 'w-full h-full object-cover', { alt: '' }) }}
+									{{ images.singleImg(image, 160, {'ratio': 1}, 'w-full h-full object-cover', { alt: '' }) }}
 								</div>
 							{% endfor %}
 						</div>
@@ -99,7 +103,7 @@
 				{% elseif productImages|length == 1 %}
 					<div class="gallery product-main">
 						<a class="gallery-item product-zoom group" href="{{ productImages[0].url }}" aria-label="{{ 'View larger image'|t }}">
-							{{ images.singleImg(productImages[0], 1000, {'ratio': 1}, 'w-full h-full object-cover', { alt: imageAlts[0] }) }}
+							{{ images.responsiveImg(productImages[0], galleryStyles, { lazy: false }, gallerySizes, 'w-full h-full object-cover', { alt: imageAlts[0] }) }}
 							<span class="product-zoom-icon" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
 						</a>
 					</div>

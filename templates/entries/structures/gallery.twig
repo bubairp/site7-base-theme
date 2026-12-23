@@ -5,7 +5,7 @@
 {% set gallery = entry ?? craft.entries().section('gallery').slug(craft.app.request.segments|last).one() %}
 
 {% block before_content %}
-	{% if gallery %}
+	{% if gallery and not (pageBanner ?? false) %}
 		{# hideSectionLink ensures we don't link to a non-existent /gallery index page #}
 		{% include "_components/breadcrumbs" with {
 			element: gallery,
@@ -15,9 +15,9 @@
 {% endblock %}
 
 {% block content_title %}
-	{% if gallery %}
-		<div class="container mx-auto px-4 py-10 md:py-12 lg:py-16">
-			<h1 class="block-heading-title mb-0">{{ gallery.title }}</h1>
+	{% if gallery and not (pageBanner ?? false) %}
+		<div class="{{ pageTitleClass ?? 'container mx-auto px-4' }} py-10 md:py-12 lg:py-16">
+			<h1 class="block-heading-title mb-0{{ pageH1Hidden(gallery) ? ' sr-only' }}">{{ pageH1(gallery) }}</h1>
 		</div>
 	{% endif %}
 {% endblock %}

@@ -8,7 +8,7 @@
 			{% block header %}{% endblock %}
 			{% block after_header %}{% endblock %}
 		</header>
-		<main id="content" {% if main_classes is defined %} class="{{ main_classes }}" {% endif %}>
+		<main id="content" {% if main_classes is defined %} class="{{ main_classes }}" {% endif %}{% if main_style ?? '' %} style="{{ main_style }}"{% endif %}{% if main_theme ?? '' %} data-theme="{{ main_theme }}"{% endif %}>
 			{% block before_content %}{% endblock %}
 			{% block content %}{% endblock %}
 			{% block after_content %}{% endblock %}

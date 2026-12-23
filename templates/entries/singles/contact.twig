@@ -14,12 +14,12 @@
 	{# A Standard Banner Slider replaces the built-in header (it renders above, from
 	   _layouts/matrix-content); otherwise the header uses the H1 title fields. #}
 	{% import "_macros/layout" as layout %}
-	{% set hasBanner = not (bannerHidden ?? false) and (entry.standardBannerSlider ?? null) is not null and entry.standardBannerSlider|length %}
-	{# "Hide H1 title" applies while a banner shows; a hidden banner always brings the header back #}
-	{% set showHeader = not hasBanner and (not (entry.hideTitleHere ?? false) or (bannerHidden ?? false)) %}
-	{% set pageHeading = entry.h1Title ?: entry.title %}
-	{% set titleAlign = entry.titleAlign.value ?? 'start' %}
-	{% set titleAlign = titleAlign in ['center', 'end'] ? titleAlign : 'start' %}
+	{# Its own header whenever no banner shows (Hide Banner, or neither slides nor a Feature Image) #}
+	{% set hasBanner = pageBanner ?? false %}
+	{% set showHeader = not hasBanner %}
+	{% set pageHeading = pageH1(entry) %}
+	{# Title align: the Page Style's (Style tab) #}
+	{% set titleAlign = pageStyle ? pageStyle.get('desktop', 'align') : null %}
 	{% set pageIntro = entry.shortDescription ?? null %}
 	{% set formHeading = entry.formTitle ?: 'Send us a message'|t %}
 	{% set address = entry.showAddress and generalEntry.Description|length ? generalEntry.Description : null %}
@@ -36,11 +36,11 @@
 		{# ---------- Page header ---------- #}
 		{% if showHeader %}
 		<div class="page-hero">
-			<div class="{{ layout.titleContainerClass(entry.titleContainerWidth.value ?? null) }}">
-				<div class="page-hero-grid no-media {{ titleAlign == 'center' ? 'is-center' : (titleAlign == 'end' ? 'is-end' : '') }}">
+			<div class="{{ pageWidthClass ?? 'container mx-auto px-4' }}">
+				<div class="page-hero-grid no-media {{ titleAlign == 'center' ? 'is-center' : (titleAlign == 'right' ? 'is-end' : '') }}">
 					<div class="page-hero-copy">
 						{% include "_components/breadcrumbs" with { inline: true } %}
-						<h1 class="page-hero-title">{{ pageHeading }}</h1>
+						<h1 class="page-hero-title{{ pageH1Hidden(entry) ? ' sr-only' }}">{{ pageHeading }}</h1>
 						{% if pageIntro %}
 							<p class="page-hero-lead">{{ pageIntro }}</p>
 						{% endif %}

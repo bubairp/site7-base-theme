@@ -62,10 +62,11 @@
 				</span>
 			{% endif %}
 		{% endset %}
-		{% set first = handle == 'blogs' ? (source.image ?? null) : (source.featureImage ?? null) %}
-		{% set second = handle == 'blogs' ? (source.featureImage ?? null) : (source.image ?? null) %}
+		{# The cover: its Feature Image, else its thumb; none when its banner is hidden (Hide Banner, 2026-12-23) #}
+		{% set first = fieldValue(source, 'featureImage') %}
+		{% set second = fieldValue(source, 'image') %}
 		{% set cover = first ? first.one() : null %}
-		{% set cover = cover ?: (second ? second.one() : null) %}
+		{% set cover = hidden ? null : (cover ?: (second ? second.one() : null)) %}
 		{% include '_components/article-hero' with {
 			element: source,
 			eyebrow: eyebrow|trim,

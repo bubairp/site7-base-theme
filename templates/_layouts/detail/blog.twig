@@ -46,7 +46,7 @@
 				title: blog.title,
 				lead: blog.shortDescription,
 				meta: meta,
-				image: blog.image.one()
+				image: (bannerHidden ?? false) ? null : (blog.featureImage.one() ?? blog.image.one() ?? null)
 			} %}
 			{% endcache %}
 

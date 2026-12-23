@@ -14,7 +14,7 @@
 	{% if portfolio %}
 		{% set cats = portfolio.portfolioCategories.all() %}
 		{% set tags = portfolio.tags.all() %}
-		{% set cover = portfolio.featureImage.one() ?? portfolio.image.one() ?? null %}
+		{% set cover = (bannerHidden ?? false) ? null : (portfolio.featureImage.one() ?? portfolio.image.one() ?? null) %}
 		{% set clientLogo = portfolio.clientLogo.one() ?? null %}
 
 		{% embed "_components/page-style" with { owner: entry, pageClass: 'portfolio-page' } %}{% block body %}
@@ -40,7 +40,7 @@
 						{% if clientLogo %}
 							<div class="portfolio-logo">{{ images.singleImg(clientLogo, 240, {}, '', { alt: portfolio.title }) }}</div>
 						{% endif %}
-						<h1 class="portfolio-title">{{ portfolio.title }}</h1>
+						{% set _titleTag = (pageBanner ?? false) ? 'h2' : 'h1' %}<{{ _titleTag }} class="portfolio-title{{ pageH1Hidden(portfolio) ? ' sr-only' }}">{{ pageH1(portfolio) }}</{{ _titleTag }}>
 						{% if tags|length %}
 							<ul class="portfolio-tags" aria-label="{{ 'Tags'|t }}">
 								{% for tag in tags %}<li>{{ tag.title }}</li>{% endfor %}

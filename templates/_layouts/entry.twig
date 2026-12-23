@@ -3,7 +3,16 @@
 
 {% set seo = entry is defined and entry ? entry.basicSeo : null %}
 {% set body_classes = body_classes ?? ('entry entry-' ~ (entry.id ?? '') ~ '-style ' ~ (entry.slug ?? '') ~ ' ' ~ (entry is defined and entry.type is defined ? entry.type.handle : '')) %}
-{% set main_classes = 'page-wrapper' %}
+{# Page Style (Style tab, builderPageStyle, 2026-12-23): the same choices as an element's style. Background,
+   text on it and colours go on <main>; Title align and Content width on the page title (pageTitleClass), and
+   Content width is also the width of the page's sections that have none of their own (_blocks/builderContainer). #}
+{% set pageStyle = entry is defined and entry ? fieldValue(entry, 'builderPageStyle') : null %}
+{% set pageDark = pageStyle ? pageStyle.dark() : null %}
+{% set pageWidthClass = pageStyle ? pageStyle.classes('block', { contentWidth: 'boxed' }, 'inner') : 'container mx-auto px-4' %}
+{% set pageTitleClass = (pageWidthClass ~ ' ' ~ (pageStyle ? pageStyle.classes('block', {}, 'title') : ''))|trim %}
+{% set main_classes = ('page-wrapper ' ~ (pageStyle ? pageStyle.classes('block') : '') ~ (pageStyle and pageStyle.has('color') ? ' builder-box-color' : ''))|trim %}
+{% set main_style = pageStyle ? pageStyle.vars() : '' %}
+{% set main_theme = pageDark is not null ? (pageDark ? 'dark' : 'light') : '' %}
 {# Does the page open with a hero / page banner (rendered in <header> as .header-banner),
    and is it a photo? Decided here so the Floating glass header (components/header.css)
    is right on the very first paint, before the banner itself has been parsed.
@@ -21,6 +30,10 @@
 {% set _fallback = _bannerSlides == 0 ? (bannerFallback ?? null) : null %}
 {% set _bannerLayout = (entry is defined and entry ? (entry.bannerLayout.value ?? '') : '') ?: (_fallback.layout ?? '') %}
 {% set _hasHeaderBanner = not bannerHidden and (_heroSlides > 0 or _bannerSlides > 0 or _fallback is not null) %}
+{# pageBanner: a banner shows at the top (every page type has the Banner tab, 2026-12-23): its slides, or the
+   fallback of its title, short description and Feature Image. The banner carries the h1 and the breadcrumb: the
+   page's own title band or hero leaves them out. Without one the page shows its title band (H1 Title). #}
+{% set pageBanner = _hasHeaderBanner %}
 {% set _heroDark = _heroSlides > 0 and (_bannerLayout == 'sliderLayout3' or (entry.heroBannerSlider.one().themeDark ?? false)) %}
 {% set _bannerIsPhoto = not bannerHidden and (_heroDark
 	or (_bannerSlides > 0 and _bannerLayout == 'sliderLayout3')
@@ -94,7 +107,17 @@
 			</a>
 		{% endif %}
 	{% endblock %}
-	{% if not bannerHidden %}{% block header_banner %}{% endblock %}{% endif %}
+	{% if not bannerHidden %}{% block header_banner %}
+		{# The page's Banner slides (Banner tab); Standard pages and others draw theirs in _layouts/matrix-content #}
+		{% if _bannerSlides > 0 %}
+			{% cache using key 'page-banner-' ~ entry.id ~ '-' ~ entry.dateUpdated.timestamp %}
+			{% set standardBannerSliders = entry.standardBannerSlider.all() %}
+			<div class="header-banner">
+				{% include "_includes/page-banner/standard-banner" %}
+			</div>
+			{% endcache %}
+		{% endif %}
+	{% endblock %}{% endif %}
 {% endblock %}
 {% block before_content %}
 	{# Pages with a page banner show the breadcrumb inside it; blogs, products, case studies
@@ -106,7 +129,7 @@
 	{# An entry drawn with its section's Entry template: its Entry banner has the breadcrumb (docs/28 §6) #}
 	{% set _ownCrumbs = _section in ['blogs', 'products', 'caseStudies', 'contact', 'entryTemplates'] or (_section and entryTemplate(_section)) %}
 	{% set _bannerCrumbs = _section in ['teamMembers', 'authors', 'services'] %}
-	{% if _section and not _ownCrumbs and (bannerHidden or (not _bannerCrumbs and not hasStandardBanner)) %}
+	{% if _section and not _ownCrumbs and not pageBanner %}
 		{% include "_components/breadcrumbs" with (_section == 'authors' ? { hideSectionLink: true } : {}) %}
 	{% endif %}
 {% endblock %}

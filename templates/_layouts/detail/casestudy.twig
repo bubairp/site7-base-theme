@@ -12,7 +12,7 @@
 
 	{% if casestudy %}
 		{% set tags = casestudy.tags.all() %}
-		{% set cover = casestudy.featureImage.one() ?? casestudy.image.one() ?? null %}
+		{% set cover = (bannerHidden ?? false) ? null : (casestudy.featureImage.one() ?? casestudy.image.one() ?? null) %}
 		{% set listing = craft.entries().section('standardPages').slug('case-studies').one() %}
 		{% set listingUrl = listing.url ?? siteUrl('case-studies') %}
 

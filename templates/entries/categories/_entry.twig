@@ -7,7 +7,7 @@
    short description and feature image (split Aged Paper band by default). The shop
    eyebrow and category pills are added in _includes/page-banner/category-banner. #}
 {% set bannerFallback = {
-	heading: category.title,
+	heading: pageH1(category),
 	description: category.shortDescription ?? null,
 	media: category.featureImage.one() ?? null,
 	layout: 'sliderLayout1',
@@ -28,8 +28,8 @@
 {# Without the banner the category title is the page h1 #}
 {% block content_title %}
 	{% if bannerHidden %}
-		<div class="page-title container mx-auto px-4 pt-10 md:pt-12 lg:pt-16">
-			<h1 class="block-heading-title mb-0">{{ category.title }}</h1>
+		<div class="page-title {{ pageTitleClass ?? 'container mx-auto px-4' }} pt-10 md:pt-12 lg:pt-16">
+			<h1 class="block-heading-title mb-0{{ pageH1Hidden(category) ? ' sr-only' }}">{{ pageH1(category) }}</h1>
 			{% if category.shortDescription|length %}<p class="page-title-lead">{{ category.shortDescription }}</p>{% endif %}
 		</div>
 	{% endif %}

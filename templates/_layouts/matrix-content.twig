@@ -1,5 +1,10 @@
 {% extends "_layouts/entry" %}
 
+{# Rule 3 (2026-12-23): no Banner slides but a Feature Image: a banner of its H1 Title, short description and that
+   picture. A template's own bannerFallback (services, people, product categories) comes first; Home has its hero. #}
+{% set _featureImage = (bannerFallback ?? null) is null and entry is defined and entry and fieldValue(entry, 'heroBannerSlider') is null and fieldValue(entry, 'featureImage') ? fieldValue(entry, 'featureImage').one() : null %}
+{% set bannerFallback = bannerFallback ?? (_featureImage ? { heading: pageH1(entry), description: fieldValue(entry, 'shortDescription'), media: _featureImage, layout: 'sliderLayout1' } : null) %}
+
 {# The page banner: the page's Banner slides, or the bannerFallback a template built from
    its own fields (services, product categories). See _includes/page-banner/standard-banner. #}
 {% block header_banner %}
@@ -15,16 +20,13 @@
 
 {% block content %}
 	{% block content_title %}
-		{# "Hide H1 title" applies while the banner shows (the banner carries the h1). With the
-		   banner hidden the title always shows: H1 Title, or the entry title when empty. #}
-		{% set pageH1 = (entry.h1Title ?? '')|length ? entry.h1Title : ((bannerHidden ?? false) ? entry.title : '') %}
-		{% if (not (entry.hideTitleHere ?? true) or (bannerHidden ?? false)) and pageH1|length %}
-			{% import "_macros/layout" as layout %}
-			{% set titleAlign = entry.titleAlign.value ?? 'start' %}
+		{# Rules 1 and 4 (2026-12-23): no banner at the top (Hide Banner, or neither slides nor a Feature Image): the
+		   title band, its H1 Title or the entry title. "Hide H1 title" keeps that h1 for screen readers only. #}
+		{% if not (pageBanner ?? false) %}
 			{% set pageLead = entry.shortDescription ?? null %}
 			{% import '_macros/pagestudio' as ps %}
-			<div class="page-title {{ layout.titleContainerClass(entry.titleContainerWidth.value ?? null) }} py-10 md:py-12 lg:py-16 text-{{ titleAlign }}"{{ ps.area('page-title') }}>
-				<h1 class="block-heading-title mb-0"{{ ps.field(entry, (entry.h1Title ?? '')|length ? 'h1Title' : 'title') }}>{{ pageH1 }}</h1>
+			<div class="page-title {{ pageTitleClass ?? 'container mx-auto px-4' }} py-10 md:py-12 lg:py-16"{{ ps.area('page-title') }}>
+				<h1 class="block-heading-title mb-0{{ pageH1Hidden(entry) ? ' sr-only' }}"{{ ps.field(entry, (entry.h1Title ?? '')|length ? 'h1Title' : 'title') }}>{{ pageH1(entry) }}</h1>
 				{% if pageLead|length %}
 					<p class="page-title-lead"{{ ps.field(entry, 'shortDescription') }}>{{ pageLead }}</p>
 				{% endif %}

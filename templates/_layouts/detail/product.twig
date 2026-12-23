@@ -21,7 +21,7 @@
 			{% import '_macros/price' as prices %}
 
 			{# The top (gallery, title, price, buy…), shared with the Product details element #}
-			{% include "_includes/products/details" with { product: product, generalEntry: generalEntry, averageRating: averageRating, reviewCount: reviewCount } only %}
+			{% include "_includes/products/details" with { product: product, generalEntry: generalEntry, averageRating: averageRating, reviewCount: reviewCount, pageBanner: pageBanner ?? false } only %}
 
 			{# About the author (books) #}
 			{% if author %}

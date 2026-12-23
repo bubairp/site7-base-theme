@@ -1,12 +1,13 @@
 {% extends "_layouts/matrix-content" %}
 
+{# The sitemap draws its own h1 (below) #}
+{% block content_title %}{% endblock %}
+
 {% block before_content_matrix %}
-	<div class="sitemap-body py-10 md:py-12 lg:py-16" data-theme="light">
-		<div class="container mx-auto px-4">
+	<div class="sitemap-body py-10 md:py-12 lg:py-16">
+		<div class="{{ pageTitleClass ?? 'container mx-auto px-4' }}">
 			<div>
-				{% if not entry.featureImage|length %}
-					<h1 class="block-heading-title">{{ entry.title }}</h1>
-				{% endif %}
+				{% if not (pageBanner ?? false) %}<h1 class="block-heading-title{{ pageH1Hidden(entry) ? ' sr-only' }}">{{ pageH1(entry) }}</h1>{% endif %}
 			</div>
 
 			<div>

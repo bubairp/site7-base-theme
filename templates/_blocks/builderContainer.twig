@@ -10,6 +10,9 @@
 
 {% if columns|length %}
 	{% set style = block.builderContainerStyle %}
+	{# Without a Content width of its own it takes the page's (Page Style), else Boxed #}
+	{% set _pageStyle = entry is defined and entry ? fieldValue(entry, 'builderPageStyle') : null %}
+	{% set pageWidth = _pageStyle ? _pageStyle.get('desktop', 'contentWidth') : null %}
 	{% set media = (block.bgMedia ?? null) ? block.bgMedia.one() : null %}
 	{% set poster = (block.bgPoster ?? null) ? block.bgPoster.one() : null %}
 	{% set dark = style.dark(media is not null) %}
@@ -18,7 +21,7 @@
 	{% set filled = media or style.colour('background') %}
 	<section{% if block.anchorId ?? null %} id="{{ block.anchorId }}"{% endif %} class="block-section builder-container relative isolate {{ filled ? 'builder-filled' }} {{ style.has('color') ? 'builder-box-color' }} {{ style.has('textSize') ? 'builder-box-size' }} {{ style.classes(positioned ? 'flex' : 'block') }} {{ block.cssClasses ?? '' }}"{% if dark is not null %} data-theme="{{ dark ? 'dark' : 'light' }}"{% endif %}{% if style.vars() %} style="{{ style.vars() }}"{% endif %}{{ ps.node(block) }}>
 		{% include '_builder/background' with { style: style, media: media, poster: poster } only %}
-		<div class="w-full {{ style.classes('block', { contentWidth: 'boxed' }, 'inner') }}">
+		<div class="w-full {{ style.classes('block', { contentWidth: pageWidth ?? 'boxed' }, 'inner') }}">
 			{% include '_builder/columns' with {
 				columns: columns,
 				style: style,

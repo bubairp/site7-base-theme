@@ -30,7 +30,7 @@
 {% for slide in standardBannerSliders ?? [] %}
 	{% set slides = slides|merge([{
 		entry: slide,
-		heading: slide.plainText ?: ((bannerFallback.heading ?? null) ?: (entry.title ?? '')),
+		heading: slide.plainText ?: ((bannerFallback.heading ?? null) ?: pageH1(entry ?? null)),
 		description: slide.shortDescription,
 		media: slide.imageVideo.one(),
 		mediaMob: slide.imageVideoMobile.one(),

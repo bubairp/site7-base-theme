@@ -1,8 +1,7 @@
 {# A team member's or an author's profile (_includes/people/profile) from their own fields, shared by their
    pages and the Person profile element (an Entry template, docs/28 §6).
-   Expects: person (a People entry: an author only gets the author look), pageStyle (optional). #}
+   Expects: person (a People entry: an author only gets the author look). #}
 {% import "_macros/images" as images %}
-{% set pageStyle = pageStyle ?? null %}
 {% if personKind(person) == 'authors' %}
 	{# Bio: the short description, then the long Biography (editorFull) when filled #}
 	{% set bio %}
@@ -42,7 +41,6 @@
 		role: person.plainTextRole ?? null,
 		bio: bio|trim,
 		extra: extra|trim,
-		pageStyle: pageStyle,
 	} %}
 {% else %}
 	{% include "_includes/people/profile" with {
@@ -53,6 +51,5 @@
 		phone: person.plainTextPhone ?? null,
 		email: person.email ?? null,
 		bio: person.description ?? null,
-		pageStyle: pageStyle,
 	} %}
 {% endif %}

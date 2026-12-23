@@ -5,7 +5,7 @@
 
 	Variables (layout contract, docs: DESIGN.md "Detail layouts"):
 	  element   the product entry being shown (also as `product`)
-	  entry     the routed entry (Page Style, CP edit link)
+	  entry     the routed entry (CP edit link)
 	  plus the site globals every page has: generalEntry, headerEntry, footerEntry
 	A layout may read the element's fields; it never adds fields. -#}
 {% import "_macros/images" as images %}
@@ -13,7 +13,6 @@
 {% import '_components/ctaButton' as buttons %}
 {% import '_macros/price' as prices %}
 	{% if product %}
-		{% set pageStyle = product.pageStyle.one() %}
 
 		{% embed "_components/page-style" with { owner: product, pageClass: 'product-page' } %}{% block body %}
 			{% import "_macros/images" as images %}
@@ -51,7 +50,7 @@
 			{% endif %}
 
 			{# Reviews #}
-			{% include "_includes/products/reviews" with { product: product, pageStyle: pageStyle, generalEntry: generalEntry } only %}
+			{% include "_includes/products/reviews" with { product: product, generalEntry: generalEntry } only %}
 
 			{# Related products: only rendered when there is something to show #}
 			{% if product.showRelated ?? true %}

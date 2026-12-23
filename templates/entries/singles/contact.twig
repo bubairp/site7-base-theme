@@ -9,9 +9,6 @@
 {% endblock %}
 
 {% block before_content_matrix %}
-	{% set pageStyle = entry.pageStyle.one() %}
-	{% set themeSwitche = pageStyle.themeColor ?? null %}
-	{% from '_macros/page-style' import psClasses, psStyle, psResponsive %}
 
 	{# ---------- Content from the CMS (Contact single + General settings) ---------- #}
 	{# A Standard Banner Slider replaces the built-in header (it renders above, from
@@ -34,8 +31,7 @@
 	{% set mapQuery = showMap and address ? address|striptags|replace({'&nbsp;': ' '})|trim : null %}
 	{% set hasDetails = address or email or phone or timing|length or socialMedia|length %}
 
-	<section class="contact-content-section {{ psClasses(entry.pageStyle) }} entry-{{ entry.id }}-style" style="{{ psStyle(entry.pageStyle) }}" data-theme="{{ themeSwitche ? 'dark' : 'light' }}">
-		{{ psResponsive(entry.pageStyle, '.entry-' ~ entry.id ~ '-style') }}
+	<section class="contact-content-section">
 
 		{# ---------- Page header ---------- #}
 		{% if showHeader %}

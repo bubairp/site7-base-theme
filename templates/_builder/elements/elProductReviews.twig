@@ -7,6 +7,5 @@
 {% if source and source.section.handle == 'products' %}
 	{% include '_includes/products/reviews' with {
 		product: source,
-		pageStyle: (source.pageStyle ?? null) ? source.pageStyle.one() : null,
 	} only %}
 {% endif %}

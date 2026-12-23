@@ -2,14 +2,14 @@
 	A product's customer reviews and the form to add one (_components/comments), when its "Show reviews" switch and the
 	site-wide review setting are on. Shared by the product page (_layouts/detail/product) and the Product reviews
 	element (an Entry template, docs/28 §6). The form carries a CSRF token: never inside a {% cache %}.
-	Expects: product; optional pageStyle, generalEntry.
+	Expects: product; optional generalEntry.
 #}
 {% set generalEntry = generalEntry ?? craft.entries().section('general').type('general').one() %}
 {% set showReviews = (product.showReviews ?? true) and generalEntry.displayProductReview is defined and generalEntry.displayProductReview|length %}
 {% if showReviews %}
 	<section id="reviews-section" class="block-section product-reviews">
 		<div class="container mx-auto px-4">
-			{% include "_components/comments.twig" with { entry: product, generalEntry: generalEntry, commentHandler: 'productReviews', activeUserReply: generalEntry.activeUserReplyProduct, pageStyle: pageStyle ?? null, feedbackTitle: 'Customer reviews' } %}
+			{% include "_components/comments.twig" with { entry: product, generalEntry: generalEntry, commentHandler: 'productReviews', activeUserReply: generalEntry.activeUserReplyProduct, feedbackTitle: 'Customer reviews' } %}
 		</div>
 	</section>
 {% endif %}

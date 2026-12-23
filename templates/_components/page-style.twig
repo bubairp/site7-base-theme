@@ -1,16 +1,13 @@
-{#- Page Style wrapper for detail layouts (_layouts/detail/*.twig), in every design.
-	The editor's Page Style (CMS: background, title, text and block colours, light/dark)
-	must work whatever design is active, so layouts wrap their page in this instead of
-	writing the wrapper themselves:
+{#- Page wrapper for detail layouts (_layouts/detail/*.twig), in every design:
 
-	  {% embed "_components/page-style" with { owner: entry, pageClass: 'article-page' } %}
+	  {% embed "_components/page-style" with { pageClass: 'article-page' } %}
 	    {% block body %} … the page … {% endblock %}
 	  {% endembed %}
 
-	owner      the entry whose Page Style field applies (the routed entry; products: the product)
-	pageClass  the page's own class (article-page, portfolio-page, product-page …) -#}
-{% from '_macros/page-style' import psClasses, psStyle, psResponsive %}
-<div class="{{ pageClass }} {{ psClasses(owner.pageStyle) }} entry-{{ owner.id }}-style" style="{{ psStyle(owner.pageStyle) }}" data-theme="{{ (owner.pageStyle.one().themeColor ?? null) ? 'dark' : 'light' }}">
-	{{ psResponsive(owner.pageStyle, '.entry-' ~ owner.id ~ '-style') }}
+	pageClass  the page's own class (article-page, portfolio-page, product-page …)
+
+	The entry's Page Style field (colours, light/dark) is gone (2026-12-23): a page's look comes from the Theme
+	settings and each section's own style. The wrapper stays because designs embed it; it reads no field. -#}
+<div class="{{ pageClass ?? '' }}">
 	{% block body %}{% endblock %}
 </div>

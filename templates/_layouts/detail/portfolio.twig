@@ -5,12 +5,11 @@
 
 	Variables (layout contract, docs: DESIGN.md "Detail layouts"):
 	  element   the portfolio entry being shown (also as `portfolio`)
-	  entry     the routed entry (Page Style, CP edit link)
+	  entry     the routed entry (CP edit link)
 	  plus the site globals every page has: generalEntry, headerEntry, footerEntry
 	A layout may read the element's fields; it never adds fields. -#}
 {% import "_macros/images" as images %}
 	{% import "_macros/images" as images %}
-	{% set pageStyle = entry.pageStyle.one() %}
 
 	{% if portfolio %}
 		{% set cats = portfolio.portfolioCategories.all() %}
@@ -34,7 +33,7 @@
 				{% endif %}
 			{% endfor %}
 
-			<div class="{{ (pageStyle ? pageStyle.SingleMatrixContainerWidth.value : 'container')|replace({'container-small': 'max-w-4xl mx-auto px-4', 'container': 'container mx-auto px-4'}) }}">
+			<div class="container mx-auto px-4">
 				{# Header (same order as before): client logo, title, tags #}
 				<header class="portfolio-head">
 					<div class="portfolio-head-copy">

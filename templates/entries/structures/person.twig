@@ -6,8 +6,6 @@
 {% set person = entry ?? null %}
 {% set kind = person ? personKind(person) : null %}
 
-{% set pageStyle = entry.pageStyle.one() ?? null %}
-
 {# The Entry template for their kind, when one is on (docs/28 §6): its Entry banner says whether the header banner is
    made from the person's fields ("A banner from its own fields"), else none (their own Banner slides still show) #}
 {% set template = person ? entryTemplate(kind) : null %}
@@ -33,12 +31,9 @@
 	{% if person and template %}
 		{% include '_builder/entry-template' with { template: template, entry: person } only %}
 	{% elseif person %}
-		{% set themeSwitche = pageStyle.themeColor ?? null %}
-		{% from '_macros/page-style' import psClasses, psStyle, psResponsive %}
-
-		<div class="{{ psClasses(entry.pageStyle) }} entry-{{ entry.id }}-style" style="{{ psStyle(entry.pageStyle) }}" data-theme="{{ themeSwitche ? 'dark' : 'light' }}">{{ psResponsive(entry.pageStyle, '.entry-' ~ entry.id ~ '-style') }}
+		<div>
 			{% cache using key 'person-profile-' ~ person.id ~ '-' ~ person.dateUpdated.timestamp %}
-			{% include "_includes/people/person-profile" with { person: person, pageStyle: pageStyle } %}
+			{% include "_includes/people/person-profile" with { person: person } %}
 
 			{% include "_includes/matrix-container" with {
 				entry: person,

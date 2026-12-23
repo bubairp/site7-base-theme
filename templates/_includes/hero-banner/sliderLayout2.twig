@@ -19,7 +19,7 @@
 					</div>
 					{% if hasMedia %}
 						<div class="hero-half-media">
-							{% include "_includes/hero-banner/_media-pair" with { width: 1440, eager: loop.first } %}
+							{% include "_includes/hero-banner/_media-pair" with { width: 1440, eager: loop.first, mediaSizes: "(min-width: 1024px) 50vw, 100vw" } %}
 						</div>
 					{% endif %}
 				</div>

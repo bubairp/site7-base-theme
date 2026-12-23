@@ -55,6 +55,10 @@
 {% do craft.prefetch.preconnect('//fonts.gstatic.com') %}
 
 {% block head_extra %}
+	{# The body and heading fonts start downloading with the CSS, not after it (modules/theme/FontPreload.php) #}
+	{% for url in themeFontPreloads(themeSettings.fontBody.one().fontFamily ?? null, themeSettings.fontHeading.one().fontFamily ?? null) %}
+		<link rel="preload" as="font" type="font/woff2" href="{{ url }}" crossorigin>
+	{% endfor %}
 	{{ craft.vite.script("src/index.js", false) }}
 	{% css %}
 		.grecaptcha-badge{ display:none !important;}

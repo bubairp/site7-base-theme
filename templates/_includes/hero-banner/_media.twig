@@ -2,7 +2,8 @@
    muted, looping) or an embedded video (Embedded Assets: YouTube/Vimeo, background mode).
    Expects: m (asset), width (image transform width), eager (first slide: preload the
    image, high fetch priority), class (extra classes, e.g. visibility), preloadMedia
-   (media query for the preload when a mobile asset swaps in), alt (optional). #}
+   (media query for the preload when a mobile asset swaps in), alt (optional), mediaSizes
+   (the image's width on screen for its srcset; default 100vw). #}
 {% import "_macros/images" as images %}
 {% set alt = alt ?? '' %}
 <div class="hero-media {{ class ?? '' }}" {% if not alt %}aria-hidden="true"{% endif %}>
@@ -16,7 +17,9 @@
 			<div class="hero-media-embed">{{ embedded.getIframeCode(['autoplay=1', 'loop=1', 'muted=1', 'mute=1', 'controls=0', 'background=1', 'playsinline=1'])|raw }}</div>
 		{% endif %}
 	{% else %}
-		{% if eager ?? false %}{{ images.preloadBg(m, width, preloadMedia ?? null) }}{% endif %}
-		<img src="{{ images.bgImageUrl(m, width)|trim }}" alt="{{ alt }}" class="hero-media-fill" {% if eager ?? false %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+		{% set srcset = images.bgImageSrcset(m, width)|trim %}
+		{% set sizes = mediaSizes ?? '100vw' %}
+		{% if eager ?? false %}{{ images.preloadBg(m, width, preloadMedia ?? null, srcset, sizes) }}{% endif %}
+		<img src="{{ images.bgImageUrl(m, width)|trim }}"{% if srcset %} srcset="{{ srcset }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}" class="hero-media-fill" {% if eager ?? false %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
 	{% endif %}
 </div>

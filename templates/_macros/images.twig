@@ -189,19 +189,41 @@
 {% endmacro %}
 
 {# =========================================================
+  SRCSET FOR A FULL-WIDTH IMAGE (WEBP)
+  640/960/1280/1920 wide copies up to maxWidth (and no wider than the image
+  itself), so a phone gets a small file instead of the desktop one. Empty for
+  SVG/GIF or when only one size would be left; use with bgImageUrl as the src.
+========================================================= #}
+{% macro bgImageSrcset(image, maxWidth = 1920, quality = 80) %}
+	{%- if image and (image.extension|lower) not in ['svg', 'gif'] and image.width -%}
+		{%- set top = min(maxWidth, image.width) -%}
+		{%- set widths = [640, 960, 1280, 1920]|filter(w => w < top)|merge([top]) -%}
+		{%- set webp = craft.app.images.supportsWebP -%}
+		{%- set parts = [] -%}
+		{%- for w in widths -%}
+			{%- set url = image.getUrl(webp ? { width: w, format: 'webp', quality: quality } : { width: w, quality: quality }) -%}
+			{%- if url -%}{%- set parts = parts|merge([url ~ ' ' ~ w ~ 'w']) -%}{%- endif -%}
+		{%- endfor -%}
+		{{- parts|length > 1 ? parts|join(', ') : '' -}}
+	{%- endif -%}
+{% endmacro %}
+
+{# =========================================================
   PRELOAD A BACKGROUND IMAGE (LCP)
   CSS background images are only discovered after the stylesheet loads.
   Call this right before the first hero/banner background so the browser
   fetches it immediately. Output inline (not view.registerLinkTag) because
   Craft's {% cache %} tag does not replay registered link tags.
   `media` limits it to one breakpoint, e.g. '(min-width: 1024px)'.
+  `srcset`/`sizes`: the same as the <img>, so the preload fetches the size the
+  image will use (a different one would download twice).
 ========================================================= #}
-{% macro preloadBg(image, width = 1920, media = null) %}
+{% macro preloadBg(image, width = 1920, media = null, srcset = null, sizes = null) %}
 	{%- import _self as self -%}
 	{%- if image -%}
 		{%- set url = self.bgImageUrl(image, width)|trim -%}
 		{%- if url -%}
-			<link rel="preload" as="image" href="{{ url }}" fetchpriority="high"{% if media %} media="{{ media }}"{% endif %}>
+			<link rel="preload" as="image" href="{{ url }}" fetchpriority="high"{% if media %} media="{{ media }}"{% endif %}{% if srcset %} imagesrcset="{{ srcset }}" imagesizes="{{ sizes ?: '100vw' }}"{% endif %}>
 		{%- endif -%}
 	{%- endif -%}
 {% endmacro %}

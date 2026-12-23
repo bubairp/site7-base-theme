@@ -53,29 +53,35 @@
 				</div>
 				<div class="w-full min-w-0 lg:w-8/12 lg:ms-auto">
 					<div class="grid grid-cols-1 sm:grid-cols-3 gap-0 sm:gap-6 md:gap-8 {{ hasTiming ? '' : 'border-t border-dashed border-slate-200 dark:border-slate-800 sm:border-0' }}">
+						{% set col1MenuHandle = footerEntry.footerMenuCol1 ?: 'company' %}
+						{% set col1Html %}{{ craft.simplerpmenu.getRpMenuHTML(col1MenuHandle,{ 'menu-id': 'footerMenuCol1','menu-class':'','ul-class':'flex flex-col text-sm p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-white/85 hover:text-accent dark:hover:text-accent font-normal py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}{% endset %}
+						{% if '<li' in (col1Html ~ '') %}
 						<div class="mb-0 md:mb-0 w-full" x-data="{ open: false }">
 							{# Falls back to this site's existing "company" / "support" menus when no menu is picked on the footer entry #}
-							{% set col1MenuHandle = footerEntry.footerMenuCol1 ?: 'company' %}
 							{% set col1MenuObj = footerEntry.footerMenuCol1 ? craft.simplerpmenu.getMenu(col1MenuHandle) : null %}
 							<button @click="open = !open" class="w-full flex items-center justify-between font-heading text-lg font-bold text-slate-900 dark:text-white sm:cursor-default sm:pointer-events-none py-4 sm:py-0 sm:mb-5 bg-transparent border-b border-dashed border-slate-200 dark:border-slate-800 sm:border-none text-left">
 								<span>{{ col1MenuObj ? col1MenuObj.name|t : 'Page links'|t }}</span>
 								<svg :class="{'rotate-180': open}" class="w-5 h-5 transition-transform sm:hidden text-slate-500" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
 							</button>
 							<div :class="{'hidden': !open}" class="hidden sm:block pt-4 pb-6 sm:p-0">
-								{{ craft.simplerpmenu.getRpMenuHTML(col1MenuHandle,{ 'menu-id': 'footerMenuCol1','menu-class':'','ul-class':'flex flex-col text-sm p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-white/85 hover:text-accent dark:hover:text-accent font-normal py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}
+								{{ col1Html|raw }}
 							</div>
 						</div>
+						{% endif %}
+						{% set col2MenuHandle = footerEntry.footerMenuCol2 ?: 'support' %}
+						{% set col2Html %}{{ craft.simplerpmenu.getRpMenuHTML(col2MenuHandle,{ 'menu-id': 'footerMenuCol2','menu-class':'','ul-class':'flex flex-col text-sm p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-white/85 hover:text-accent dark:hover:text-accent font-normal py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}{% endset %}
+						{% if '<li' in (col2Html ~ '') %}
 						<div class="mb-0 md:mb-0 w-full" x-data="{ open: false }">
-							{% set col2MenuHandle = footerEntry.footerMenuCol2 ?: 'support' %}
 							{% set col2MenuObj = footerEntry.footerMenuCol2 ? craft.simplerpmenu.getMenu(col2MenuHandle) : null %}
 							<button @click="open = !open" class="w-full flex items-center justify-between font-heading text-lg font-bold text-slate-900 dark:text-white sm:cursor-default sm:pointer-events-none py-4 sm:py-0 sm:mb-5 bg-transparent border-b border-dashed border-slate-200 dark:border-slate-800 sm:border-none text-left">
 								<span>{{ col2MenuObj ? col2MenuObj.name|t : 'Useful links'|t }}</span>
 								<svg :class="{'rotate-180': open}" class="w-5 h-5 transition-transform sm:hidden text-slate-500" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
 							</button>
 							<div :class="{'hidden': !open}" class="hidden sm:block pt-4 pb-6 sm:p-0">
-								{{ craft.simplerpmenu.getRpMenuHTML(col2MenuHandle,{ 'menu-id': 'footerMenuCol2','menu-class':'','ul-class':'flex flex-col text-sm p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-white/85 hover:text-accent dark:hover:text-accent font-normal py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}
+								{{ col2Html|raw }}
 							</div>
 						</div>
+						{% endif %}
 
 						<div class="w-full">
 							{% if footerDisplayContactInfo %}

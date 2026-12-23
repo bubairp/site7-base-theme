@@ -61,24 +61,33 @@
 				<div class="grid {{ gridCols }} gap-x-6 gap-y-10 {{ showNewsletter ? 'xl:col-span-7' : 'xl:col-span-12' }}">
 					{% set col1MenuHandle = footerEntry.footerMenuCol1 ?: 'company' %}
 					{% set col1MenuObj = craft.simplerpmenu.getMenu(col1MenuHandle) %}
+					{% set col1Html %}{{ craft.simplerpmenu.getRpMenuHTML(col1MenuHandle, { 'menu-id': 'footerMenuCol1', 'menu-class': '', 'ul-class': 'flex flex-col gap-1 p-0 m-0', 'li-class': 'list-none', 'link-class': linkClass }) }}{% endset %}
+					{% if '<li' in (col1Html ~ '') %}
 					<nav aria-label="{{ col1MenuObj ? col1MenuObj.name|t : 'Page links'|t }}">
 						<h2 class="{{ titleClass }}">{{ col1MenuObj ? col1MenuObj.name|t : 'Page links'|t }}</h2>
-						{{ craft.simplerpmenu.getRpMenuHTML(col1MenuHandle, { 'menu-id': 'footerMenuCol1', 'menu-class': '', 'ul-class': 'flex flex-col gap-1 p-0 m-0', 'li-class': 'list-none', 'link-class': linkClass }) }}
+						{{ col1Html|raw }}
 					</nav>
+					{% endif %}
 
 					{% set col2MenuHandle = footerEntry.footerMenuCol2 ?: 'support' %}
 					{% set col2MenuObj = craft.simplerpmenu.getMenu(col2MenuHandle) %}
+					{% set col2Html %}{{ craft.simplerpmenu.getRpMenuHTML(col2MenuHandle, { 'menu-id': 'footerMenuCol2', 'menu-class': '', 'ul-class': 'flex flex-col gap-1 p-0 m-0', 'li-class': 'list-none', 'link-class': linkClass }) }}{% endset %}
+					{% if '<li' in (col2Html ~ '') %}
 					<nav aria-label="{{ col2MenuObj ? col2MenuObj.name|t : 'Useful links'|t }}">
 						<h2 class="{{ titleClass }}">{{ col2MenuObj ? col2MenuObj.name|t : 'Useful links'|t }}</h2>
-						{{ craft.simplerpmenu.getRpMenuHTML(col2MenuHandle, { 'menu-id': 'footerMenuCol2', 'menu-class': '', 'ul-class': 'flex flex-col gap-1 p-0 m-0', 'li-class': 'list-none', 'link-class': linkClass }) }}
+						{{ col2Html|raw }}
 					</nav>
+					{% endif %}
 					{% if hasCol3 %}
 						{% set col3MenuHandle = footerEntry.footerMenuCol3 %}
 						{% set col3MenuObj = craft.simplerpmenu.getMenu(col3MenuHandle) %}
+						{% set col3Html %}{{ craft.simplerpmenu.getRpMenuHTML(col3MenuHandle, { 'menu-id': 'footerMenuCol3', 'menu-class': '', 'ul-class': 'flex flex-col gap-1 p-0 m-0', 'li-class': 'list-none', 'link-class': linkClass }) }}{% endset %}
+						{% if '<li' in (col3Html ~ '') %}
 						<nav aria-label="{{ col3MenuObj ? col3MenuObj.name|t : 'More links'|t }}">
 							<h2 class="{{ titleClass }}">{{ col3MenuObj ? col3MenuObj.name|t : 'More links'|t }}</h2>
-							{{ craft.simplerpmenu.getRpMenuHTML(col3MenuHandle, { 'menu-id': 'footerMenuCol3', 'menu-class': '', 'ul-class': 'flex flex-col gap-1 p-0 m-0', 'li-class': 'list-none', 'link-class': linkClass }) }}
+							{{ col3Html|raw }}
 						</nav>
+						{% endif %}
 					{% endif %}
 
 					{% if hasContact %}

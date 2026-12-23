@@ -7,39 +7,48 @@
 		class="{{ footerContainerWidth }} relative pt-4 pb-2">
 		<!-- Columns with links -->
 		<div class="grid grid-cols-1 md:grid-cols-12 gap-0 md:gap-8 xl:gap-12 {{ footerVerticalAlign }}" id="links">
+			{% set col1MenuHandle = footerEntry.footerMenuCol1 ?: 'company' %}
+			{% set col1Html %}{{ craft.simplerpmenu.getRpMenuHTML(col1MenuHandle,{ 'menu-id': 'footerMenuCol1','menu-class':'','ul-class':'flex flex-col text-sm pb-2 md:pb-0 p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-slate-400 hover:text-accent font-medium py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}{% endset %}
+			{% if '<li' in (col1Html ~ '') %}
 			<div class="md:col-span-4 lg:col-span-2" x-data="{ open: false }">
-				{% set col1MenuHandle = footerEntry.footerMenuCol1 ?: 'company' %}
 				{% set col1MenuObj = craft.simplerpmenu.getMenu(col1MenuHandle) %}
 				<button @click="open = !open" :aria-expanded="open.toString()" class="w-full flex items-center justify-between text-base md:text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white md:cursor-default md:pointer-events-none py-4 md:py-0 md:mb-5 bg-transparent border-b border-dashed border-slate-200 dark:border-slate-800 md:border-none text-left">
 					<span>{{ col1MenuObj ? col1MenuObj.name|t : 'Useful links'|t }}</span>
 					<i :class="{'rotate-180': open}" class="ti ti-chevron-down w-5 h-5 flex items-center justify-center transition-transform md:hidden text-slate-500" aria-hidden="true"></i>
 				</button>
 				<div :class="{'hidden': !open}" class="hidden md:block pt-4 pb-6 md:p-0 mb-4 md:mb-0">
-					{{ craft.simplerpmenu.getRpMenuHTML(col1MenuHandle,{ 'menu-id': 'footerMenuCol1','menu-class':'','ul-class':'flex flex-col text-sm pb-2 md:pb-0 p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-slate-400 hover:text-accent font-medium py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}
+					{{ col1Html|raw }}
 				</div>
 			</div>
+			{% endif %}
+			{% set col2MenuHandle = footerEntry.footerMenuCol2 ?: 'support' %}
+			{% set col2Html %}{{ craft.simplerpmenu.getRpMenuHTML(col2MenuHandle,{ 'menu-id': 'footerMenuCol2','menu-class':'','ul-class':'flex flex-col text-sm pb-2 md:pb-0 p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-slate-400 hover:text-accent font-medium py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}{% endset %}
+			{% if '<li' in (col2Html ~ '') %}
 			<div class="md:col-span-4 lg:col-span-2" x-data="{ open: false }">
-				{% set col2MenuHandle = footerEntry.footerMenuCol2 ?: 'support' %}
 				{% set col2MenuObj = craft.simplerpmenu.getMenu(col2MenuHandle) %}
 				<button @click="open = !open" :aria-expanded="open.toString()" class="w-full flex items-center justify-between text-base md:text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white md:cursor-default md:pointer-events-none py-4 md:py-0 md:mb-5 bg-transparent border-b border-dashed border-slate-200 dark:border-slate-800 md:border-none text-left">
 					<span>{{ col2MenuObj ? col2MenuObj.name|t : 'Decors'|t }}</span>
 					<i :class="{'rotate-180': open}" class="ti ti-chevron-down w-5 h-5 flex items-center justify-center transition-transform md:hidden text-slate-500" aria-hidden="true"></i>
 				</button>
 				<div :class="{'hidden': !open}" class="hidden md:block pt-4 pb-6 md:p-0 mb-4 md:mb-0">
-					{{ craft.simplerpmenu.getRpMenuHTML(col2MenuHandle,{ 'menu-id': 'footerMenuCol2','menu-class':'','ul-class':'flex flex-col text-sm pb-2 md:pb-0 p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-slate-400 hover:text-accent font-medium py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}
+					{{ col2Html|raw }}
 				</div>
 			</div>
+			{% endif %}
+			{% set col3MenuHandle = footerEntry.footerMenuCol3 ?: 'footerMenuCol3' %}
+			{% set col3Html %}{{ craft.simplerpmenu.getRpMenuHTML(col3MenuHandle,{ 'menu-id': 'footerMenuCol3','menu-class':'','ul-class':'flex flex-col text-sm pb-2 md:pb-0 p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-slate-400 hover:text-accent font-medium py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}{% endset %}
+			{% if '<li' in (col3Html ~ '') %}
 			<div class="md:col-span-4 lg:col-span-2" x-data="{ open: false }">
-				{% set col3MenuHandle = footerEntry.footerMenuCol3 ?: 'footerMenuCol3' %}
 				{% set col3MenuObj = craft.simplerpmenu.getMenu(col3MenuHandle) %}
 				<button @click="open = !open" :aria-expanded="open.toString()" class="w-full flex items-center justify-between text-base md:text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white md:cursor-default md:pointer-events-none py-4 md:py-0 md:mb-5 bg-transparent border-b border-dashed border-slate-200 dark:border-slate-800 md:border-none text-left">
 					<span>{{ col3MenuObj ? col3MenuObj.name|t : 'Categories'|t }}</span>
 					<i :class="{'rotate-180': open}" class="ti ti-chevron-down w-5 h-5 flex items-center justify-center transition-transform md:hidden text-slate-500" aria-hidden="true"></i>
 				</button>
 				<div :class="{'hidden': !open}" class="hidden md:block pt-4 pb-6 md:p-0 mb-4 md:mb-0">
-					{{ craft.simplerpmenu.getRpMenuHTML(col3MenuHandle,{ 'menu-id': 'footerMenuCol3','menu-class':'','ul-class':'flex flex-col text-sm pb-2 md:pb-0 p-0 gap-1','li-class':'list-none', 'link-class':'text-slate-600 dark:text-slate-400 hover:text-accent font-medium py-1 transition-all duration-300 hover:translate-x-1 no-underline inline-block'}) }}
+					{{ col3Html|raw }}
 				</div>
 			</div>
+			{% endif %}
 			<div class="md:col-span-6 lg:col-span-3">
 				<div x-data="{ open: false }" class="w-full">
 					<button @click="open = !open" :aria-expanded="open.toString()" class="w-full flex items-center justify-between text-base md:text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white md:cursor-default md:pointer-events-none py-4 md:py-0 md:mb-5 bg-transparent border-b border-dashed border-slate-200 dark:border-slate-800 md:border-none text-left">

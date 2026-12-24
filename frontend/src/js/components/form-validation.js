@@ -4,6 +4,7 @@
  */
 import { showFormError, showFormNotice, clearFormMessage } from './form-message.js'
 import { recaptchaToken, warmRecaptcha } from '../utils/recaptcha.js'
+import { addCsrfInput } from '../utils/csrf.js'
 
 export const initFormValidation = () => {
   const initForms = () => {
@@ -62,7 +63,16 @@ export const initFormValidation = () => {
       }
     }
 
-    const performFinalSubmit = (token = '') => {
+    const performFinalSubmit = async (token = '') => {
+      // The page has no CSRF token (utils/csrf.js): get one first
+      try {
+        await addCsrfInput(form)
+      } catch (error) {
+        setLoader(false)
+        showFormError(form, error.message)
+        return
+      }
+
       // Append reCAPTCHA token to form data
       if (token) {
         let recaptchaInput = form.querySelector('input[name="g-recaptcha-response"]')

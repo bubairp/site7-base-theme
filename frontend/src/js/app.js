@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 
 import { initContactForm } from './components/contact-form.js';
 import { initFormValidation } from './components/form-validation.js';
+import { addCsrfInput } from './utils/csrf.js';
 import { initPriceSwitch } from './components/price-switch.js';
 import { initScrollTopButton } from './components/scroll-top-button.js';
 import { initSmoothScroll } from './components/smooth-scroll.js';
@@ -201,6 +202,9 @@ const initSwappable = () => {
 };
 
 const initApp = () => {
+    // For forms sent by inline scripts (_components/comments.twig): put a CSRF token in the form
+    window.site7AddCsrf = addCsrfInput;
+
     // Initialize Alpine
     window.Alpine = Alpine;
     Alpine.plugin(collapse);

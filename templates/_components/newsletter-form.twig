@@ -21,7 +21,9 @@
 {% if form %}
 	{# reCAPTCHA loads once, on first use (utils/recaptcha.js); Wheelform still pushes a callback #}
 	<script>window.WheelformRecaptcha = window.WheelformRecaptcha || { callbacks: [] };</script>
+	{# csrf: false - no token in the page (it would set a cookie and stop the page being cached); js/utils/csrf.js adds one when the form is sent #}
 	{{ form.open('', {
+		'csrf': false,
 		'class': 'needs-validation newsletter-form',
 		'data-ajax': 'true',
 		'data-success-wrapper': responseId,

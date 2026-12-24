@@ -1,6 +1,7 @@
 {% apply spaceless %}
 <!DOCTYPE html>
-<html lang="{% block lang %}en-GB{% endblock %}">
+{# data-session-info: where forms get their CSRF token when sent (js/utils/csrf.js); pages carry none, so they can be cached #}
+<html lang="{% block lang %}en-GB{% endblock %}" data-session-info="{{ actionUrl('users/session-info') }}">
 	<head>
 		{% block head %}
 			<meta http-equiv="X-UA-Compatible" content="IE=edge"/>

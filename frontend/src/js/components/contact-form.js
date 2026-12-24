@@ -4,6 +4,7 @@
  */
 import { showFormError, clearFormMessage } from './form-message.js';
 import { recaptchaToken, warmRecaptcha } from '../utils/recaptcha.js';
+import { addCsrfInput } from '../utils/csrf.js';
 
 export const initContactForm = () => {
   const form = document.getElementById('contact-form');
@@ -11,6 +12,8 @@ export const initContactForm = () => {
   const responseMessage = document.getElementById('form-response-message');
   
   if (!form) return;
+  // _forms/contact.twig's form is also .needs-validation: form-validation.js sends it; handling it here too sent it twice
+  if (form.classList.contains('needs-validation')) return;
 
   warmRecaptcha(form);
 
@@ -70,7 +73,16 @@ export const initContactForm = () => {
     }
   }, false);
 
-  const submitFormData = (recaptchaToken = '') => {
+  const submitFormData = async (recaptchaToken = '') => {
+    // The page has no CSRF token (utils/csrf.js): get one first
+    try {
+      await addCsrfInput(form);
+    } catch (error) {
+      setLoader(false);
+      showFormError(form, error.message);
+      return;
+    }
+
     const formData = new FormData(form);
     
     if (recaptchaToken) {

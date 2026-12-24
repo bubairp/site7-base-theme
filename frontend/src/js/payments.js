@@ -2,6 +2,8 @@
  * Payment Module for RP Craft
  * Handles selection modal and payment gateway coordination
  */
+import { csrfToken as fetchCsrfToken } from './utils/csrf.js';
+
 export default class Payments {
     constructor() {
         this.modal = document.getElementById('paymentModal');
@@ -81,8 +83,13 @@ export default class Payments {
 
         const gateway = isFree ? 'free' : selectedGateway.value;
 
-        const csrfToken = document.querySelector('input[name="CRAFT_CSRF_TOKEN"]')?.value
-            || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        // The page has no CSRF token in its HTML (utils/csrf.js): fetch it
+        let csrfToken = '';
+        try {
+            csrfToken = (await fetchCsrfToken()).value;
+        } catch (error) {
+            console.error('Could not get a CSRF token:', error);
+        }
 
         const data = {
             ...this.currentData,
